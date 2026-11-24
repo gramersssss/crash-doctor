@@ -10,9 +10,13 @@ The fixture (<scratch folder>\\findit, synthetic, nothing copied from this PC):
   - "Vortex Base" and "Vortex Child", tied only by a Vortex "requires" rule in AppData\\Vortex\\temp\\state_backups_full
   - six plain archive mods
 Switching a mod off is done the way Vortex does it: its files leave vortex.deployment.json and its folder stays in staging.
+0.8.3 adds "recently installed or updated": Vortex install times in the state backup, a recent-only hunt whose first
+round switches every recent mod off, a clean run that confirms it is one of them, and - with a real crash dump of this
+PC copied into the fixture (read only, from %LOCALAPPDATA%\REDEngine\ReportQueue; skipped when there is none) - a
+recurring fault that clears them all and offers the hunt over every mod.
 Every CLI call runs with CRASHDOCTOR_TEST_ROOT pointing at the fixture. Exit code 1 on any failure.
 """
-import json, os, shutil, subprocess, sys
+import datetime, glob, json, os, shutil, subprocess, sys
 
 EXE, SCR = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 FX = os.path.join(SCR, 'findit'); GAME = os.path.join(FX, 'game'); STAGE = os.path.join(FX, 'staging')
@@ -154,6 +158,77 @@ scan('--bisect-stop'); scan('--bisect-start', 'Cyberpunk2077.exe+0x1@1')
 r, out = scan('--bisect-continue')
 check('not continued' in out and not r['bisect'].get('continued'), 'refused when nothing still in the test is off (nothing to learn): ' + out.strip().splitlines()[0])
 deploy()
+
+print('8. recently installed or updated (0.8.3)')
+scan('--bisect-stop', '--findit-unlink', 'Plain A', 'Plain B', '--findit-unpin', 'Script User')
+NOW = datetime.datetime.now().replace(microsecond=0)
+def iso(dt): return dt.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+RECENT = {'Plain A': 1, 'Plain B': 1, 'AMM Props Pack': 2, 'Codeware': 1}   # days ago; Codeware is a framework
+sb = os.path.join(FX, 'AppData', 'Vortex', 'temp', 'state_backups_full', 'hourly.json')
+st = json.load(open(sb))
+for name, (folder, _) in MODS.items():
+    st['persistent']['mods']['cyberpunk2077'][folder]['attributes']['installTime'] = iso(NOW - datetime.timedelta(days=RECENT.get(name, 20)))
+json.dump(st, open(sb, 'w'))
+r, _ = scan()
+fi = r['findIt']
+dated = {d['name']: d for d in fi.get('dated', [])}
+check(len(dated) == len(MODS) and all(d['how'] == 'vortex' for d in dated.values()), 'every mod dated from Vortex installTime: %d' % len(dated))
+check(dated['Codeware']['kept'] and not dated['Plain A']['kept'], 'Codeware marked kept on (framework)')
+check(fi.get('testable') == 14 and fi.get('undated') == 0, 'testable %s, undated %s' % (fi.get('testable'), fi.get('undated')))
+p_ = subprocess.run([EXE, '--json', os.path.join(SCR, 'x.json'), '--game', GAME, '--bisect-recent', '3'], env=dict(os.environ, CRASHDOCTOR_TEST_ROOT=FX), capture_output=True, text=True, timeout=600)
+print('     ' + p_.stdout.strip().replace('\n', '\n     '))
+check('3 mod(s) to test' in p_.stdout and 'kept on Codeware' in p_.stdout, '--bisect-recent 3 lists 3 to test, Codeware kept on')
+p_ = subprocess.run([EXE, '--json', os.path.join(SCR, 'x.json'), '--game', GAME, '--bisect-start', 'Cyberpunk2077.exe+0x1@1', '--bisect-recent', '0'], env=dict(os.environ, CRASHDOCTOR_TEST_ROOT=FX), capture_output=True, text=True, timeout=600)
+check('not started' in p_.stdout, 'a window with nothing in it starts nothing')
+
+# a clean 30-minute session an hour ago, written before the hunt starts (the game build must not change mid-run)
+def r4log(start, end=None):
+    t = lambda d: (start + datetime.timedelta(seconds=d)).strftime('%Y-%m-%d %H:%M:%S') + '.100'
+    L = ['[%s] [info    ] [ 1] [RED4ext] RED4ext (v1.31.0) is initializing...' % t(0), '[%s] [info    ] [ 1] [RED4ext] RED4ext has been started' % t(5)]
+    if end: L.append('[%s] [info    ] [ 1] [RED4ext] RED4ext has been shut down' % end.strftime('%Y-%m-%d %H:%M:%S.100'))
+    p = os.path.join(GAME, 'red4ext', 'logs', 'red4ext-%s.log' % start.strftime('%Y-%m-%d-%H-%M-%S'))
+    os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write('\n'.join(L) + '\n')
+r4log(NOW - datetime.timedelta(minutes=90), NOW - datetime.timedelta(minutes=60))
+r, _ = scan('--bisect-start', 'Cyberpunk2077.exe+0x1@1', '--bisect-recent', '3')
+b = r['bisect']; off = set(b['off'])
+print('     round %s off: %s' % (b['stepNumber'], b['off']))
+check(b['candidates'] == 3 and off == {'Plain A', 'Plain B', 'AMM Props Pack'}, 'round 1 switches all 3 recent mods off together')
+check(b.get('scope') and 'since' in b['scope'] and b.get('scopeNote') and b['stepsLeft'] == 3, 'scope shown, first-round note, about 3 rounds left')
+deploy(off)
+r, _ = scan()
+check(r['bisect']['ready'] and r['bisect']['playing'], 'set up: ready and playing')
+bj = os.path.join(FX, 'AppData', 'CrashDoctor', 'bisect.json')
+plan = json.load(open(bj)); plan['steps'][-1]['startedAt'] = (NOW - datetime.timedelta(hours=2)).isoformat(); json.dump(plan, open(bj, 'w'))
+deploy()
+r, _ = scan()
+b = r['bisect']
+print('     after the clean run: round %s off: %s; %s' % (b['stepNumber'], b['off'], b['history']))
+check(b['stepNumber'] == 2 and b['candidates'] == 3 and 0 < len(b['off']) < 3 and b.get('scopeNote') is None, 'clean run confirms it is one of them; round 2 halves the 3')
+check(json.load(open(bj)).get('confirmed') is True, 'plan marked confirmed')
+
+dumps = sorted(glob.glob(os.path.join(os.environ.get('LOCALAPPDATA', ''), 'REDEngine', 'ReportQueue', '*', 'Cyberpunk2077.dmp')))
+if not dumps:
+    print('     (no crash dump on this PC: the "none of them" path is not run)')
+else:
+    scan('--bisect-stop')
+    crash = NOW - datetime.timedelta(minutes=30)
+    r4log(crash - datetime.timedelta(minutes=5))
+    rep = os.path.join(FX, 'LocalAppData', 'REDEngine', 'ReportQueue', 'Cyberpunk2077-%s-111-222' % crash.strftime('%Y%m%d-%H%M%S'))
+    os.makedirs(rep, exist_ok=True); shutil.copy(dumps[-1], os.path.join(rep, 'Cyberpunk2077.dmp'))
+    r, _ = scan()
+    sig = next((x['signature'] for x in r['sessions'] if x.get('signature')), None)
+    check(sig is not None, 'the copied dump gives a fault: %s' % sig)
+    if sig:
+        r, _ = scan('--bisect-start', sig, '--bisect-recent', '3')
+        plan = json.load(open(bj)); plan['steps'][-1]['startedAt'] = (NOW - datetime.timedelta(minutes=40)).isoformat(); json.dump(plan, open(bj, 'w'))
+        deploy(set(r['bisect']['off']))
+        r, _ = scan()
+        b = r['bisect']
+        print('     %s / %s' % (b['headline'], b['detail']))
+        check(b['status'] == 'exhausted' and b.get('widen') and 'newest' in b['headline'], 'the fault came back with all 3 off: "not one of the newest mods", widen offered')
+        check(b['cleared'] == 3, '3 cleared, none named as the cause')
+    deploy(); shutil.rmtree(rep, ignore_errors=True)
+scan('--bisect-stop')
 
 print('7. the saved report without the mod list carries no Find it names')
 html = os.path.join(SCR, 'findit.html')

@@ -157,14 +157,29 @@ static class Program
                 void Say(string m) { if (dbg) Console.Error.WriteLine("  [cli] " + m); }
                 // Find it from the command line, for the fixtures (0.8.2): each acts first, then the scan below reports.
                 //   --findit-pin "Mod" | --findit-unpin "Mod" | --findit-link "Mod" "Needs" | --findit-unlink "Mod" "Needs"
-                //   --bisect-start "<signature>" | --bisect-continue | --bisect-stop
+                //   --bisect-start "<signature>" [--bisect-recent s|<days>] | --bisect-continue | --bisect-stop
+                //   --bisect-recent alone (no start) prints what a recent-only hunt would test, with each mod's date
                 for (int i = 0; i < args.Length - 1; i++)
                 {
                     if (args[i] == "--findit-pin") FindIt.Pin(args[i + 1], true);
                     if (args[i] == "--findit-unpin") FindIt.Pin(args[i + 1], false);
                     if (args[i] is "--findit-link" or "--findit-unlink" && i + 2 < args.Length) FindIt.Link(args[i + 1], args[i + 2], args[i] == "--findit-link");
                 }
-                if (Value("--bisect-start") is { } bsig) { ModOrganizer.Attach(g); var r0 = Scanner.Scan(g); Bisect.Start(null!, r0, bsig); }
+                if (Value("--bisect-start") is { } bsig)
+                {
+                    ModOrganizer.Attach(g); var r0 = Scanner.Scan(g);
+                    var win = Value("--bisect-recent"); var since = win == null ? null : FindIt.Since(r0, win);
+                    if (win != null && (since == null || Bisect.CandidateCount(r0, since) == 0)) Console.WriteLine("not started: nothing installed or updated in that window");
+                    else Bisect.Start(null!, r0, bsig, since, win);
+                }
+                else if (Value("--bisect-recent") is { } rwin)
+                {
+                    ModOrganizer.Attach(g); var r0 = Scanner.Scan(g); var since = FindIt.Since(r0, rwin);
+                    Console.WriteLine(since == null ? "no such window (no good session known?)" : $"since {since:yyyy-MM-dd HH:mm}: {Bisect.CandidateCount(r0, since)} mod(s) to test, {r0.FindIt?.Undated ?? 0} without a date");
+                    if (since != null)
+                        foreach (var d in (r0.FindIt?.Dated ?? new()).Where(x => x.At >= since))
+                            Console.WriteLine($"  {d.At:yyyy-MM-dd HH:mm}  {d.How,-7}  {(d.Kept ? "kept on " : "        ")}{d.Name}");
+                }
                 if (args.Contains("--bisect-stop")) Bisect.Save(null);
                 if (args.Contains("--bisect-continue"))
                 {

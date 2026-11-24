@@ -728,6 +728,17 @@
     "one": "Esta rodada não pode ser tirada da sua configuração atual: do {n} mod que ainda está no teste, pelo menos um tem que estar desligado e um ligado, senão nada pode ser aprendido.",
     "other": "Esta rodada não pode ser tirada da sua configuração atual: dos {n} mods que ainda estão no teste, pelo menos um tem que estar desligado e um ligado, senão nada pode ser aprendido."
   },
+  "bisect.scopeRecent": "Só os mods instalados ou atualizados desde {date}.",
+  "bisect.recentFirst": {
+    "one": "Esta primeira rodada verifica se é mesmo o mod mais recente: o {n} mod instalado ou atualizado nesse período é desligado. Se o erro voltar mesmo assim, ele não é a causa.",
+    "other": "Esta primeira rodada verifica se é mesmo um dos mods mais recentes: os {n} mods instalados ou atualizados nesse período são desligados juntos. Se o erro voltar mesmo assim, nenhum deles é a causa."
+  },
+  "bisect.recentClear": "Não é nenhum dos mods mais recentes.",
+  "bisect.recentClearWhy": {
+    "one": "O erro voltou com o {n} mod instalado ou atualizado desde {date} desligado, então ele não é a causa. Seus outros mods nunca foram testados.",
+    "other": "O erro voltou com todos os {n} mods instalados ou atualizados desde {date} desligados, então nenhum deles é a causa. Seus outros mods nunca foram testados."
+  },
+  "bisect.recentClearNext": "Ligue-os de novo no {manager} e depois cace o mesmo erro outra vez com todos os mods.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "não está mais instalado",
   "chg.stateDisabled": "agora desativado",
@@ -817,6 +828,14 @@
   "host.bisectContinue": {
     "one": "Usar o que está ativado agora para esta rodada?\n\n{n} mod que ainda está no teste está desligado agora e {on} estão ligados. O Crash Doctor usa exatamente isso como esta rodada, em vez da lista que ele pediu, e começa a contar a partir de agora. Nada é alterado no seu gerenciador de mods.",
     "other": "Usar o que está ativado agora para esta rodada?\n\n{n} mods que ainda estão no teste estão desligados agora e {on} estão ligados. O Crash Doctor usa exatamente isso como esta rodada, em vez da lista que ele pediu, e começa a contar a partir de agora. Nada é alterado no seu gerenciador de mods."
+  },
+  "host.bisectStartRecent": {
+    "one": "Caçar {fault} só entre os mods mais recentes?\n\n\"Encontrar\" vai testar só o {n} mod instalado ou atualizado desde {since}. A primeira rodada o desliga, para verificar se o crash vem mesmo dele. Se o crash voltar mesmo assim, esse mod não é a causa e você pode ampliar a caçada para todos os mods. Conte com {rounds} rodada de jogo.\n\nO Crash Doctor nunca muda nada sozinho: você liga e desliga os mods no {manager}, e ele confere o que está realmente ativado e lê o resultado nos seus logs.",
+    "other": "Caçar {fault} só entre os mods mais recentes?\n\n\"Encontrar\" vai testar só os {n} mods instalados ou atualizados desde {since}. A primeira rodada desliga todos juntos, para verificar se o crash vem mesmo de um deles. Se o crash voltar mesmo assim, nenhum deles é a causa e você pode ampliar a caçada para todos os mods. Conte com cerca de {rounds} rodadas de jogo.\n\nO Crash Doctor nunca muda nada sozinho: você liga e desliga os mods no {manager}, e ele confere o que está realmente ativado e lê o resultado nos seus logs."
+  },
+  "host.bisectNoneRecent": {
+    "one": "Nada foi instalado ou atualizado nesse período (fora frameworks e mods fixados), então não há mods novos para testar.\n\nCaçar {fault} no {n} mod que existe, em vez disso?",
+    "other": "Nada foi instalado ou atualizado nesse período (fora frameworks e mods fixados), então não há mods novos para testar.\n\nCaçar {fault} em todos os {n} mods, em vez disso?"
   },
   "host.saveRepair": "Criar uma cópia reparada de {save}?\n\nO Crash Doctor grava um save NOVO, {new}, na sua pasta de saves. O próprio {save} não é alterado.\n\nCarregue {new} no jogo para conferir e guarde {save} até ficar satisfeito. Desfazer remove a cópia de novo.",
   "host.saveUndo": "Remover {new}, a cópia reparada que o Crash Doctor fez?\n\nSó essa pasta é removida, e só se o jogo não tiver salvado por cima dela. Seu save original não é tocado.",
@@ -1040,6 +1059,25 @@
   "ui.bisect.continueHelp": "Não pode ou não quer desligar estes? Use o que está ativado agora para esta rodada.",
   "ui.bisect.continued": "Esta rodada usa a sua própria configuração: o que estava ativado quando você escolheu continuar.",
   "ui.bisect.kept": "Mantidos ligados durante toda a busca (fixados, ou necessários para um mod fixado)",
+  "ui.bisect.scopeHead": "Quais mods testar",
+  "ui.bisect.scopeAll": "Todos os mods",
+  "ui.bisect.scopeGood": "Desde a minha última sessão boa, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Último {n} dia",
+    "other": "Últimos {n} dias"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} mod instalado ou atualizado desde {date}",
+    "other": "{n} mods instalados ou atualizados desde {date}"
+  },
+  "ui.bisect.keptOn": "fica ligado",
+  "ui.bisect.recentNone": "Nada foi instalado ou atualizado nesse período (fora frameworks e mods fixados), então uma caçada abaixo testa todos os {n} mods.",
+  "ui.bisect.recentLead": "Uma caçada abaixo testa só estes. A primeira rodada desliga todos juntos, para verificar se o crash vem mesmo de um deles; se voltar mesmo assim, você pode ampliar a caçada para todos os mods. Mods marcados \"fica ligado\" são frameworks ou estão fixados, e ficam ligados como em toda caçada.",
+  "ui.bisect.undated": {
+    "one": "Não foi possível ler a data de instalação de {n} mod, então uma caçada entre os mods mais recentes o deixa de fora.",
+    "other": "Não foi possível ler a data de instalação de {n} mods, então uma caçada entre os mods mais recentes os deixa de fora."
+  },
+  "ui.bisect.widen": "Caçar de novo com todos os mods",
   "ui.findit.title": "Mantidos juntos, mantidos ligados",
   "ui.findit.lead": "O Encontrar desliga um mod junto com todos os mods que precisam dele, para que o jogo ainda consiga iniciar.",
   "ui.findit.read": "Lido neste PC: {sources}. Adicione abaixo o que faltar.",
@@ -1049,6 +1087,8 @@
   "ui.findit.src.cet": "GetMod do CET",
   "ui.findit.src.folder": "arquivos na pasta dele",
   "ui.findit.src.manual": "adicionado por você",
+  "ui.findit.how.modio": "menu de mods do jogo",
+  "ui.findit.how.files": "arquivo mais recente",
   "ui.findit.pinned": "Sempre ligados",
   "ui.findit.noPins": "Nada fixado.",
   "ui.findit.neededByPin": "necessário para um mod fixado",

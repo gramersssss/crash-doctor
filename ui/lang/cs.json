@@ -890,6 +890,19 @@
     "few": "Toto kolo nejde převzít z tvého současného nastavení: ze {n} modů, které jsou ještě v testu, musí být aspoň jeden vypnutý a jeden zapnutý, jinak se nedá nic zjistit.",
     "other": "Toto kolo nejde převzít z tvého současného nastavení: z {n} modů, které jsou ještě v testu, musí být aspoň jeden vypnutý a jeden zapnutý, jinak se nedá nic zjistit."
   },
+  "bisect.scopeRecent": "Jen mody nainstalované nebo aktualizované od {date}.",
+  "bisect.recentFirst": {
+    "one": "Toto první kolo ověřuje, jestli jde vůbec o nejnovější mod: {n} mod nainstalovaný nebo aktualizovaný v té době se vypne. Pokud se chyba stejně vrátí, není příčinou.",
+    "few": "Toto první kolo ověřuje, jestli jde vůbec o jeden z nejnovějších modů: všechny {n} mody nainstalované nebo aktualizované v té době se vypnou najednou. Pokud se chyba stejně vrátí, žádný z nich není příčinou.",
+    "other": "Toto první kolo ověřuje, jestli jde vůbec o jeden z nejnovějších modů: všech {n} modů nainstalovaných nebo aktualizovaných v té době se vypne najednou. Pokud se chyba stejně vrátí, žádný z nich není příčinou."
+  },
+  "bisect.recentClear": "Není to žádný z nejnovějších modů.",
+  "bisect.recentClearWhy": {
+    "one": "Chyba se vrátila, i když byl {n} mod nainstalovaný nebo aktualizovaný od {date} vypnutý, takže není příčinou. Ostatní mody se nikdy netestovaly.",
+    "few": "Chyba se vrátila, i když byly všechny {n} mody nainstalované nebo aktualizované od {date} vypnuté, takže žádný z nich není příčinou. Ostatní mody se nikdy netestovaly.",
+    "other": "Chyba se vrátila, i když bylo všech {n} modů nainstalovaných nebo aktualizovaných od {date} vypnutých, takže žádný z nich není příčinou. Ostatní mody se nikdy netestovaly."
+  },
+  "bisect.recentClearNext": "Zapni je znovu v aplikaci {manager} a pak hledej stejnou chybu znovu mezi všemi mody.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "už není nainstalovaný",
   "chg.stateDisabled": "nyní vypnutý",
@@ -994,6 +1007,16 @@
     "one": "Použít pro toto kolo to, co je teď zapnuté?\n\n{n} mod, který je ještě v testu, je teď vypnutý a zapnutých je {on}. Crash Doctor vezme přesně tohle jako toto kolo místo seznamu, o který žádal, a začne počítat od teď. Ve tvém správci modů se nic nemění.",
     "few": "Použít pro toto kolo to, co je teď zapnuté?\n\n{n} mody, které jsou ještě v testu, jsou teď vypnuté a zapnutých je {on}. Crash Doctor vezme přesně tohle jako toto kolo místo seznamu, o který žádal, a začne počítat od teď. Ve tvém správci modů se nic nemění.",
     "other": "Použít pro toto kolo to, co je teď zapnuté?\n\n{n} modů, které jsou ještě v testu, je teď vypnutých a zapnutých je {on}. Crash Doctor vezme přesně tohle jako toto kolo místo seznamu, o který žádal, a začne počítat od teď. Ve tvém správci modů se nic nemění."
+  },
+  "host.bisectStartRecent": {
+    "one": "Hledat {fault} jen mezi nejnovějšími mody?\n\n„Najít příčinu“ otestuje jen {n} mod nainstalovaný nebo aktualizovaný od {since}. První kolo ho vypne, aby ověřilo, jestli pád vůbec pochází z něj. Pokud se pád stejně vrátí, tento mod není příčinou a hledání můžeš rozšířit na všechny mody. Počítej s {rounds} kolem hraní.\n\nCrash Doctor sám nikdy nic nemění: mody přepínáš ty v aplikaci {manager} a on kontroluje, co je opravdu zapnuté, a čte výsledek z tvých logů.",
+    "few": "Hledat {fault} jen mezi nejnovějšími mody?\n\n„Najít příčinu“ otestuje jen {n} mody nainstalované nebo aktualizované od {since}. První kolo je vypne všechny najednou, aby ověřilo, jestli pád vůbec pochází z některého z nich. Pokud se pád stejně vrátí, žádný z nich není příčinou a hledání můžeš rozšířit na všechny mody. Počítej asi s {rounds} koly hraní.\n\nCrash Doctor sám nikdy nic nemění: mody přepínáš ty v aplikaci {manager} a on kontroluje, co je opravdu zapnuté, a čte výsledek z tvých logů.",
+    "other": "Hledat {fault} jen mezi nejnovějšími mody?\n\n„Najít příčinu“ otestuje jen {n} modů nainstalovaných nebo aktualizovaných od {since}. První kolo je vypne všechny najednou, aby ověřilo, jestli pád vůbec pochází z některého z nich. Pokud se pád stejně vrátí, žádný z nich není příčinou a hledání můžeš rozšířit na všechny mody. Počítej asi s {rounds} koly hraní.\n\nCrash Doctor sám nikdy nic nemění: mody přepínáš ty v aplikaci {manager} a on kontroluje, co je opravdu zapnuté, a čte výsledek z tvých logů."
+  },
+  "host.bisectNoneRecent": {
+    "one": "V té době se nic nenainstalovalo ani neaktualizovalo (kromě frameworků a připnutých modů), takže nejsou žádné nové mody k testování.\n\nHledat místo toho {fault} mezi {n} modem, který máš?",
+    "few": "V té době se nic nenainstalovalo ani neaktualizovalo (kromě frameworků a připnutých modů), takže nejsou žádné nové mody k testování.\n\nHledat místo toho {fault} mezi všemi {n} mody?",
+    "other": "V té době se nic nenainstalovalo ani neaktualizovalo (kromě frameworků a připnutých modů), takže nejsou žádné nové mody k testování.\n\nHledat místo toho {fault} mezi všemi {n} mody?"
   },
   "host.saveRepair": "Vytvořit opravenou kopii uložené pozice {save}?\n\nCrash Doctor zapíše NOVOU uloženou pozici {new} do tvé složky s uloženými pozicemi. Samotná pozice {save} se nemění.\n\nNačti {new} ve hře, abys ji zkontroloval, a {save} si nech, dokud nebudeš spokojený. Zpět kopii zase odstraní.",
   "host.saveUndo": "Odstranit {new}, opravenou kopii, kterou vytvořil Crash Doctor?\n\nOdstraní se jen tato složka, a jen pokud přes ni hra mezitím neuložila. Tvé původní uložené pozice se nic nedotkne.",
@@ -1252,6 +1275,28 @@
   "ui.bisect.continueHelp": "Nemůžeš nebo nechceš tyto mody vypnout? Použij pro toto kolo to, co je teď zapnuté.",
   "ui.bisect.continued": "Toto kolo používá tvoje vlastní nastavení: to, co bylo zapnuté, když jsi zvolil pokračovat.",
   "ui.bisect.kept": "Zapnuté po celé hledání (připnuté nebo potřebné pro připnutý mod)",
+  "ui.bisect.scopeHead": "Které mody testovat",
+  "ui.bisect.scopeAll": "Všechny mody",
+  "ui.bisect.scopeGood": "Od mé poslední dobré relace, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Poslední {n} den",
+    "few": "Poslední {n} dny",
+    "other": "Posledních {n} dní"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} mod nainstalovaný nebo aktualizovaný od {date}",
+    "few": "{n} mody nainstalované nebo aktualizované od {date}",
+    "other": "{n} modů nainstalovaných nebo aktualizovaných od {date}"
+  },
+  "ui.bisect.keptOn": "zůstává zapnutý",
+  "ui.bisect.recentNone": "V té době se nic nenainstalovalo ani neaktualizovalo (kromě frameworků a připnutých modů), takže hledání níže otestuje všechny mody ({n}).",
+  "ui.bisect.recentLead": "Hledání níže testuje jen tyto mody. První kolo je vypne všechny najednou, aby ověřilo, jestli pád vůbec pochází z některého z nich; pokud se stejně vrátí, můžeš hledání rozšířit na všechny mody. Mody označené „zůstává zapnutý“ jsou frameworky nebo připnuté a zůstávají zapnuté jako při každém hledání.",
+  "ui.bisect.undated": {
+    "one": "U {n} modu se nepodařilo přečíst datum instalace, takže ho hledání mezi nejnovějšími mody vynechá.",
+    "few": "U {n} modů se nepodařilo přečíst datum instalace, takže je hledání mezi nejnovějšími mody vynechá.",
+    "other": "U {n} modů se nepodařilo přečíst datum instalace, takže je hledání mezi nejnovějšími mody vynechá."
+  },
+  "ui.bisect.widen": "Hledat znovu mezi všemi mody",
   "ui.findit.title": "Drží se pohromadě, zůstávají zapnuté",
   "ui.findit.lead": "Najít příčinu vypíná mod spolu se všemi mody, které ho potřebují, aby hra pořád mohla naběhnout.",
   "ui.findit.read": "Načteno z tohoto PC: {sources}. Co chybí, přidej níže.",
@@ -1261,6 +1306,8 @@
   "ui.findit.src.cet": "GetMod v CET",
   "ui.findit.src.folder": "soubory v jeho složce",
   "ui.findit.src.manual": "přidáno tebou",
+  "ui.findit.how.modio": "herní menu modů",
+  "ui.findit.how.files": "nejnovější soubor",
   "ui.findit.pinned": "Vždy zapnuté",
   "ui.findit.noPins": "Nic není připnuté.",
   "ui.findit.neededByPin": "potřebný pro připnutý mod",

@@ -645,6 +645,15 @@
   "bisect.continueNothing": {
     "other": "現在の構成ではこのラウンドを実行できません。まだテスト対象の{n}個のMODのうち、少なくとも1つがオフで1つがオンでなければ、何もわかりません。"
   },
+  "bisect.scopeRecent": "{date}以降にインストールまたは更新されたMODのみ。",
+  "bisect.recentFirst": {
+    "other": "最初のラウンドでは、そもそも最新のMODが原因かどうかを確かめます。この期間にインストールまたは更新された{n}個のMODをまとめてオフにします。それでも同じエラーが出れば、どれも原因ではありません。"
+  },
+  "bisect.recentClear": "最新のMODのどれかではありません。",
+  "bisect.recentClearWhy": {
+    "other": "{date}以降にインストールまたは更新された{n}個のMODをオフにしても同じエラーが出たため、どれも原因ではありません。ほかのMODはまだ一度もテストされていません。"
+  },
+  "bisect.recentClearNext": "{manager}でそれらをオンに戻してから、すべてのMODで同じエラーをもう一度追跡してください。",
   "chg.withState": "{text}（{state}）",
   "chg.stateGone": "現在はインストールされていません",
   "chg.stateDisabled": "現在は無効",
@@ -726,6 +735,12 @@
   "host.bisectStop": "二分探索を中止し、進捗を破棄しますか？\n\nMODは現在の状態のまま残ります。準備ができたら、オフにしたMODを{manager}でオンに戻してください。",
   "host.bisectContinue": {
     "other": "今オンになっている構成をこのラウンドに使いますか？\n\nまだテスト対象のMODのうち、{n}個が現在オフで、{on}個がオンです。Crash Doctorは、指示したリストの代わりにこの状態をそのままこのラウンドとして扱い、今からカウントを始めます。MODマネージャーでは何も変更されません。"
+  },
+  "host.bisectStartRecent": {
+    "other": "{fault}を最新のMODの中だけで追跡しますか？\n\n「原因を探す」は{since}以降にインストールまたは更新された{n}個のMODだけをテストします。最初のラウンドでそれらをまとめてオフにし、そもそもクラッシュがそのどれかから来ているのかを確かめます。それでもクラッシュが出れば、どれも原因ではないので、追跡をすべてのMODに広げられます。プレイはおよそ{rounds}ラウンドの見込みです。\n\nCrash Doctorは自分では何も変更しません。MODの切り替えは{manager}であなたが行い、Crash Doctorは実際に有効なものを確認して、結果をログから読み取ります。"
+  },
+  "host.bisectNoneRecent": {
+    "other": "この期間には何もインストールも更新もされていません（フレームワークとピン留めしたMODを除く）。テストする新しいMODはありません。\n\n代わりに{fault}を全{n}個のMODで追跡しますか？"
   },
   "host.saveRepair": "{save}の修復済みコピーを作成しますか？\n\nCrash Doctorは新しいセーブ{new}をセーブフォルダーに書き込みます。{save}自体は変更されません。\n\nゲームで{new}をロードして確認し、納得できるまで{save}は残しておいてください。「元に戻す」でコピーを再び削除できます。",
   "host.saveUndo": "Crash Doctorが作成した修復済みコピー{new}を削除しますか？\n\n削除されるのはそのフォルダーだけで、ゲームがそれに上書き保存していない場合に限ります。元のセーブには手を付けません。",
@@ -931,6 +946,22 @@
   "ui.bisect.continueHelp": "これらをオフにできない、またはしたくない場合は、このラウンドでは代わりに今オンになっている構成を使ってください。",
   "ui.bisect.continued": "このラウンドはあなた自身の構成を使っています。続けることを選んだ時点でオンになっていたものです。",
   "ui.bisect.kept": "探索中ずっとオンのまま（固定済み、または固定したMODが必要とするもの）",
+  "ui.bisect.scopeHead": "テストするMOD",
+  "ui.bisect.scopeAll": "すべてのMOD",
+  "ui.bisect.scopeGood": "最後の正常なセッション以降（{date}）",
+  "ui.bisect.scopeDays": {
+    "other": "過去{n}日"
+  },
+  "ui.bisect.recentHead": {
+    "other": "{date}以降にインストールまたは更新されたMOD：{n}個"
+  },
+  "ui.bisect.keptOn": "オンのまま",
+  "ui.bisect.recentNone": "この期間には何もインストールも更新もされていません（フレームワークとピン留めしたMODを除く）。下の追跡では全{n}個のMODをテストします。",
+  "ui.bisect.recentLead": "下の追跡ではこれらだけをテストします。最初のラウンドでまとめてオフにし、そもそもクラッシュがそのどれかから来ているのかを確かめます。それでも出れば、追跡をすべてのMODに広げられます。「オンのまま」のMODはフレームワークかピン留めしたもので、どの追跡でもオンのままです。",
+  "ui.bisect.undated": {
+    "other": "{n}個のMODはインストール日を読み取れなかったため、最新のMODの追跡には含まれません。"
+  },
+  "ui.bisect.widen": "すべてのMODでもう一度追跡",
   "ui.findit.title": "まとめて扱い、オンのまま保つ",
   "ui.findit.lead": "「原因を探す」は、MODをオフにするとき、それを必要とするすべてのMODも一緒にオフにします。そのため、ゲームは起動できます。",
   "ui.findit.read": "このPCから読み取ったもの：{sources}。足りないものは下で追加してください。",
@@ -940,6 +971,8 @@
   "ui.findit.src.cet": "CETのGetMod",
   "ui.findit.src.folder": "フォルダー内のファイル",
   "ui.findit.src.manual": "手動で追加",
+  "ui.findit.how.modio": "ゲームのMODメニュー",
+  "ui.findit.how.files": "最新のファイル",
   "ui.findit.pinned": "常にオン",
   "ui.findit.noPins": "固定されているものはありません。",
   "ui.findit.neededByPin": "固定したMODが必要としている",

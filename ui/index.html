@@ -212,6 +212,15 @@ button.mark:hover{filter:brightness(.94)}
 .pick{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:14px 16px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .pick .sig{font-family:var(--mono);font-size:13px;color:var(--ink)}
 .pick .meta{font-size:12.5px;color:var(--steel);margin-top:3px}
+/* which mods a new hunt tests: all, or only the recently installed or updated (0.8.3) */
+.bscope{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:14px 16px;margin-top:10px}
+.bscope .chips{display:flex;flex-wrap:wrap;gap:6px}
+.bscope .chips .fchip b{font-weight:600;margin-left:4px}
+.bscope p{font-size:13px;line-height:1.55;color:var(--steel);margin:10px 0 0}
+.bscope .checklist li .why{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.bscope .checklist li.kept b{color:var(--steel)}
+.bscope .checklist li.kept .tick{color:var(--steel)}
+.bstat .scope{font-size:12px;margin-top:10px;line-height:1.5;color:var(--ink)}
 /* what was rewriting the map underfoot at the moment of the crash */
 .area{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 22px 16px;margin-top:18px}
 .area .sub{font-size:12.5px;color:var(--steel);margin:-4px 0 14px;line-height:1.5}
@@ -1171,10 +1180,11 @@ function renderBisect(r){
     var intro='<h2>'+esc(t('ui.bisect.title'))+'</h2>'+
       '<p class="lead">'+esc(t('ui.bisect.lead',{manager:mgrName(r)}))+'</p>';
     if(!groups.length){ host.innerHTML=intro+'<div class="empty">'+esc(t('ui.bisect.none'))+'</div>'+findItPanel(r); return; }
-    host.innerHTML=intro+'<p class="eyebrow">'+esc(t('ui.bisect.pick'))+'</p>'+groups.map(function(g){
+    var sc=bScope(r);
+    host.innerHTML=intro+sc.html+'<p class="eyebrow" style="margin-top:18px">'+esc(t('ui.bisect.pick'))+'</p>'+groups.map(function(g){
       return '<div class="pick"><div><div class="sig">'+esc(g.signature)+'</div>'+(g.symbol?'<div class="meta mono">'+esc(g.symbol)+'</div>':'')+'<div class="meta">'+esc(tp('ui.bisect.crashes',g.count))+' · '+esc(g.exception)+' · '+esc(t('ui.bisect.range',{from:fmtDate(g.firstSeen),to:fmtDate(g.lastSeen)}))+' · '+esc(g.current?t('ui.bisect.still'):t('ui.bisect.notSince'))+'</div>'+
         (g.minutesToBeat?'<div class="meta">'+t('ui.bisect.mustLast',{min:'<b>'+g.minutesToBeat+'</b>'})+' '+esc(g.thresholdNote||'')+'</div>':'')+'</div>'+
-        '<button class="btn primary" onclick="act('+esc(JSON.stringify("bisect:start:"+g.signature))+')">'+esc(t('ui.bisect.hunt'))+'</button></div>';
+        '<button class="btn primary" onclick="act('+esc(JSON.stringify((sc.win?"bisect:startrecent:"+sc.win+":":"bisect:start:")+g.signature))+')">'+esc(t('ui.bisect.hunt'))+'</button></div>';
     }).join("")+findItPanel(r);
     return;
   }
@@ -1190,10 +1200,13 @@ function renderBisect(r){
     '<dt>'+esc(t('ui.bisect.round'))+'</dt><dd>'+b.stepNumber+'</dd>'+
     (b.status==="running"?'<dt>'+esc(t('ui.bisect.left'))+'</dt><dd>'+b.stepsLeft+'</dd><dt>'+esc(t('ui.bisect.beat'))+'</dt><dd>'+esc(t('ui.dur.min',{m:b.minutesToBeat}))+'</dd>':"")+
     '</dl>'+(b.thresholdNote?'<div class="muted" style="font-size:12px;margin-top:10px;line-height:1.5">'+esc(b.thresholdNote)+'</div>':'')+
+    (b.scope?'<div class="scope">'+esc(b.scope)+'</div>':'')+
     '<div class="row" style="margin-top:12px"><button class="btn" onclick="act(\'bisect:stop\')">'+esc(b.status==="running"?t('ui.bisect.stop'):t('ui.bisect.clear'))+'</button></div></div>'+
     (b.history&&b.history.length?'<div class="bhist"><p class="eyebrow">'+esc(t('ui.bisect.settled'))+'</p>'+b.history.map(function(h){return "<div>"+esc(h)+"</div>";}).join("")+"</div>":"");
 
   var main='<h2>'+esc(b.headline)+'</h2><p class="lead">'+esc(b.detail)+'</p>';
+  if(b.scopeNote&&b.status==="running") main+='<p class="lead">'+esc(b.scopeNote)+'</p>';
+  if(b.widen) main+='<div class="row"><button class="btn primary" onclick="act(\'bisect:widen\')">'+esc(t('ui.bisect.widen'))+'</button></div>';
   if(b.status==="running"){
     main+='<div class="steps">'+bars+'</div>';
     var offSet={}; (b.turnOff||[]).forEach(function(n){offSet[n]=1;});
@@ -1213,6 +1226,37 @@ function renderBisect(r){
         b.kept.map(function(n){return '<li><span class="tick">●</span><b>'+esc(n)+"</b></li>";}).join("")+"</ul></div>";
   }
   host.innerHTML='<div class="bx"><div>'+main+"</div>"+right+"</div>"+findItPanel(r);
+}
+
+// Which mods a new hunt tests (0.8.3): every mod, or only those installed or updated in a window. The dates come from
+// the engine (ModDates.cs); each row shows its date so the player sees why a mod is in. Frameworks and pinned mods are
+// listed but kept on, as in every hunt. The pick is remembered for this window only.
+var B_SCOPE='all';
+function bScopeSince(f,w){ return w==='s'?(f.lastGood?new Date(f.lastGood).getTime():null):Date.now()-parseInt(w,10)*864e5; }
+function bScopeRows(f,w){ var s=bScopeSince(f,w); if(s==null) return []; return (f.dated||[]).filter(function(d){ return new Date(d.at).getTime()>=s; }); }
+function bScopeSet(w){ B_SCOPE=w; if(REPORT) renderBisect(REPORT); }
+function bScope(r){
+  var f=r.findIt; if(!f||window.EXPORTED||!f.dated) return {html:'',win:null};
+  var wins=(f.lastGood?['s']:[]).concat(['1','3','7','14']);
+  if(B_SCOPE!=='all'&&wins.indexOf(B_SCOPE)<0) B_SCOPE='all';
+  var all=f.testable||0;
+  var chip=function(w,label,n){ return '<button class="fchip'+(B_SCOPE===w?' on':'')+'" onclick="bScopeSet('+esc(JSON.stringify(w))+')">'+esc(label)+'<b>'+n+'</b></button>'; };
+  var html='<div class="bscope"><p class="eyebrow" style="margin:0 0 8px">'+esc(t('ui.bisect.scopeHead'))+'</p><div class="chips">'+chip('all',t('ui.bisect.scopeAll'),all)
+    +wins.map(function(w){ var n=bScopeRows(f,w).filter(function(d){return !d.kept;}).length;
+      return chip(w,w==='s'?t('ui.bisect.scopeGood',{date:fmtDate(f.lastGood)}):tp('ui.bisect.scopeDays',parseInt(w,10)),n); }).join('')+'</div>';
+  var win=null;
+  if(B_SCOPE!=='all'){
+    var rows=bScopeRows(f,B_SCOPE), test=rows.filter(function(d){return !d.kept;}), since=bScopeSince(f,B_SCOPE);
+    var how=function(h){ return h==='vortex'||h==='staging'?'Vortex':h==='mo2'?'Mod Organizer 2':t('ui.findit.how.'+h); };
+    if(test.length){
+      win=B_SCOPE;
+      html+='<div class="checklist"><div class="h"><span>'+esc(tp('ui.bisect.recentHead',test.length,{date:fmtDate(new Date(since).toISOString())}))+'</span></div><ul>'
+        +rows.map(function(d){ return '<li'+(d.kept?' class="kept"':'')+'><span class="tick">'+(d.kept?'●':'○')+'</span><b>'+esc(d.name)+'</b><span class="why" title="'+esc(how(d.how))+'">'+esc((d.kept?t('ui.bisect.keptOn')+' · ':'')+fmtDate(d.at))+'</span></li>'; }).join('')+'</ul></div>'
+        +'<p>'+esc(t('ui.bisect.recentLead'))+'</p>';
+    } else html+='<p>'+esc(t('ui.bisect.recentNone',{n:all}))+'</p>';
+    if(f.undated) html+='<p>'+esc(tp('ui.bisect.undated',f.undated))+'</p>';
+  }
+  return {html:html+'</div>',win:win};
 }
 
 // Groups and "always on" (0.8.2): what Find it keeps together and keeps on, and the player's own additions.

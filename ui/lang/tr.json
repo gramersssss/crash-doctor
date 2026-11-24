@@ -728,6 +728,17 @@
     "one": "Bu tur mevcut kurulumunuzdan alınamaz: hâlâ testte olan {n} moddan en az biri kapalı, biri açık olmalı, yoksa hiçbir şey öğrenilemez.",
     "other": "Bu tur mevcut kurulumunuzdan alınamaz: hâlâ testte olan {n} moddan en az biri kapalı, biri açık olmalı, yoksa hiçbir şey öğrenilemez."
   },
+  "bisect.scopeRecent": "Yalnızca {date} tarihinden beri kurulan veya güncellenen modlar.",
+  "bisect.recentFirst": {
+    "one": "Bu ilk tur, sorunun gerçekten en yeni moddan gelip gelmediğini sorar: o sürede kurulan veya güncellenen {n} mod kapatılır. Hata yine de dönerse sebep o değildir.",
+    "other": "Bu ilk tur, sorunun gerçekten en yeni modlardan birinden gelip gelmediğini sorar: o sürede kurulan veya güncellenen {n} modun hepsi birlikte kapatılır. Hata yine de dönerse hiçbiri sebep değildir."
+  },
+  "bisect.recentClear": "En yeni modlardan biri değil.",
+  "bisect.recentClearWhy": {
+    "one": "{date} tarihinden beri kurulan veya güncellenen {n} mod kapalıyken hata yine döndü, yani sebep o değil. Diğer modların hiç test edilmedi.",
+    "other": "{date} tarihinden beri kurulan veya güncellenen {n} modun hepsi kapalıyken hata yine döndü, yani hiçbiri sebep değil. Diğer modların hiç test edilmedi."
+  },
+  "bisect.recentClearNext": "Onları {manager} içinde yeniden aç, sonra aynı hatayı tüm modlarla bir kez daha ara.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "artık kurulu değil",
   "chg.stateDisabled": "şimdi devre dışı",
@@ -817,6 +828,14 @@
   "host.bisectContinue": {
     "one": "Bu tur için şu anda açık olanlar kullanılsın mı?\n\nHâlâ testte olan modlardan {n} tanesi şu anda kapalı, {on} tanesi açık. Crash Doctor, istediği liste yerine tam olarak bunu bu tur olarak alır ve saymaya şimdi başlar. Mod yöneticinizde hiçbir şey değiştirilmez.",
     "other": "Bu tur için şu anda açık olanlar kullanılsın mı?\n\nHâlâ testte olan modlardan {n} tanesi şu anda kapalı, {on} tanesi açık. Crash Doctor, istediği liste yerine tam olarak bunu bu tur olarak alır ve saymaya şimdi başlar. Mod yöneticinizde hiçbir şey değiştirilmez."
+  },
+  "host.bisectStartRecent": {
+    "one": "{fault} yalnızca en yeni modlar arasında aransın mı?\n\n\"Bul\" yalnızca {since} tarihinden beri kurulan veya güncellenen {n} modu test edecek. İlk tur onu kapatır ve çökmenin gerçekten ondan gelip gelmediğine bakar. Çökme yine de dönerse sebep o mod değildir ve aramayı tüm modlara genişletebilirsin. {rounds} tur oyun bekle.\n\nCrash Doctor kendisi hiçbir şeyi değiştirmez: modları {manager} içinde sen açıp kapatırsın, o da gerçekten neyin etkin olduğunu kontrol eder ve sonucu günlüklerinden okur.",
+    "other": "{fault} yalnızca en yeni modlar arasında aransın mı?\n\n\"Bul\" yalnızca {since} tarihinden beri kurulan veya güncellenen {n} modu test edecek. İlk tur hepsini birlikte kapatır ve çökmenin gerçekten bunlardan birinden gelip gelmediğine bakar. Çökme yine de dönerse hiçbiri sebep değildir ve aramayı tüm modlara genişletebilirsin. Yaklaşık {rounds} tur oyun bekle.\n\nCrash Doctor kendisi hiçbir şeyi değiştirmez: modları {manager} içinde sen açıp kapatırsın, o da gerçekten neyin etkin olduğunu kontrol eder ve sonucu günlüklerinden okur."
+  },
+  "host.bisectNoneRecent": {
+    "one": "O sürede hiçbir şey kurulmadı veya güncellenmedi (çatı modlar ve sabitlenen modlar hariç), yani test edilecek yeni mod yok.\n\nBunun yerine {fault} mevcut {n} mod içinde aransın mı?",
+    "other": "O sürede hiçbir şey kurulmadı veya güncellenmedi (çatı modlar ve sabitlenen modlar hariç), yani test edilecek yeni mod yok.\n\nBunun yerine {fault} tüm {n} mod içinde aransın mı?"
   },
   "host.saveRepair": "Şu kaydın onarılmış bir kopyası oluşturulsun mu: {save}?\n\nCrash Doctor kayıt klasörünüze YENİ bir kayıt yazar: {new}. Orijinal kayıt ({save}) değiştirilmez.\n\nKontrol etmek için yeni kaydı ({new}) oyunda yükleyin ve memnun kalana kadar orijinali ({save}) saklayın. Geri al, kopyayı yeniden kaldırır.",
   "host.saveUndo": "Crash Doctor'ın oluşturduğu onarılmış kopya kaldırılsın mı: {new}?\n\nYalnızca o klasör kaldırılır, o da yalnızca oyun onun üzerine kayıt yapmadıysa. Orijinal kaydınıza dokunulmaz.",
@@ -1040,6 +1059,25 @@
   "ui.bisect.continueHelp": "Bunları kapatamıyor veya kapatmak istemiyor musunuz? Bunun yerine bu tur için şu anda açık olanları kullanın.",
   "ui.bisect.continued": "Bu tur sizin kendi kurulumunuzu kullanıyor: devam etmeyi seçtiğinizde açık olanları.",
   "ui.bisect.kept": "Arama boyunca açık tutulur (sabitlenmiş ya da sabitlenmiş bir modun ihtiyaç duyduğu)",
+  "ui.bisect.scopeHead": "Hangi modlar test edilsin",
+  "ui.bisect.scopeAll": "Tüm modlar",
+  "ui.bisect.scopeGood": "Son iyi oturumumdan beri, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Son {n} gün",
+    "other": "Son {n} gün"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{date} tarihinden beri kurulan veya güncellenen {n} mod",
+    "other": "{date} tarihinden beri kurulan veya güncellenen {n} mod"
+  },
+  "ui.bisect.keptOn": "açık kalır",
+  "ui.bisect.recentNone": "O sürede hiçbir şey kurulmadı veya güncellenmedi (çatı modlar ve sabitlenen modlar hariç), bu yüzden aşağıdaki arama tüm {n} modu test eder.",
+  "ui.bisect.recentLead": "Aşağıdaki arama yalnızca bunları test eder. İlk turu hepsini birlikte kapatır ve çökmenin gerçekten bunlardan birinden gelip gelmediğine bakar; yine de dönerse aramayı tüm modlara genişletebilirsin. \"Açık kalır\" işaretli modlar çatı modlar veya sabitlenmiş modlardır ve her aramada olduğu gibi açık kalır.",
+  "ui.bisect.undated": {
+    "one": "{n} mod için kurulum tarihi okunamadı, bu yüzden en yeni modlar arasındaki arama onu dışarıda bırakır.",
+    "other": "{n} mod için kurulum tarihi okunamadı, bu yüzden en yeni modlar arasındaki arama onları dışarıda bırakır."
+  },
+  "ui.bisect.widen": "Tüm modlarla yeniden ara",
   "ui.findit.title": "Birlikte tutulur, açık tutulur",
   "ui.findit.lead": "Bul, oyunun yine de başlayabilmesi için bir modu, ona ihtiyaç duyan bütün modlarla birlikte kapatır.",
   "ui.findit.read": "Bu bilgisayarda okunan: {sources}. Eksik olanları aşağıya ekleyin.",
@@ -1049,6 +1087,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "klasöründeki dosyalar",
   "ui.findit.src.manual": "sizin eklediğiniz",
+  "ui.findit.how.modio": "oyunun mod menüsü",
+  "ui.findit.how.files": "en yeni dosya",
   "ui.findit.pinned": "Her zaman açık",
   "ui.findit.noPins": "Sabitlenmiş bir şey yok.",
   "ui.findit.neededByPin": "sabitlenmiş bir modun ihtiyaç duyduğu",

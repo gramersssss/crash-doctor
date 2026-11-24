@@ -645,6 +645,15 @@
   "bisect.continueNothing": {
     "other": "현재 구성으로는 이 라운드를 진행할 수 없습니다. 아직 테스트 중인 모드 {n}개 중 적어도 하나는 꺼져 있고 하나는 켜져 있어야 합니다. 그렇지 않으면 아무것도 알아낼 수 없습니다."
   },
+  "bisect.scopeRecent": "{date} 이후 설치되거나 업데이트된 모드만.",
+  "bisect.recentFirst": {
+    "other": "첫 라운드에서는 애초에 최신 모드가 원인인지 확인합니다. 그 기간에 설치되거나 업데이트된 모드 {n}개를 한꺼번에 끕니다. 그래도 같은 오류가 다시 나면 그중 어느 것도 원인이 아닙니다."
+  },
+  "bisect.recentClear": "최신 모드 중 하나가 아닙니다.",
+  "bisect.recentClearWhy": {
+    "other": "{date} 이후 설치되거나 업데이트된 모드 {n}개를 모두 끈 상태에서도 같은 오류가 다시 났으므로, 그중 어느 것도 원인이 아닙니다. 나머지 모드는 한 번도 테스트되지 않았습니다."
+  },
+  "bisect.recentClearNext": "{manager}에서 다시 켠 다음, 모든 모드로 같은 오류를 다시 찾아보세요.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "더 이상 설치되어 있지 않음",
   "chg.stateDisabled": "현재 비활성화됨",
@@ -726,6 +735,12 @@
   "host.bisectStop": "원인 찾기를 중지하고 진행 상황을 지울까요?\n\n모드는 지금 상태 그대로 남습니다. 준비되면 끈 모드를 {manager}에서 다시 켜세요.",
   "host.bisectContinue": {
     "other": "지금 켜져 있는 구성을 이 라운드에 사용할까요?\n\n아직 테스트 중인 모드 중 {n}개가 지금 꺼져 있고 {on}개가 켜져 있습니다. Crash Doctor는 요청한 목록 대신 이 상태를 그대로 이번 라운드로 삼고, 지금부터 시간을 셉니다. 모드 관리자에서는 아무것도 바뀌지 않습니다."
+  },
+  "host.bisectStartRecent": {
+    "other": "{fault} 오류를 최신 모드 중에서만 찾을까요?\n\n\"원인 찾기\"는 {since} 이후 설치되거나 업데이트된 모드 {n}개만 테스트합니다. 첫 라운드에서 이 모드들을 한꺼번에 꺼서, 애초에 크래시가 그중 하나에서 오는지 확인합니다. 그래도 크래시가 다시 나면 그중 어느 것도 원인이 아니므로 모든 모드로 찾기를 넓힐 수 있습니다. 플레이는 약 {rounds}라운드가 필요합니다.\n\nCrash Doctor는 직접 아무것도 바꾸지 않습니다. 모드는 {manager}에서 직접 켜고 끄고, Crash Doctor는 실제로 켜진 것을 확인한 뒤 로그에서 결과를 읽습니다."
+  },
+  "host.bisectNoneRecent": {
+    "other": "그 기간에는 설치되거나 업데이트된 것이 없습니다(프레임워크와 고정한 모드 제외). 테스트할 새 모드가 없습니다.\n\n대신 {fault} 오류를 모드 {n}개 전체에서 찾을까요?"
   },
   "host.saveRepair": "{save}의 복구된 사본을 만들까요?\n\nCrash Doctor는 새 저장 파일 {new}을(를) 저장 폴더에 씁니다. {save} 자체는 변경되지 않습니다.\n\n게임에서 {new}을(를) 불러와 확인하고, 만족할 때까지 {save}은(는) 보관하세요. 실행 취소하면 사본이 다시 제거됩니다.",
   "host.saveUndo": "Crash Doctor가 만든 복구된 사본 {new}을(를) 제거할까요?\n\n그 폴더만 제거되며, 게임이 그 위에 덮어 저장하지 않은 경우에만 제거됩니다. 원래 저장 파일은 건드리지 않습니다.",
@@ -931,6 +946,22 @@
   "ui.bisect.continueHelp": "이 모드들을 끌 수 없거나 끄고 싶지 않나요? 이번 라운드에는 대신 지금 켜져 있는 구성을 사용하세요.",
   "ui.bisect.continued": "이번 라운드는 직접 구성한 상태를 사용합니다. 계속하기를 선택했을 때 켜져 있던 모드들입니다.",
   "ui.bisect.kept": "찾는 동안 계속 켜 둠(고정됨, 또는 고정된 모드에 필요함)",
+  "ui.bisect.scopeHead": "테스트할 모드",
+  "ui.bisect.scopeAll": "모든 모드",
+  "ui.bisect.scopeGood": "마지막 정상 세션 이후, {date}",
+  "ui.bisect.scopeDays": {
+    "other": "최근 {n}일"
+  },
+  "ui.bisect.recentHead": {
+    "other": "{date} 이후 설치되거나 업데이트된 모드 {n}개"
+  },
+  "ui.bisect.keptOn": "켜진 채 유지",
+  "ui.bisect.recentNone": "그 기간에는 설치되거나 업데이트된 것이 없습니다(프레임워크와 고정한 모드 제외). 아래에서 찾기를 시작하면 모드 {n}개 전체를 테스트합니다.",
+  "ui.bisect.recentLead": "아래의 찾기는 이 모드들만 테스트합니다. 첫 라운드에서 한꺼번에 꺼서 애초에 크래시가 그중 하나에서 오는지 확인하고, 그래도 다시 나면 모든 모드로 찾기를 넓힐 수 있습니다. \"켜진 채 유지\"로 표시된 모드는 프레임워크이거나 고정한 모드이며, 어떤 찾기에서도 켜진 채로 둡니다.",
+  "ui.bisect.undated": {
+    "other": "모드 {n}개는 설치 날짜를 읽을 수 없어서 최신 모드 찾기에서 빠집니다."
+  },
+  "ui.bisect.widen": "모든 모드로 다시 찾기",
   "ui.findit.title": "함께 묶고, 켜 둔 채로",
   "ui.findit.lead": "원인 찾기는 모드를 끌 때 그 모드가 필요한 모든 모드도 함께 끕니다. 그래야 게임이 계속 시작될 수 있습니다.",
   "ui.findit.read": "이 PC에서 읽은 출처: {sources}. 빠진 것은 아래에 추가하세요.",
@@ -940,6 +971,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "폴더 안의 파일",
   "ui.findit.src.manual": "직접 추가함",
+  "ui.findit.how.modio": "게임의 모드 메뉴",
+  "ui.findit.how.files": "가장 최근 파일",
   "ui.findit.pinned": "항상 켜짐",
   "ui.findit.noPins": "고정된 것이 없습니다.",
   "ui.findit.neededByPin": "고정된 모드에 필요함",

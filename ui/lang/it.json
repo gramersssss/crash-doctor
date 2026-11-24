@@ -728,6 +728,17 @@
     "one": "Questo turno non può essere preso dalla tua configurazione attuale: della {n} mod ancora nel test, almeno una deve essere disattivata e una attiva, altrimenti non si può scoprire nulla.",
     "other": "Questo turno non può essere preso dalla tua configurazione attuale: delle {n} mod ancora nel test, almeno una deve essere disattivata e una attiva, altrimenti non si può scoprire nulla."
   },
+  "bisect.scopeRecent": "Solo le mod installate o aggiornate dal {date}.",
+  "bisect.recentFirst": {
+    "one": "Questo primo turno verifica se si tratta proprio della mod più recente: la {n} mod installata o aggiornata in quel periodo viene disattivata. Se l’errore torna comunque, non è lei la causa.",
+    "other": "Questo primo turno verifica se si tratta proprio di una delle mod più recenti: tutte le {n} mod installate o aggiornate in quel periodo vengono disattivate insieme. Se l’errore torna comunque, nessuna di loro è la causa."
+  },
+  "bisect.recentClear": "Non è una delle mod più recenti.",
+  "bisect.recentClearWhy": {
+    "one": "L’errore è tornato con la {n} mod installata o aggiornata dal {date} disattivata, quindi non è lei la causa. Le altre tue mod non sono mai state testate.",
+    "other": "L’errore è tornato con tutte le {n} mod installate o aggiornate dal {date} disattivate, quindi nessuna di loro è la causa. Le altre tue mod non sono mai state testate."
+  },
+  "bisect.recentClearNext": "Riattivale in {manager}, poi cerca di nuovo lo stesso errore con tutte le mod.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "non più installata",
   "chg.stateDisabled": "ora disattivata",
@@ -817,6 +828,14 @@
   "host.bisectContinue": {
     "one": "Usare ciò che è attivo adesso per questo turno?\n\n{n} mod ancora nel test è disattivata in questo momento e {on} sono attive. Crash Doctor prende esattamente questo come turno al posto dell'elenco che aveva chiesto, e inizia a contare da adesso. Nel tuo gestore di mod non viene cambiato nulla.",
     "other": "Usare ciò che è attivo adesso per questo turno?\n\n{n} mod ancora nel test sono disattivate in questo momento e {on} sono attive. Crash Doctor prende esattamente questo come turno al posto dell'elenco che aveva chiesto, e inizia a contare da adesso. Nel tuo gestore di mod non viene cambiato nulla."
+  },
+  "host.bisectStartRecent": {
+    "one": "Cercare {fault} solo tra le mod più recenti?\n\n«Trova la causa» testerà solo la {n} mod installata o aggiornata dal {since}. Il primo turno la disattiva, per verificare che il crash venga proprio da lei. Se il crash torna comunque, quella mod non è la causa e potrai estendere la ricerca a tutte le mod. Prevedi {rounds} turno di gioco.\n\nCrash Doctor non cambia mai nulla da solo: sei tu ad attivare o disattivare le mod in {manager}, e lui controlla cosa è davvero attivo e legge il risultato dai tuoi log.",
+    "other": "Cercare {fault} solo tra le mod più recenti?\n\n«Trova la causa» testerà solo le {n} mod installate o aggiornate dal {since}. Il primo turno le disattiva tutte insieme, per verificare che il crash venga proprio da una di loro. Se il crash torna comunque, nessuna è la causa e potrai estendere la ricerca a tutte le mod. Prevedi circa {rounds} turni di gioco.\n\nCrash Doctor non cambia mai nulla da solo: sei tu ad attivare o disattivare le mod in {manager}, e lui controlla cosa è davvero attivo e legge il risultato dai tuoi log."
+  },
+  "host.bisectNoneRecent": {
+    "one": "In quel periodo non è stato installato né aggiornato nulla (framework e mod fissate a parte), quindi non ci sono mod nuove da testare.\n\nCercare invece {fault} sulla {n} mod presente?",
+    "other": "In quel periodo non è stato installato né aggiornato nulla (framework e mod fissate a parte), quindi non ci sono mod nuove da testare.\n\nCercare invece {fault} su tutte le {n} mod?"
   },
   "host.saveRepair": "Creare una copia riparata di {save}?\n\nCrash Doctor scrive un NUOVO salvataggio, {new}, nella tua cartella dei salvataggi. {save} in sé non viene modificato.\n\nCarica {new} nel gioco per controllarlo, e tieni {save} finché non sei soddisfatto. Annulla rimuove di nuovo la copia.",
   "host.saveUndo": "Rimuovere {new}, la copia riparata creata da Crash Doctor?\n\nViene rimossa solo quella cartella, e solo se il gioco non ci ha salvato sopra. Il tuo salvataggio originale non viene toccato.",
@@ -1040,6 +1059,25 @@
   "ui.bisect.continueHelp": "Non puoi o non vuoi disattivare queste? Usa invece ciò che è attivo adesso per questo turno.",
   "ui.bisect.continued": "Questo turno usa la tua configurazione: ciò che era attivo quando hai scelto di continuare.",
   "ui.bisect.kept": "Tenuta attiva per tutta la ricerca (fissata, o richiesta da una mod fissata)",
+  "ui.bisect.scopeHead": "Quali mod testare",
+  "ui.bisect.scopeAll": "Tutte le mod",
+  "ui.bisect.scopeGood": "Dalla mia ultima sessione buona, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Ultimo {n} giorno",
+    "other": "Ultimi {n} giorni"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} mod installata o aggiornata dal {date}",
+    "other": "{n} mod installate o aggiornate dal {date}"
+  },
+  "ui.bisect.keptOn": "resta attiva",
+  "ui.bisect.recentNone": "In quel periodo non è stato installato né aggiornato nulla (framework e mod fissate a parte), quindi una ricerca qui sotto testa tutte le {n} mod.",
+  "ui.bisect.recentLead": "Una ricerca qui sotto testa solo queste. Il suo primo turno le disattiva tutte insieme, per verificare che il crash venga proprio da una di loro; se torna comunque, potrai estendere la ricerca a tutte le mod. Le mod segnate «resta attiva» sono framework o fissate, e restano attive come in ogni ricerca.",
+  "ui.bisect.undated": {
+    "one": "Per {n} mod non è stato possibile leggere una data di installazione, quindi una ricerca tra le mod più recenti la esclude.",
+    "other": "Per {n} mod non è stato possibile leggere una data di installazione, quindi una ricerca tra le mod più recenti le esclude."
+  },
+  "ui.bisect.widen": "Cerca di nuovo con tutte le mod",
   "ui.findit.title": "Tenute insieme, tenute attive",
   "ui.findit.lead": "Trova la causa disattiva una mod insieme a ogni mod che la richiede, così il gioco può comunque avviarsi.",
   "ui.findit.read": "Letto su questo PC: {sources}. Aggiungi qui sotto ciò che manca.",
@@ -1049,6 +1087,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "file nella sua cartella",
   "ui.findit.src.manual": "aggiunto da te",
+  "ui.findit.how.modio": "menu delle mod del gioco",
+  "ui.findit.how.files": "file più recente",
   "ui.findit.pinned": "Sempre attive",
   "ui.findit.noPins": "Nulla di fissato.",
   "ui.findit.neededByPin": "richiesta da una mod fissata",

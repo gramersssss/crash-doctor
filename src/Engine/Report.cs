@@ -97,6 +97,10 @@ public sealed class BisectView
     public List<string> Kept { get; set; } = new();       // pinned, or needed by a pinned mod: never switched off in this run
     public List<string> Broken { get; set; } = new();     // "A needs B, which is off": the game may not load like this
     public bool Continued { get; set; }                   // this round is the player's own setup
+    // 0.8.3: a hunt over only the recently installed or updated mods
+    public string? Scope { get; set; }                    // "only mods installed or updated since ..."
+    public string? ScopeNote { get; set; }                // the first round's question: is it one of them at all
+    public bool Widen { get; set; }                       // it was none of them: offer a hunt over every mod
 }
 
 public sealed class GameInfo

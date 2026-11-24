@@ -242,3 +242,21 @@ English whatever the window shows, because the people answering them mostly read
   it when filled in, because that is where it helps.
 - Crash Doctor never loads into the game, and now says so on the Report page, in the copied summary and on the Nexus
   page: the first question on Barnie's report was whether Crash Doctor itself could be the cause.
+- Find it can test only the mods installed or updated recently (promised to hunthippie on Nexus, 24 Nov 2026: "When
+  something breaks right after an update, the newest mods are the obvious place to start"). Chips above the fault list
+  pick the window: since the last good session (the newest session that ended normally after 15+ minutes, the same
+  floor a clean round must beat) when one is known, or the last 1 / 3 / 7 / 14 days. The session window is the honest
+  one: mods installed after it are exactly the ones no clean session has played with. The days are there because a
+  player often does not have a clean session on record, or knows when they updated.
+- Dates are only what the PC records (`ModDates.cs`): Vortex's `installTime` in its state backup (set on install and on
+  update), or the staging folder's creation time when the mod was installed after the backup was written (checked on
+  the reference PC: the six newest folders were created within a second of their installTime, including ArchiveXL,
+  updated into a folder that kept its old name); MO2's mod folder creation time; the mod menu folder's time; else the
+  newest creation or write time of the mod's own files. Each row shows its date; mods with no readable date are
+  counted and said to be left out. Frameworks and pinned mods are listed with their dates but stay on, as always.
+- A recent-only hunt asks first whether it is one of them at all: round 1 switches every recent mod off together.
+  Halving alone assumes the cause is among the candidates, which is true of "every mod" but not of "the newest few";
+  without that round, a run whose candidates were all innocent would name the last one standing. If the fault comes
+  back with them all off, the run ends "It is not one of the newest mods" with a button to hunt the same fault over
+  every mod. If nothing falls in the window, the page says so and the hunt button tests every mod; if the window
+  empties between drawing the page and the click, the confirmation says so and offers the full hunt.

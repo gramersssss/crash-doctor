@@ -645,6 +645,15 @@
   "bisect.continueNothing": {
     "other": "無法用你目前的設定進行這一輪：在仍受測的 {n} 個模組中，至少要有一個關閉、一個開啟，否則什麼也無法得知。"
   },
+  "bisect.scopeRecent": "僅限 {date} 以來安裝或更新的模組。",
+  "bisect.recentFirst": {
+    "other": "第一輪先確認問題到底是不是出在最新的模組上：這段期間安裝或更新的 {n} 個模組會一起關閉。如果故障仍然出現，那麼它們都不是原因。"
+  },
+  "bisect.recentClear": "不是最新的模組之一。",
+  "bisect.recentClearWhy": {
+    "other": "{date} 以來安裝或更新的 {n} 個模組全部關閉後，故障仍然出現，所以它們都不是原因。你的其他模組從未被測試過。"
+  },
+  "bisect.recentClearNext": "請在{manager}中把它們重新開啟，然後用全部模組再次追查同一個故障。",
   "chg.withState": "{text}（{state}）",
   "chg.stateGone": "已不再安裝",
   "chg.stateDisabled": "現已停用",
@@ -726,6 +735,12 @@
   "host.bisectStop": "要停止排查並捨棄目前的進度嗎？\n\n你的模組會完全維持現在的狀態。準備好之後，請在 {manager} 中重新開啟你關閉的模組。",
   "host.bisectContinue": {
     "other": "這一輪要使用現在開啟的設定嗎？\n\n仍受測的模組中，有 {n} 個現在是關閉的，{on} 個是開啟的。Crash Doctor 會完全以這個狀態作為這一輪，而不是使用它要求的清單，並從現在開始計時。你的模組管理器中不會有任何變更。"
+  },
+  "host.bisectStartRecent": {
+    "other": "只在最新的模組中追查 {fault}？\n\n「找出它」只會測試 {since} 以來安裝或更新的 {n} 個模組。第一輪會把它們一起關閉，先確認崩潰到底是不是來自其中之一。如果崩潰仍然出現，那麼它們都不是原因，你可以把追查擴大到全部模組。預計需要玩大約 {rounds} 輪。\n\nCrash Doctor 自己從不更動任何東西：由你在{manager}中開關模組，它只檢查實際啟用了什麼，並從你的記錄檔中讀取結果。"
+  },
+  "host.bisectNoneRecent": {
+    "other": "這段期間沒有安裝或更新任何東西（框架和已釘選的模組除外），所以沒有新模組可測。\n\n改為在全部 {n} 個模組中追查 {fault}？"
   },
   "host.saveRepair": "要為 {save} 製作一份修復後的副本嗎？\n\nCrash Doctor 會把一個新存檔 {new} 寫入你的存檔資料夾。{save} 本身不會被變更。\n\n請在遊戲中讀取 {new} 來確認，在你滿意之前請保留 {save}。復原會再次移除這份副本。",
   "host.saveUndo": "要移除 Crash Doctor 製作的修復副本 {new} 嗎？\n\n只會移除那個資料夾，而且只在遊戲沒有覆蓋儲存它的情況下才會移除。你的原始存檔不會被動到。",
@@ -931,6 +946,22 @@
   "ui.bisect.continueHelp": "無法或不想關閉這些嗎？那這一輪就改用現在開啟的設定。",
   "ui.bisect.continued": "這一輪使用你自己的設定：也就是你選擇繼續時開啟的內容。",
   "ui.bisect.kept": "整個排查期間保持開啟（已釘選，或是已釘選的模組需要它）",
+  "ui.bisect.scopeHead": "要測試哪些模組",
+  "ui.bisect.scopeAll": "全部模組",
+  "ui.bisect.scopeGood": "自我上次正常的工作階段以來，{date}",
+  "ui.bisect.scopeDays": {
+    "other": "最近 {n} 天"
+  },
+  "ui.bisect.recentHead": {
+    "other": "{date} 以來安裝或更新的模組：{n} 個"
+  },
+  "ui.bisect.keptOn": "保持開啟",
+  "ui.bisect.recentNone": "這段期間沒有安裝或更新任何東西（框架和已釘選的模組除外），所以下方的追查會測試全部 {n} 個模組。",
+  "ui.bisect.recentLead": "下方的追查只測試這些模組。第一輪會把它們一起關閉，先確認崩潰到底是不是來自其中之一；如果仍然崩潰，你可以把追查擴大到全部模組。標為「保持開啟」的模組是框架或已釘選的模組，和每次追查一樣保持開啟。",
+  "ui.bisect.undated": {
+    "other": "有 {n} 個模組讀不到安裝日期，所以只追查最新模組時會把它們排除在外。"
+  },
+  "ui.bisect.widen": "用全部模組重新追查",
   "ui.findit.title": "一起處理，保持開啟",
   "ui.findit.lead": "「找出它」關閉一個模組時，會同時關閉所有需要它的模組，讓遊戲仍然能啟動。",
   "ui.findit.read": "已從這台電腦讀取：{sources}。缺少的請在下方新增。",
@@ -940,6 +971,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "其資料夾中的檔案",
   "ui.findit.src.manual": "由你新增",
+  "ui.findit.how.modio": "遊戲的模組選單",
+  "ui.findit.how.files": "最新檔案",
   "ui.findit.pinned": "永遠開啟",
   "ui.findit.noPins": "沒有釘選任何模組。",
   "ui.findit.neededByPin": "已釘選的模組需要它",
