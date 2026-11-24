@@ -28,6 +28,23 @@
     "one": "Questo stesso errore ({fault} sulla build del gioco {build}) si è verificato {n} volta tra il {from} e il {to}.",
     "other": "Questo stesso errore ({fault} sulla build del gioco {build}) si è verificato {n} volte tra il {from} e il {to}: è un unico problema che si ripete, non {n} crash indipendenti."
   },
+  "verdict.sameStepAll": {
+    "one": "Tutti i crash ({n}) sono avvenuti nello stesso passaggio della missione: {step}.",
+    "other": "Tutti i crash ({n}) sono avvenuti nello stesso passaggio della missione: {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "Di questi crash, {n} su {total} sono avvenuti nello stesso passaggio della missione: {step}.",
+    "other": "Di questi crash, {n} su {total} sono avvenuti nello stesso passaggio della missione: {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "Crash nello stesso passaggio della missione ({n}): {step}.",
+    "other": "Crash nello stesso passaggio della missione ({n}): {step}."
+  },
+  "verdict.sameStepVehicle": "Ogni volta V era su un veicolo.",
+  "verdict.sameStepMods": "Controlla prima queste - il loro nome o i loro file citano questa missione ({words}): {mods}. È una pista ricavata da un nome, non una prova.",
+  "verdict.sameStepNoMods": "Nessuna mod attiva cita questa missione nel nome o nei file ({words}).",
+  "verdict.findItPush": "Non è stato registrato nulla, quindi nessun log nominerà la causa - ma continua a ripetersi, e un crash che puoi far riaccadere è esattamente ciò per cui esiste «Trova la causa».",
+  "suspect.questWord": "Il suo nome o i suoi file citano «{word}», e i crash continuano ad avvenire in {step}. Una pista ricavata da un nome, non una prova.",
   "verdict.ruledOutAll": {
     "one": "{mods} sembrava una pista ed è stata esclusa: la stessa cosa succede nelle sessioni che terminano normalmente. Nient'altro spicca, quindi per ora non c'è una causa precisa per questo crash.",
     "other": "{mods} sembravano piste e sono state escluse: la stessa cosa succede nelle sessioni che terminano normalmente. Nient'altro spicca, quindi per ora non c'è una causa precisa per questo crash."
@@ -890,6 +907,20 @@
   "ui.dx.noSuspect": "Nessuna singola mod spicca. Vedi Stato per i problemi permanenti.",
   "ui.dx.ruledOut": "Escluse",
   "ui.dx.openAcr": "Apri il rapporto di Advanced Crash Reporter",
+  "ui.dx.inVehicle": "su un veicolo",
+  "ui.dx.fiPush.title": "«Trova la causa» è fatto per questo crash",
+  "ui.dx.fiPush.text": {
+    "one": "Questo errore si è verificato senza nulla nei log (volte: {n}). «Trova la causa» ti dice quale metà delle tue mod disattivare; torni nello stesso punto e riprovi, e ogni turno dimezza l'elenco finché resta una sola mod. Non disattiva mai nulla da solo.",
+    "other": "Questo errore si è verificato senza nulla nei log (volte: {n}). «Trova la causa» ti dice quale metà delle tue mod disattivare; torni nello stesso punto e riprovi, e ogni turno dimezza l'elenco finché resta una sola mod. Non disattiva mai nulla da solo."
+  },
+  "ui.dx.fiPush.start": "Avvia «Trova la causa» per questo crash",
+  "ui.dx.fiPush.open": "Apri «Trova la causa»",
+  "ui.dx.trigger.title": "Cosa stavi facendo quando è crashato?",
+  "ui.dx.trigger.placeholder": "in inglese, es. honk, door",
+  "ui.dx.trigger.hint": "Mod che reagiscono a {thing}: {mods}",
+  "ui.dx.trigger.none": "Nessuna mod attiva cita {thing} nel nome o nei nomi dei file.",
+  "ui.dx.trigger.note": "Un indizio dai nomi delle mod e dei file, non un verdetto. Capisce parole inglesi (horn, door, phone...).",
+  "ui.dx.trigger.nothing": "Ancora niente da confrontare. Funzionano meglio parole inglesi semplici: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Traccia delle sessioni · come è finita ogni sessione di gioco",
   "ui.trace.earlier": {
     "one": "+{n} precedente",
@@ -1265,6 +1296,7 @@
   "ui.report.aiHelp": "<b>Copia per un'IA</b> trasforma gli stessi indizi in una domanda che puoi incollare in Claude, ChatGPT o qualsiasi assistente usi già. Crash Doctor raccoglie cose che nessun chatbot può vedere da solo (l'istruzione che ha causato l'errore, la memoria video al momento del crash e ciò che le sessioni terminate normalmente hanno già escluso), quindi passargliele vale molto più che descrivere il crash a memoria. Chiede anche all'assistente di non inventare nomi di mod. Crash Doctor non invia nulla da nessuna parte; mette solo del testo negli appunti.",
   "ui.report.htmlHelp": "<b>Salva rapporto completo in HTML</b> scrive un unico file autonomo (ogni sessione, ogni crash, l'intero elenco dello stato) che si apre in qualsiasi browser. Quando la finestra non è in inglese, il file contiene anche una copia in inglese, a un clic di distanza. La maggior parte delle pagine di supporto non permette di allegare file, quindi serve per i posti che lo permettono, per una segnalazione di bug di Crash Doctor, o come tua documentazione del prima e dopo quando cambi un'impostazione o disattivi una mod.",
   "ui.report.privacy": "Nessuno di questi contiene dati personali oltre al percorso del gioco e all'hardware, e i percorsi delle cartelle del tuo account Windows vengono sostituiti prima.",
+  "ui.report.outside": "Crash Doctor è un'app esterna. Legge i log e i rapporti di crash che il gioco e le tue mod lasciano, e non viene mai caricato nel gioco: non può quindi causare un crash né rallentare il gioco.",
   "ui.report.copy": "Copia riepilogo",
   "ui.report.copyAi": "Copia per un'IA",
   "ui.report.save": "Salva rapporto completo in HTML",
@@ -1274,6 +1306,8 @@
   "ui.noClipboard": "Impossibile accedere agli appunti. Seleziona il testo qui sotto e copialo.",
   "ui.selectCopy": "Seleziona il testo e copialo.",
   "ui.sum.head": "Rapporto di Crash Doctor {v} — {when}",
+  "ui.sum.outside": "(Crash Doctor funziona fuori dal gioco e non viene mai caricato al suo interno.)",
+  "ui.sum.doing": "Cosa stavo facendo:",
   "ui.sum.driver": "driver {v}",
   "ui.sum.frameworks": "framework: {list}",
   "ui.sum.latest": "ULTIMO CRASH",

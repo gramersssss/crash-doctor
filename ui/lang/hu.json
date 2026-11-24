@@ -28,6 +28,23 @@
     "one": "Pontosan ez a hiba ({fault}, játékbuild: {build}) {n} alkalommal fordult elő {from} és {to} között.",
     "other": "Pontosan ez a hiba ({fault}, játékbuild: {build}) {n} alkalommal fordult elő {from} és {to} között – ez egyetlen ismétlődő probléma, nem {n} egymástól független összeomlás."
   },
+  "verdict.sameStepAll": {
+    "one": "Mindegyik összeomlás ({n}) ugyanannál a küldetéslépésnél történt: {step}.",
+    "other": "Mindegyik összeomlás ({n}) ugyanannál a küldetéslépésnél történt: {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "Ezekből az összeomlásokból {n} / {total} ugyanannál a küldetéslépésnél történt: {step}.",
+    "other": "Ezekből az összeomlásokból {n} / {total} ugyanannál a küldetéslépésnél történt: {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "Összeomlások ugyanannál a küldetéslépésnél ({n}): {step}.",
+    "other": "Összeomlások ugyanannál a küldetéslépésnél ({n}): {step}."
+  },
+  "verdict.sameStepVehicle": "V minden alkalommal járműben ült.",
+  "verdict.sameStepMods": "Ezeket nézd meg először - a nevük vagy a fájljaik említik ezt a küldetést ({words}): {mods}. Ez egy névből jövő nyom, nem bizonyíték.",
+  "verdict.sameStepNoMods": "Egyetlen bekapcsolt mod neve vagy fájljai sem említik ezt a küldetést ({words}).",
+  "verdict.findItPush": "Semmi nem került a naplókba, így egyik napló sem fogja megnevezni az okot - de újra és újra előjön, és egy összeomlás, amit elő tudsz idézni, pontosan az, amire a „Keresd meg\" való.",
+  "suspect.questWord": "A neve vagy a fájljai említik: „{word}\", és az összeomlások ismétlődnek itt: {step}. Névből jövő nyom, nem bizonyíték.",
   "verdict.ruledOutAll": {
     "one": "{mods} nyomnak tűnt, de ki lett zárva: ugyanez történik a normálisan véget érő munkamenetekben is. Más nem tűnik ki, így ennek egyelőre nincs megnevezett oka.",
     "other": "{mods} nyomnak tűntek, de ki lettek zárva: ugyanez történik a normálisan véget érő munkamenetekben is. Más nem tűnik ki, így ennek egyelőre nincs megnevezett oka."
@@ -890,6 +907,20 @@
   "ui.dx.noSuspect": "Egyetlen mod sem tűnik ki. Az állandó problémákért lásd: Állapot.",
   "ui.dx.ruledOut": "Kizárva",
   "ui.dx.openAcr": "Az Advanced Crash Reporter jelentésének megnyitása",
+  "ui.dx.inVehicle": "járműben",
+  "ui.dx.fiPush.title": "A „Keresd meg\" pont ilyen összeomlásra készült",
+  "ui.dx.fiPush.text": {
+    "one": "Ez a hiba úgy történt, hogy semmi sem került a naplóba (alkalom: {n}). A „Keresd meg\" megmondja, a modjaid melyik felét kapcsold ki; visszamész ugyanarra a helyre és újra próbálod, és minden kör megfelezi a listát, amíg egy mod marad. Magától soha nem kapcsol ki semmit.",
+    "other": "Ez a hiba úgy történt, hogy semmi sem került a naplóba (alkalom: {n}). A „Keresd meg\" megmondja, a modjaid melyik felét kapcsold ki; visszamész ugyanarra a helyre és újra próbálod, és minden kör megfelezi a listát, amíg egy mod marad. Magától soha nem kapcsol ki semmit."
+  },
+  "ui.dx.fiPush.start": "A „Keresd meg\" indítása ehhez az összeomláshoz",
+  "ui.dx.fiPush.open": "A „Keresd meg\" megnyitása",
+  "ui.dx.trigger.title": "Mit csináltál, amikor összeomlott?",
+  "ui.dx.trigger.placeholder": "angolul, pl. honk, door",
+  "ui.dx.trigger.hint": "Modok, amelyek erre reagálnak ({thing}): {mods}",
+  "ui.dx.trigger.none": "Egyetlen bekapcsolt mod neve vagy fájlnevei sem említik ezt: {thing}.",
+  "ui.dx.trigger.note": "Mod- és fájlnevekből jövő tipp, nem ítélet. Angol szavakat ért (horn, door, phone...).",
+  "ui.dx.trigger.nothing": "Még nincs mit összevetni. Egyszerű angol szavak működnek a legjobban: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Munkamenetek · hogyan értek véget az egyes játékalkalmak",
   "ui.trace.earlier": {
     "one": "+{n} korábbi",
@@ -1265,6 +1296,7 @@
   "ui.report.aiHelp": "A <b>Másolás MI-nek</b> ugyanezeket a bizonyítékokat egy kérdésbe építi, amelyet beilleszthetsz bármelyik asszisztensbe, amelyet már használsz (Claude, ChatGPT vagy más). A Crash Doctor olyan dolgokat gyűjt össze, amelyeket egyetlen chatbot sem lát magától (a hibát okozó utasítást, a videomemóriát a halál pillanatában, és azt, amit a normálisan véget ért munkamenetek már kizártak), így ezek átadása sokkal többet ér, mint fejből leírni az összeomlást. Arra is megkéri az asszisztenst, hogy ne találjon ki modneveket. A Crash Doctor semmit sem küld sehová; csak szöveget tesz a vágólapodra.",
   "ui.report.htmlHelp": "A <b>Teljes jelentés mentése HTML-ként</b> egyetlen önálló fájlt ír (minden munkamenet, minden összeomlás, a teljes állapotlista), amely bármelyik böngészőben megnyílik. Ha az ablak nem angol nyelvű, a fájl egy angol példányt is tartalmaz, egy kattintásnyira. A legtöbb helyen, ahol segítséget kérhetsz, nem lehet fájlt csatolni, így ez olyan helyre való, ahol lehet, egy Crash Doctor-hibajelentéshez, vagy saját előtte–utána feljegyzésként, amikor módosítasz egy beállítást, vagy kikapcsolsz egy modot.",
   "ui.report.privacy": "Egyik sem tartalmaz személyes adatot a játék elérési útján és a hardvereden kívül, és a Windows-fiókod alatti mappák elérési útjai előbb lecserélésre kerülnek.",
+  "ui.report.outside": "A Crash Doctor egy külső alkalmazás. A játék és a modjaid által hátrahagyott naplókat és összeomlás-jelentéseket olvassa, és soha nem töltődik be a játékba, így nem okozhat összeomlást és nem lassíthatja a játékot.",
   "ui.report.copy": "Összefoglaló másolása",
   "ui.report.copyAi": "Másolás MI-nek",
   "ui.report.save": "Teljes jelentés mentése HTML-ként",
@@ -1274,6 +1306,8 @@
   "ui.noClipboard": "Nem sikerült elérni a vágólapot. Jelöld ki az alábbi szöveget, és másold ki.",
   "ui.selectCopy": "Jelöld ki a szöveget, és másold ki.",
   "ui.sum.head": "Crash Doctor {v} jelentés – {when}",
+  "ui.sum.outside": "(A Crash Doctor a játékon kívül fut, és soha nem töltődik be bele.)",
+  "ui.sum.doing": "Amit éppen csináltam:",
   "ui.sum.driver": "illesztőprogram {v}",
   "ui.sum.frameworks": "keretrendszerek: {list}",
   "ui.sum.latest": "LEGUTÓBBI ÖSSZEOMLÁS",

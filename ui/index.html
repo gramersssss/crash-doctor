@@ -252,6 +252,18 @@ button.mark:hover{filter:brightness(.94)}
 .suspect .why{color:var(--steel);font-size:13px;margin:4px 0 8px}
 .suspect .acts{display:flex;flex-direction:column;gap:6px}
 .suspect .acts button{text-align:left}
+/* a repeating fault nothing names: Find it is the way (0.8.3) */
+.fipush{border:1px solid var(--trace);border-radius:var(--radius-sm);background:var(--trace-bg);padding:12px 14px;margin:0 0 16px}
+.fipush .h{font-family:var(--display);font-size:14px;font-weight:600;color:var(--trace-ink);letter-spacing:.02em}
+.fipush p{font-size:13px;line-height:1.5;color:var(--ink);margin:5px 0 10px}
+.fipush .btn{width:100%;text-align:center}
+/* "what were you doing": a hint from mod names, never a verdict (0.8.3) */
+.trig{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.trig input{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid var(--line);border-radius:var(--radius-sm);font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+.trig .out{font-size:13px;line-height:1.5;margin-top:8px}
+.trig .out div{margin-top:4px;word-break:break-word}
+.trig .out b{font-weight:600}
+.trig .note{font-size:12px;color:var(--steel);line-height:1.45;margin-top:6px}
 
 /* ---------- session trace (signature) ---------- */
 .trace-wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 22px 14px;margin-top:18px;
@@ -574,8 +586,10 @@ button.mark:hover{filter:brightness(.94)}
         </div>
         <aside class="card">
           <p class="eyebrow" data-i18n="ui.dx.whatToDo">What to do</p>
+          <div id="dx-findit"></div>
           <div id="dx-suspects"></div>
           <div id="dx-ruledout"></div>
+          <div id="dx-trigger"></div>
         </aside>
       </div>
     </section>
@@ -674,6 +688,7 @@ button.mark:hover{filter:brightness(.94)}
         <p data-i18n-html="ui.report.summaryHelp"><b>Copy summary</b> is the one to paste for help: plain text, short enough for a mod's Bugs tab, a forum post or a Discord message.</p>
         <p class="sub" data-i18n-html="ui.report.aiHelp"><b>Copy for an AI</b> builds the same evidence into a question you can paste into Claude, ChatGPT or any assistant you already use. Crash Doctor gathers things no chatbot can see on its own — the faulting instruction, the video memory at the moment of death, and what the sessions that ended normally have already ruled out — so handing those over is worth far more than describing the crash from memory. It also asks the assistant not to invent mod names. Nothing is sent anywhere by Crash Doctor; it only puts text on your clipboard.</p>
         <p class="sub" data-i18n-html="ui.report.htmlHelp"><b>Save full report as HTML</b> writes one self-contained file — every session, every crash, the whole health list — that opens in any browser. Most help pages will not let you attach a file, so it is for somewhere that does, for a Crash Doctor bug report, or as your own before-and-after record when you change a setting or switch a mod off.</p>
+        <p class="sub" data-i18n="ui.report.outside">Crash Doctor is an outside app. It reads the logs and crash reports the game and your mods leave behind, and it never loads into the game, so it cannot cause a crash or slow the game down.</p>
         <p class="sub" data-i18n="ui.report.privacy">None of them contains personal data beyond your game path and hardware, and folder paths under your Windows account are replaced first.</p>
         <div class="row"><button class="btn primary" onclick="copyReport()" data-i18n="ui.report.copy">Copy summary</button><button class="btn primary" onclick="copyForAi()" data-i18n="ui.report.copyAi">Copy for an AI</button><button class="btn" onclick="exportReport()" data-i18n="ui.report.save">Save full report as HTML</button><label class="copyen" id="copy-en-wrap" style="display:none"><input type="checkbox" id="copy-en" checked onchange="renderReport(REPORT)"><span data-i18n="ui.report.inEnglish">Copy in English (for English-speaking forums)</span></label><span class="muted" id="report-msg"></span></div>
         <pre class="mono" id="report-pre" style="white-space:pre-wrap;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:14px;margin-top:14px;max-height:50vh;overflow:auto"></pre>
@@ -851,7 +866,7 @@ function renderDx(r){
   empty.style.display='none'; body.style.display='';
   var cls=KIND_CLS[s.endKind]||'grey'; if(cls==='engine') cls='sig';
   var card=document.getElementById('dx-card'); card.className='card verdict '+cls;
-  document.getElementById('dx-when').innerHTML='<span>'+esc(fmtDate(s.start))+'</span><span>'+(s.durationKnown===false?esc(t('ui.dur.unknown')):esc(t('ui.dx.ran',{dur:fmtDur(s.minutes)})))+'</span>'+(s.partial?'<span class="mark grey">'+esc(t('ui.dx.reportOnly'))+'</span>':'')+(s.district?'<span>'+esc(s.district)+'</span>':'')+(s.quest?'<span>'+esc(s.quest)+'</span>':'')+'<span class="mark '+cls+'">'+esc(kindLabel(s.endKind))+'</span>';
+  document.getElementById('dx-when').innerHTML='<span>'+esc(fmtDate(s.start))+'</span><span>'+(s.durationKnown===false?esc(t('ui.dur.unknown')):esc(t('ui.dx.ran',{dur:fmtDur(s.minutes)})))+'</span>'+(s.partial?'<span class="mark grey">'+esc(t('ui.dx.reportOnly'))+'</span>':'')+(s.district?'<span>'+esc(s.district)+'</span>':'')+((s.questName||s.quest)?'<span>'+esc(s.questName||s.quest)+'</span>':'')+(s.mounted===true?'<span>'+esc(t('ui.dx.inVehicle'))+'</span>':'')+'<span class="mark '+cls+'">'+esc(kindLabel(s.endKind))+'</span>';
   document.getElementById('dx-flagnote').innerHTML=sinceNote(s);
   document.getElementById('dx-sentence').textContent=s.verdict;
   renderVram(s); renderVramLog(s);
@@ -866,8 +881,83 @@ function renderDx(r){
   renderRuledOut(s);
   var su=document.getElementById('dx-suspects'); su.innerHTML='';
   if(!s.suspects.length){ su.innerHTML='<div class="muted">'+esc(t('ui.dx.noSuspect'))+'</div>'; }
+  renderFindItPush(r,s); renderTrigger(s);
   s.suspects.forEach(function(x){ var d=document.createElement('div'); d.className='suspect'; d.innerHTML='<div class="name"><span>'+esc(x.mod)+'</span><span class="mark '+(x.level==='high'?'sig':x.level==='low'?'grey':'amb')+'">'+esc(levelLabel(x.level))+'</span></div><div class="why">'+esc(x.why)+'</div><div class="acts">'+x.actions.map(function(a){return '<button class="btn" onclick="act('+esc(JSON.stringify(a.id))+')">'+esc(a.label)+'</button>';}).join('')+'</div>'; su.appendChild(d); });
 }
+
+// The same fault again and again with nothing logged (Clues.SayFindIt): no log will name it, but a crash that comes
+// back on demand is the ideal case for Find it, so the button is at the top of "What to do".
+function renderFindItPush(r,s){
+  var host=document.getElementById('dx-findit'); if(!host) return;
+  var g=s&&s.findItPush&&!s.settled?(r.crashGroups||[]).filter(function(x){return x.signature===s.findItPush;})[0]:null;
+  if(!g||window.EXPORTED){ host.innerHTML=''; return; }
+  var running=!!(r.bisect&&r.bisect.status==='running');
+  var id=running?'bisect':'bisect:start:'+g.signature;
+  host.innerHTML='<div class="fipush"><div class="h">'+esc(t('ui.dx.fiPush.title'))+'</div><p>'+esc(tp('ui.dx.fiPush.text',g.count))+'</p>'
+    +'<button class="btn primary" onclick="act('+esc(JSON.stringify(id))+')">'+esc(t(running?'ui.dx.fiPush.open':'ui.dx.fiPush.start'))+'</button></div>';
+}
+
+// "What were you doing when it crashed?" Optional. The words are matched against the enabled mods' names and file
+// names (ModRow.words, Clues.WordsOf) and shown as a hint, never as a verdict. Kept per crash while the window is open.
+var TRIG={};
+var TRIGGERS=[
+  {re:/^(honk|horn|beep)/, keys:['horn','honk']},
+  {re:/^(door|gate)/, keys:['door']},
+  {re:/^(phone|call|holocall|holo|text|message)/, keys:['phone','call','holocall','message']},
+  {re:/^(elevator|lift)/, keys:['elevator','lift']},
+  {re:/^(car|cars|vehicle|driv|bike|motorcycle|motorbike|riding|garage|park)/, keys:['vehicle','car','drive','driving','bike','garage','traffic']},
+  {re:/^(sleep|bed|nap|rest)/, keys:['sleep','bed']},
+  {re:/^(radio|music|song)/, keys:['radio','music']},
+  {re:/^(photo|selfie|camera)/, keys:['photo','photomode','camera']},
+  {re:/^(shoot|gun|weapon|fight|combat|reload|aim)/, keys:['weapon','gun','combat','reload']},
+  {re:/^(sit|sitting|bench|chair|seat)/, keys:['sit','chair','seat','workspot']},
+  {re:/^(npc|crowd|people|pedestrian)/, keys:['npc','crowd','pedestrian']},
+  {re:/^(sav|load)/, keys:['save','autosave','load']},
+  {re:/^(fast|travel)/, keys:['fasttravel','travel']},
+  {re:/^(inventory|wardrobe|cloth|outfit|equip)/, keys:['inventory','wardrobe','outfit','clothing','equip']},
+  {re:/^(hack|quickhack|netrun|breach)/, keys:['hack','quickhack','netrun','breach']},
+  {re:/^(police|ncpd|wanted|cop)/, keys:['police','ncpd','wanted','heat']},
+  {re:/^(rain|weather|storm)/, keys:['weather','rain','storm']},
+  {re:/^(braindance)$/, keys:['braindance']},
+  {re:/^(scan|scanner)/, keys:['scanner','scan']},
+  {re:/^(dialog|talk|conversation|cutscene|scene)/, keys:['dialog','dialogue','scene','conversation']}
+];
+var TRIG_SKIP=/^(when|with|that|this|then|just|into|from|after|before|while|game|crash|crashed|crashes|crashing|doing|there|again|every|time|always|some|what|were|have|went|like|near|outside|inside|about)$/;
+function trigWord(w,k){ return w===k||(k.length>=4&&w.indexOf(k)===0); }
+function trigMods(keys){ var out=[]; (REPORT&&REPORT.modsList||[]).forEach(function(m){ if(!m.words) return; var ws=m.words.split(' '); if(keys.some(function(k){ return ws.some(function(w){ return trigWord(w,k); }); })&&out.indexOf(m.name)<0) out.push(m.name); }); return out; }
+function trigLines(text){
+  var seen={}, lines=[], typed=(text||'').toLowerCase().split(/[^a-z0-9]+/).filter(function(w){ return w.length>=3; });
+  typed.forEach(function(w){
+    var hit=TRIGGERS.filter(function(x){ return x.re.test(w); })[0], key=hit?'t'+TRIGGERS.indexOf(hit):'w:'+w;
+    if(seen[key]) return; seen[key]=1;
+    if(hit){ lines.push({thing:w,mods:trigMods(hit.keys)}); return; }
+    if(w.length<4||TRIG_SKIP.test(w)) return;
+    var m=trigMods([w]); if(m.length) lines.push({thing:w,mods:m});   // a word of its own (a name, "ozob") only when it matches
+  });
+  return lines.slice(0,4);
+}
+function renderTrigger(s){
+  var host=document.getElementById('dx-trigger'); if(!host) return;
+  if(!s||s.endKind==='clean'||s.endKind==='running'||window.EXPORTED||!(REPORT&&REPORT.modsList&&REPORT.modsList.length)){ host.innerHTML=''; return; }
+  host.innerHTML='<div class="trig"><p class="eyebrow" style="margin-top:14px">'+esc(t('ui.dx.trigger.title'))+'</p>'
+    +'<input id="trig-in" maxlength="200" placeholder="'+esc(t('ui.dx.trigger.placeholder'))+'" aria-label="'+esc(t('ui.dx.trigger.title'))+'" oninput="trigInput(this.value)" value="'+esc(TRIG[s.id]||'')+'">'
+    +'<div class="out" id="trig-out" role="status"></div></div>';
+  trigShow(TRIG[s.id]||'');
+}
+function trigInput(v){ var id=CURRENT_SESSION||(REPORT&&REPORT.latest&&REPORT.latest.id); if(id) TRIG[id]=v; trigShow(v); }
+function trigShow(v){
+  var o=document.getElementById('trig-out'); if(!o) return;
+  if(!v||!v.trim()){ o.innerHTML=''; return; }
+  var lines=trigLines(v);
+  if(!lines.length){ o.innerHTML='<div class="note">'+esc(t('ui.dx.trigger.nothing'))+'</div>'; return; }
+  o.innerHTML=lines.map(function(l){
+    if(!l.mods.length) return '<div class="muted">'+esc(t('ui.dx.trigger.none',{thing:l.thing}))+'</div>';
+    var shown=l.mods.slice(0,8).join(', ')+(l.mods.length>8?' …':'');
+    // the sentence is translated whole; the mod names go in bold where {mods} sits
+    return '<div>'+t('ui.dx.trigger.hint',{thing:l.thing,mods:'\u0001'}).split('\u0001').map(esc).join('<b>'+esc(shown)+'</b>')+'</div>';
+  }).join('')+'<div class="note">'+esc(t('ui.dx.trigger.note'))+'</div>';
+}
+function trigText(s){ return s&&TRIG[s.id]&&TRIG[s.id].trim()?TRIG[s.id].trim():''; }
 
 // Video memory in use at the moment of the crash. The engine writes this only into the crash report folder, so it is
 // invisible in every log the game keeps — and a card at its limit crashes with nothing logged at all.
@@ -1587,12 +1677,13 @@ function summaryText(r){
   var s=r.latest; var lines=[];
   // the version goes on the first line: this text is what people paste into a help thread, and the first question
   // anyone reading it has to be able to answer is which build produced it
-  lines.push(t('ui.sum.head',{v:appVer(r.appVersion),when:fmtDate(r.generatedAt)}));
+  lines.push(t('ui.sum.head',{v:appVer(r.appVersion),when:fmtDate(r.generatedAt)})+' '+t('ui.sum.outside'));
   lines.push(r.game.name+' '+r.game.version+' ('+r.game.store+') · '+r.system.gpu+' '+r.system.vramGB+' GB · '+t('ui.sum.driver',{v:r.system.driver})+' · '+r.system.os);
   lines.push(modsLine(r)+' · '+t('ui.sum.frameworks',{list:(r.mods.frameworks||[]).join(', ')}));
   if(r.privacy) lines.push(r.privacy);
   lines.push('');
-  if(s){ lines.push(t('ui.sum.latest')+'  '+fmtDate(s.start)+' · '+fmtDur(s.minutes,s.durationKnown)+(s.district?' · '+s.district:'')); lines.push('  '+s.verdict+' ('+t('ui.sum.confidence',{c:confLabel(s.confidence)})+')');
+  if(s){ lines.push(t('ui.sum.latest')+'  '+fmtDate(s.start)+' · '+fmtDur(s.minutes,s.durationKnown)+(s.district?' · '+s.district:'')+((s.questName||s.quest)?' · '+(s.questName||s.quest):'')+(s.mounted===true?' · '+t('ui.dx.inVehicle'):'')); lines.push('  '+s.verdict+' ('+t('ui.sum.confidence',{c:confLabel(s.confidence)})+')');
+    if(trigText(s)) lines.push('  '+t('ui.sum.doing')+'  '+trigText(s));
     if(s.symbol) lines.push('  '+t('ui.sum.function')+'  '+s.symbol);
     if(s.vramUsedMB&&s.vramTotalMB) lines.push('  '+t('ui.sum.vram')+'  '+s.vramUsedMB+' / '+s.vramTotalMB+' MB ('+Math.round(s.vramUsedMB/s.vramTotalMB*100)+'%)'+(s.exception?'   '+s.exception:''));
     if(s.vramLog&&s.vramLog.totalMB) lines.push('  '+t('ui.sum.vramRecorded')+'  '+vlogLine(s.vramLog));
@@ -1655,7 +1746,8 @@ function buildAiPrompt(r){
 
   if(s){
     head('## '+t('ui.ai.crash'));
-    add(t('ui.ai.when',{when:fmtDate(s.start),dur:fmtDur(s.minutes,s.durationKnown)})+(s.district?', '+s.district:'')+(s.quest?', '+s.quest:''));
+    add(t('ui.ai.when',{when:fmtDate(s.start),dur:fmtDur(s.minutes,s.durationKnown)})+(s.district?', '+s.district:'')+((s.questName||s.quest)?', '+(s.questName||s.quest):'')+(s.mounted===true?', '+t('ui.dx.inVehicle'):''));
+    if(trigText(s)) add(t('ui.sum.doing')+' '+trigText(s));
     add(t('ui.ai.concluded',{verdict:s.verdict}));
     add(t('ui.ai.confidence',{c:confLabel(s.confidence)}));
     if(s.fault) add(t('ui.ai.fault',{fault:s.fault+(s.build?' (build '+s.build+')':'')}));
@@ -1760,7 +1852,8 @@ function renderThemes(){
 // follow Windows live when "Match Windows" is chosen
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ if(themeChoice()==='system') applyTheme('system'); }); }catch(e){}
 
-function go(v){ closeLangMenu(); document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v);}); document.querySelectorAll('.rail button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);}); }
+function go(v){ closeLangMenu(); if(v==='report'&&REPORT) renderReport(REPORT);   /* picks up "what were you doing" typed since */
+  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v);}); document.querySelectorAll('.rail button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);}); }
 /* ---------- sample data (from a real machine, Sep 2026) for browser preview ---------- */
 var SAMPLE={
  generatedAt:'2026-09-06T13:30:00',

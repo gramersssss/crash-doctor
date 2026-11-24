@@ -28,6 +28,23 @@
     "one": "Cette même erreur ({fault} sur le build {build} du jeu) s'est produite {n} fois entre le {from} et le {to}.",
     "other": "Cette même erreur ({fault} sur le build {build} du jeu) s'est produite {n} fois entre le {from} et le {to} : c'est un seul problème qui se répète, pas {n} plantages sans rapport."
   },
+  "verdict.sameStepAll": {
+    "one": "Tous les plantages ({n}) se sont produits à la même étape de quête : {step}.",
+    "other": "Tous les plantages ({n}) se sont produits à la même étape de quête : {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "Parmi ces plantages, {n} sur {total} se sont produits à la même étape de quête : {step}.",
+    "other": "Parmi ces plantages, {n} sur {total} se sont produits à la même étape de quête : {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "Plantages à la même étape de quête ({n}) : {step}.",
+    "other": "Plantages à la même étape de quête ({n}) : {step}."
+  },
+  "verdict.sameStepVehicle": "À chaque fois, V était dans un véhicule.",
+  "verdict.sameStepMods": "Vérifie ceux-ci en premier - leur nom ou leurs fichiers mentionnent cette quête ({words}) : {mods}. C'est une piste tirée d'un nom, pas une preuve.",
+  "verdict.sameStepNoMods": "Aucun mod activé ne mentionne cette quête dans son nom ou ses fichiers ({words}).",
+  "verdict.findItPush": "Rien n'a été journalisé, donc aucun journal ne nommera la cause - mais le plantage revient sans cesse, et un plantage que l'on peut reproduire est exactement ce pour quoi « Trouver la cause » existe.",
+  "suspect.questWord": "Son nom ou ses fichiers mentionnent « {word} », et les plantages se répètent à {step}. Une piste tirée d'un nom, pas une preuve.",
   "verdict.ruledOutAll": {
     "one": "{mods} ressemblait à une piste et a été écarté : la même chose se produit dans des sessions qui se terminent normalement. Rien d'autre ne ressort, il n'y a donc pas encore de cause identifiée pour celui-ci.",
     "other": "{mods} ressemblaient à des pistes et ont été écartés : la même chose se produit dans des sessions qui se terminent normalement. Rien d'autre ne ressort, il n'y a donc pas encore de cause identifiée pour celui-ci."
@@ -890,6 +907,20 @@
   "ui.dx.noSuspect": "Aucun mod en particulier ne ressort. Voir Santé pour les problèmes permanents.",
   "ui.dx.ruledOut": "Écartés",
   "ui.dx.openAcr": "Ouvrir le rapport d'Advanced Crash Reporter",
+  "ui.dx.inVehicle": "dans un véhicule",
+  "ui.dx.fiPush.title": "« Trouver la cause » est fait pour ce plantage",
+  "ui.dx.fiPush.text": {
+    "one": "Ce défaut s'est produit sans rien dans les journaux (fois : {n}). « Trouver la cause » te dit quelle moitié de tes mods désactiver ; tu retournes au même endroit et tu réessaies, et chaque tour divise la liste par deux jusqu'à ce qu'il reste un seul mod. Il ne désactive jamais rien lui-même.",
+    "other": "Ce défaut s'est produit sans rien dans les journaux (fois : {n}). « Trouver la cause » te dit quelle moitié de tes mods désactiver ; tu retournes au même endroit et tu réessaies, et chaque tour divise la liste par deux jusqu'à ce qu'il reste un seul mod. Il ne désactive jamais rien lui-même."
+  },
+  "ui.dx.fiPush.start": "Lancer « Trouver la cause » pour ce plantage",
+  "ui.dx.fiPush.open": "Ouvrir « Trouver la cause »",
+  "ui.dx.trigger.title": "Que faisais-tu quand le jeu a planté ?",
+  "ui.dx.trigger.placeholder": "en anglais, p. ex. honk, door",
+  "ui.dx.trigger.hint": "Mods qui réagissent à {thing} : {mods}",
+  "ui.dx.trigger.none": "Aucun mod activé ne mentionne {thing} dans son nom ou ses noms de fichiers.",
+  "ui.dx.trigger.note": "Un indice tiré des noms de mods et de fichiers, pas un verdict. Il comprend les mots anglais (horn, door, phone...).",
+  "ui.dx.trigger.nothing": "Rien à comparer pour l'instant. De simples mots anglais marchent le mieux : horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Historique des sessions · comment chaque session de jeu s'est terminée",
   "ui.trace.earlier": {
     "one": "+{n} plus ancienne",
@@ -1265,6 +1296,7 @@
   "ui.report.aiHelp": "<b>Copier pour une IA</b> transforme les mêmes indices en une question que vous pouvez coller dans Claude, ChatGPT ou tout autre assistant que vous utilisez déjà. Crash Doctor rassemble des choses qu'aucun chatbot ne peut voir seul (l'instruction fautive, la mémoire vidéo au moment du plantage, et ce que les sessions terminées normalement ont déjà écarté) : les lui transmettre vaut bien plus que décrire le plantage de mémoire. La question demande aussi à l'assistant de ne pas inventer de noms de mods. Crash Doctor n'envoie rien nulle part ; il met seulement du texte dans votre presse-papiers.",
   "ui.report.htmlHelp": "<b>Enregistrer le rapport complet en HTML</b> écrit un seul fichier autonome (chaque session, chaque plantage, toute la liste de santé) qui s'ouvre dans n'importe quel navigateur. Quand la fenêtre n'est pas en anglais, le fichier contient aussi une copie en anglais, à un clic. La plupart des pages d'aide ne permettent pas de joindre un fichier : il est donc destiné aux endroits qui le permettent, à un rapport de bug pour Crash Doctor, ou à votre propre suivi avant/après quand vous changez un paramètre ou désactivez un mod.",
   "ui.report.privacy": "Aucun d'eux ne contient de données personnelles au-delà du chemin de votre jeu et de votre matériel, et les chemins de dossiers sous votre compte Windows sont remplacés au préalable.",
+  "ui.report.outside": "Crash Doctor est une application extérieure. Il lit les journaux et rapports de plantage que le jeu et tes mods laissent derrière eux, et il ne se charge jamais dans le jeu : il ne peut donc ni provoquer un plantage ni ralentir le jeu.",
   "ui.report.copy": "Copier le résumé",
   "ui.report.copyAi": "Copier pour une IA",
   "ui.report.save": "Enregistrer le rapport complet en HTML",
@@ -1274,6 +1306,8 @@
   "ui.noClipboard": "Impossible d'accéder au presse-papiers. Sélectionnez le texte ci-dessous et copiez-le.",
   "ui.selectCopy": "Sélectionnez le texte et copiez-le.",
   "ui.sum.head": "Rapport Crash Doctor {v} — {when}",
+  "ui.sum.outside": "(Crash Doctor fonctionne en dehors du jeu et ne s'y charge jamais.)",
+  "ui.sum.doing": "Ce que je faisais :",
   "ui.sum.driver": "pilote {v}",
   "ui.sum.frameworks": "frameworks : {list}",
   "ui.sum.latest": "DERNIER PLANTAGE",

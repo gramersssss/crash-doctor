@@ -1,0 +1,1525 @@
+{
+ "about": "Quest paths (as the save writes them in trackedQuestEntry) and their English names, game 2.5, from the game's journal. Used only to say a quest step in words; an unknown path is shown tidied.",
+ "quests": [
+  {
+   "path": "ep1/quests/main_quest/q300_phantom_liberty",
+   "name": "Phantom Liberty"
+  },
+  {
+   "path": "ep1/quests/main_quest/q301_crash",
+   "name": "Dog Eat Dog"
+  },
+  {
+   "path": "ep1/quests/main_quest/q301_finding_myers",
+   "name": "Hole in the Sky"
+  },
+  {
+   "path": "ep1/quests/main_quest/q301_q302_rescue_myers",
+   "name": "Spider and the Fly"
+  },
+  {
+   "path": "ep1/quests/main_quest/q302_reed",
+   "name": "Lucretia My Reflection"
+  },
+  {
+   "path": "ep1/quests/main_quest/q303_baron",
+   "name": "The Damned"
+  },
+  {
+   "path": "ep1/quests/main_quest/q303_hands",
+   "name": "Get It Together"
+  },
+  {
+   "path": "ep1/quests/main_quest/q303_songbird",
+   "name": "You Know My Name"
+  },
+  {
+   "path": "ep1/quests/main_quest/q304_deal",
+   "name": "Firestarter"
+  },
+  {
+   "path": "ep1/quests/main_quest/q304_netrunners",
+   "name": "I've Seen That Face Before"
+  },
+  {
+   "path": "ep1/quests/main_quest/q304_stadium",
+   "name": "Birds with Broken Wings"
+  },
+  {
+   "path": "ep1/quests/main_quest/q305_border_crossing",
+   "name": "Leave in Silence"
+  },
+  {
+   "path": "ep1/quests/main_quest/q305_bunker",
+   "name": "Somewhat Damaged"
+  },
+  {
+   "path": "ep1/quests/main_quest/q305_postcontent",
+   "name": "This Corrosion"
+  },
+  {
+   "path": "ep1/quests/main_quest/q305_prison_convoy",
+   "name": "Black Steel In The Hour of Chaos"
+  },
+  {
+   "path": "ep1/quests/main_quest/q305_reed_epilogue",
+   "name": "Four Score and Seven"
+  },
+  {
+   "path": "ep1/quests/main_quest/q306_devils_bargain",
+   "name": "The Killing Moon"
+  },
+  {
+   "path": "ep1/quests/main_quest/q306_postcontent",
+   "name": "From Her to Eternity"
+  },
+  {
+   "path": "ep1/quests/main_quest/q306_reed_epilogue",
+   "name": "Through Pain to Heaven"
+  },
+  {
+   "path": "ep1/quests/main_quest/q306_somi_epilogue",
+   "name": "Unfinished Sympathy"
+  },
+  {
+   "path": "ep1/quests/main_quest/q307_before_tomorrow",
+   "name": "Who Wants to Live Forever"
+  },
+  {
+   "path": "ep1/quests/main_quest/q307_tomorrow",
+   "name": "Things Done Changed"
+  },
+  {
+   "path": "ep1/quests/minor_quest/mq033_ep1",
+   "name": "Tomorrow Never Knows"
+  },
+  {
+   "path": "ep1/quests/minor_quest/mq300_safehouse",
+   "name": "Water Runs Dry"
+  },
+  {
+   "path": "ep1/quests/minor_quest/mq301_bomb",
+   "name": "Balls to the Wall"
+  },
+  {
+   "path": "ep1/quests/minor_quest/mq303_addict",
+   "name": "Dazed and Confused"
+  },
+  {
+   "path": "ep1/quests/minor_quest/mq304_succession",
+   "name": "Run This Town"
+  },
+  {
+   "path": "ep1/quests/minor_quest/mq305_combat_zone_report",
+   "name": "Shot by Both Sides"
+  },
+  {
+   "path": "ep1/quests/minor_quest/mq306_dumpster",
+   "name": "No Easy Way Out"
+  },
+  {
+   "path": "ep1/quests/minor_quest/q304_car_retrieval",
+   "name": "Moving Heat"
+  },
+  {
+   "path": "ep1/quests/minor_quest/q304_gear_pickup",
+   "name": "Dirty Second Hands"
+  },
+  {
+   "path": "ep1/quests/minor_quest/q304_splinter_stash",
+   "name": "Voodoo Treasure"
+  },
+  {
+   "path": "ep1/quests/minor_quest/sts_ep1_08_katya_data_shard",
+   "name": "Am I Demon?"
+  },
+  {
+   "path": "ep1/quests/minor_quest/sts_ep1_08_loot_pickup",
+   "name": "Money For Nothing"
+  },
+  {
+   "path": "ep1/quests/minor_quest/sts_ep1_08_steven_meeting_night_city",
+   "name": "The Show Must Go On"
+  },
+  {
+   "path": "ep1/quests/minor_quest/sts_ep1_12_pickup",
+   "name": "Corpo of the Month"
+  },
+  {
+   "path": "ep1/quests/minor_quest/wst_ep1_04",
+   "name": "Addicted To Chaos"
+  },
+  {
+   "path": "ep1/quests/minor_quest/wst_ep1_05",
+   "name": "Go Your Own Way"
+  },
+  {
+   "path": "ep1/quests/minor_quest/wst_ep1_09",
+   "name": "One Way or Another"
+  },
+  {
+   "path": "ep1/quests/minor_quest/wst_ep1_11_bill_meeting",
+   "name": "New Person, Same Old Mistakes"
+  },
+  {
+   "path": "ep1/quests/sandbox_activities/courier_intro_journal",
+   "name": "Push It to the Limit"
+  },
+  {
+   "path": "ep1/quests/sandbox_activities/courier_outro_dock",
+   "name": "Baby Let Me Take You"
+  },
+  {
+   "path": "ep1/quests/sandbox_activities/courier_test",
+   "name": "Just Another Story"
+  },
+  {
+   "path": "ep1/quests/street_stories/combat_zone_reward",
+   "name": "Hi Ho Silver Lining"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_01",
+   "name": "Gig: Dogtown Saints"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_03",
+   "name": "Gig: The Man Who Killed Jason Foreman"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_04",
+   "name": "Gig: Prototype in the Scraper"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_06",
+   "name": "Gig: Heaviest of Hearts"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_07",
+   "name": "Gig: Roads to Redemption"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_08",
+   "name": "Gig: Spy in the Jungle"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_10",
+   "name": "Gig: Waiting for Dodger"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_12",
+   "name": "Gig: Treating Symptoms"
+  },
+  {
+   "path": "ep1/quests/street_stories/sts_ep1_13",
+   "name": "Gig: Talent Academy"
+  },
+  {
+   "path": "quests/main_quest/act_01/q101_01_firestorm",
+   "name": "Love Like Fire"
+  },
+  {
+   "path": "quests/main_quest/act_01/q101_resurrection",
+   "name": "Playing for Time"
+  },
+  {
+   "path": "quests/main_quest/act_01/q103_warhead",
+   "name": "Ghost Town"
+  },
+  {
+   "path": "quests/main_quest/act_01/q104_01_sabotage",
+   "name": "Lightning Breaks"
+  },
+  {
+   "path": "quests/main_quest/act_01/q104_02_av_chase",
+   "name": "Life During Wartime"
+  },
+  {
+   "path": "quests/main_quest/act_01/q105_02_jigjig",
+   "name": "The Space in Between"
+  },
+  {
+   "path": "quests/main_quest/act_01/q105_03_braindance_studio",
+   "name": "Disasterpiece"
+  },
+  {
+   "path": "quests/main_quest/act_01/q105_04_judys",
+   "name": "Double Life"
+  },
+  {
+   "path": "quests/main_quest/act_01/q105_dollhouse",
+   "name": "Automatic Love"
+  },
+  {
+   "path": "quests/main_quest/act_01/q108_johnny",
+   "name": "Never Fade Away"
+  },
+  {
+   "path": "quests/main_quest/act_01/q110_01_voodooboys",
+   "name": "M'ap Tann Pèlen"
+  },
+  {
+   "path": "quests/main_quest/act_01/q110_03_cyberspace",
+   "name": "Transmission"
+  },
+  {
+   "path": "quests/main_quest/act_01/q110_voodoo",
+   "name": "I Walk the Line"
+  },
+  {
+   "path": "quests/main_quest/act_01/q112_01_old_friend",
+   "name": "Down on the Street"
+  },
+  {
+   "path": "quests/main_quest/act_01/q112_02_industrial_park",
+   "name": "Gimme Danger"
+  },
+  {
+   "path": "quests/main_quest/act_01/q112_03_dashi_parade",
+   "name": "Play It Safe"
+  },
+  {
+   "path": "quests/main_quest/act_01/q112_04_hideout",
+   "name": "Search and Destroy"
+  },
+  {
+   "path": "quests/main_quest/act_01/q113_corpo",
+   "name": "Totalimmortal"
+  },
+  {
+   "path": "quests/main_quest/act_01/q113_rescuing_hanako",
+   "name": "Last Caress"
+  },
+  {
+   "path": "quests/main_quest/act_01/q114_01_nomad_initiation",
+   "name": "We Gotta Live Together"
+  },
+  {
+   "path": "quests/main_quest/act_01/q114_02_maglev_line_assault",
+   "name": "Forward to Death"
+  },
+  {
+   "path": "quests/main_quest/act_01/q114_03_attack_on_arasaka_tower",
+   "name": "Belly of the Beast"
+  },
+  {
+   "path": "quests/main_quest/act_01/q115_afterlife",
+   "name": "For Whom the Bell Tolls"
+  },
+  {
+   "path": "quests/main_quest/act_01/q115_rogues_last_flight",
+   "name": "Knockin' on Heaven's Door"
+  },
+  {
+   "path": "quests/main_quest/act_01/q116_cyberspace",
+   "name": "Changes"
+  },
+  {
+   "path": "quests/main_quest/epilogues/q201_heir",
+   "name": "Where is My Mind?"
+  },
+  {
+   "path": "quests/main_quest/epilogues/q202_nomads",
+   "name": "All Along the Watchtower"
+  },
+  {
+   "path": "quests/main_quest/epilogues/q203_legend",
+   "name": "Path of Glory"
+  },
+  {
+   "path": "quests/main_quest/epilogues/q204_reborn",
+   "name": "New Dawn Fades"
+  },
+  {
+   "path": "quests/main_quest/prologue/q000_corpo",
+   "name": "The Corpo-Rat"
+  },
+  {
+   "path": "quests/main_quest/prologue/q000_nomad",
+   "name": "The Nomad"
+  },
+  {
+   "path": "quests/main_quest/prologue/q000_street_kid",
+   "name": "The Streetkid"
+  },
+  {
+   "path": "quests/main_quest/prologue/q000_tutorial",
+   "name": "Practice Makes Perfect"
+  },
+  {
+   "path": "quests/main_quest/prologue/q001_01_victor",
+   "name": "The Ripperdoc"
+  },
+  {
+   "path": "quests/main_quest/prologue/q001_02_dex",
+   "name": "The Ride"
+  },
+  {
+   "path": "quests/main_quest/prologue/q001_intro",
+   "name": "The Rescue"
+  },
+  {
+   "path": "quests/main_quest/prologue/q003_maelstrom",
+   "name": "The Pickup"
+  },
+  {
+   "path": "quests/main_quest/prologue/q003_stout",
+   "name": "Venus in Furs"
+  },
+  {
+   "path": "quests/main_quest/prologue/q004_braindance",
+   "name": "The Information"
+  },
+  {
+   "path": "quests/main_quest/prologue/q005_heist",
+   "name": "The Heist"
+  },
+  {
+   "path": "quests/meta/01_climbing_the_ladder",
+   "name": "Become A Legend"
+  },
+  {
+   "path": "quests/meta/02_sickness",
+   "name": "Nocturne Op55N1"
+  },
+  {
+   "path": "quests/meta/03_haru_kasai",
+   "name": "Godmaker"
+  },
+  {
+   "path": "quests/meta/04_mysterious_stranger",
+   "name": "Hidden in the Shadows"
+  },
+  {
+   "path": "quests/meta/05_arasaka_princess",
+   "name": "Kunitsu-kami"
+  },
+  {
+   "path": "quests/meta/06_samurai_reunited",
+   "name": "Blistering Love"
+  },
+  {
+   "path": "quests/meta/07_nc_underground",
+   "name": "The Beast In Me"
+  },
+  {
+   "path": "quests/meta/09_solo",
+   "name": "(Don't Fear) The Reaper"
+  },
+  {
+   "path": "quests/meta/10_survive",
+   "name": "Survive...Whatever the Cost"
+  },
+  {
+   "path": "quests/meta/11_johnny_business",
+   "name": "Out of the City"
+  },
+  {
+   "path": "quests/minor_activities/badlands/se1/ma_bls_ina_se1_02",
+   "name": "Reported Crime: Comrade Red"
+  },
+  {
+   "path": "quests/minor_activities/badlands/se1/ma_bls_ina_se1_03",
+   "name": "Reported Crime: Blood in the Air"
+  },
+  {
+   "path": "quests/minor_activities/badlands/se1/ma_bls_ina_se1_06",
+   "name": "Reported Crime: Extremely Loud and Incredibly Close"
+  },
+  {
+   "path": "quests/minor_activities/badlands/se1/ma_bls_ina_se1_18",
+   "name": "Reported Crime: I Don't Like Sand"
+  },
+  {
+   "path": "quests/minor_activities/badlands/se1/ma_bls_ina_se1_22",
+   "name": "Cyberpsycho Sighting: Second Chances"
+  },
+  {
+   "path": "quests/minor_activities/badlands/se5/ma_bls_ina_se5_33",
+   "name": "Reported Crime: Delivery From Above"
+  },
+  {
+   "path": "quests/minor_activities/city_center/downtown/ma_cct_dtn_03",
+   "name": "Cyberpsycho Sighting: On Deaf Ears"
+  },
+  {
+   "path": "quests/minor_activities/city_center/downtown/ma_cct_dtn_12",
+   "name": "Reported Crime: Turn Off the Tap"
+  },
+  {
+   "path": "quests/minor_activities/heywood/glen/ma_hey_gle_02",
+   "name": "Suspected Organized Crime Activity: Chapel"
+  },
+  {
+   "path": "quests/minor_activities/heywood/glen/ma_hey_gle_07",
+   "name": "Reported Crime: Smoking Kills"
+  },
+  {
+   "path": "quests/minor_activities/heywood/wellsprings/ma_hey_spr_11",
+   "name": "Suspected Organized Crime Activity: Living the Big Life"
+  },
+  {
+   "path": "quests/minor_activities/pacifica/coastview/ma_pac_cvi_10",
+   "name": "Reported Crime: Roadside Picnic"
+  },
+  {
+   "path": "quests/minor_activities/pacifica/coastview/ma_pac_cvi_12",
+   "name": "Suspected Organized Crime Activity: Wipe the Gonk, Take the Implants"
+  },
+  {
+   "path": "quests/minor_activities/pacifica/coastview/ma_pac_cvi_13",
+   "name": "Reported Crime: Honey, Where are You?"
+  },
+  {
+   "path": "quests/minor_activities/santo_domingo/arroyo/ma_std_arr_07",
+   "name": "Reported Crime: Disloyal Employee"
+  },
+  {
+   "path": "quests/minor_activities/santo_domingo/arroyo/ma_std_arr_10",
+   "name": "Reported Crime: Ooh, Awkward"
+  },
+  {
+   "path": "quests/minor_activities/santo_domingo/arroyo/ma_std_arr_14",
+   "name": "Reported Crime: Supply Management"
+  },
+  {
+   "path": "quests/minor_activities/santo_domingo/rancho_coronado/ma_std_rcr_10",
+   "name": "Reported Crime: Welcome to Night City"
+  },
+  {
+   "path": "quests/minor_activities/santo_domingo/rancho_coronado/ma_std_rcr_12",
+   "name": "Reported Crime: A Stroke of Luck"
+  },
+  {
+   "path": "quests/minor_activities/santo_domingo/rancho_coronado/ma_std_rcr_13",
+   "name": "Reported Crime: Justice Behind Bars"
+  },
+  {
+   "path": "quests/minor_activities/watson/kabuki/ma_wat_kab_05",
+   "name": "Reported Crime: Protect and Serve"
+  },
+  {
+   "path": "quests/minor_activities/watson/little_china/ma_wat_lch_01",
+   "name": "Suspected Organized Crime Activity: Opposites Attract"
+  },
+  {
+   "path": "quests/minor_activities/watson/little_china/ma_wat_lch_03",
+   "name": "Reported Crime: Worldly Possessions"
+  },
+  {
+   "path": "quests/minor_activities/watson/little_china/ma_wat_lch_05",
+   "name": "Reported Crime: Paranoia"
+  },
+  {
+   "path": "quests/minor_activities/watson/little_china/ma_wat_lch_08",
+   "name": "Suspected Organized Crime Activity: Tygers by the Tail"
+  },
+  {
+   "path": "quests/minor_activities/watson/little_china/ma_wat_lch_15",
+   "name": "Reported Crime: Dangerous Currents"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_01",
+   "name": "Suspected Organized Crime Activity: Vice Control"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_02",
+   "name": "Suspected Organized Crime Activity: Just Say No"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_03",
+   "name": "Cyberpsycho Sighting: Where the Bodies Hit the Floor"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_06",
+   "name": "Suspected Organized Crime Activity: No License, No Problem"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_10",
+   "name": "Reported Crime: Dredged Up"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_12",
+   "name": "Reported Crime: Needle in a Haystack"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_26",
+   "name": "Reported Crime: One Thing Led to Another"
+  },
+  {
+   "path": "quests/minor_activities/watson/northside_industrial_district/ma_wat_nid_27",
+   "name": "Reported Crime: Don't Forget the Parking Brake!"
+  },
+  {
+   "path": "quests/minor_activities/westbrook/charter_hill/ma_wbr_hil_05",
+   "name": "Reported Crime: You Play with Fire..."
+  },
+  {
+   "path": "quests/minor_activities/westbrook/japantown/ma_wbr_jpn_07",
+   "name": "Reported Crime: Lost and Found"
+  },
+  {
+   "path": "quests/minor_activities/westbrook/japantown/ma_wbr_jpn_09",
+   "name": "Reported Crime: Another Circle of Hell"
+  },
+  {
+   "path": "quests/minor_activities/westbrook/north_oak/ma_wbr_nok_01",
+   "name": "Reported Crime: Crash Test"
+  },
+  {
+   "path": "quests/minor_activities/westbrook/north_oak/ma_wbr_nok_03",
+   "name": "Reported Crime: Table Scraps"
+  },
+  {
+   "path": "quests/minor_activities/westbrook/north_oak/ma_wbr_nok_05",
+   "name": "Suspected Organized Crime Activity: Privacy Policy Violation"
+  },
+  {
+   "path": "quests/minor_quest/ma_bls_ina_se1_07",
+   "name": "Cyberpsycho Sighting: The Wasteland"
+  },
+  {
+   "path": "quests/minor_quest/ma_bls_ina_se1_08",
+   "name": "Cyberpsycho Sighting: House on a Hill"
+  },
+  {
+   "path": "quests/minor_quest/ma_bls_ina_se1_22",
+   "name": "Cyberpsycho Sighting: Second Chances"
+  },
+  {
+   "path": "quests/minor_quest/ma_cct_dtn_03",
+   "name": "Cyberpsycho Sighting: On Deaf Ears"
+  },
+  {
+   "path": "quests/minor_quest/ma_cct_dtn_07",
+   "name": "Cyberpsycho Sighting: Phantom of Night City"
+  },
+  {
+   "path": "quests/minor_quest/ma_hey_spr_04",
+   "name": "Cyberpsycho Sighting: Seaside Cafe"
+  },
+  {
+   "path": "quests/minor_quest/ma_hey_spr_06",
+   "name": "Cyberpsycho Sighting: Letter of the Law"
+  },
+  {
+   "path": "quests/minor_quest/ma_pac_cvi_08",
+   "name": "Cyberpsycho Sighting: Smoke on the Water"
+  },
+  {
+   "path": "quests/minor_quest/ma_pac_cvi_15",
+   "name": "Cyberpsycho Sighting: Lex Talionis"
+  },
+  {
+   "path": "quests/minor_quest/ma_std_arr_06",
+   "name": "Cyberpsycho Sighting: Under the Bridge"
+  },
+  {
+   "path": "quests/minor_quest/ma_std_rcr_11",
+   "name": "Cyberpsycho Sighting: Discount Doc"
+  },
+  {
+   "path": "quests/minor_quest/ma_wat_kab_02",
+   "name": "Cyberpsycho Sighting: Demons of War"
+  },
+  {
+   "path": "quests/minor_quest/ma_wat_kab_08",
+   "name": "Cyberpsycho Sighting: Lt. Mower"
+  },
+  {
+   "path": "quests/minor_quest/ma_wat_lch_06",
+   "name": "Cyberpsycho Sighting: Ticket to the Major Leagues"
+  },
+  {
+   "path": "quests/minor_quest/ma_wat_nid_03",
+   "name": "Cyberpsycho Sighting: Where the Bodies Hit the Floor"
+  },
+  {
+   "path": "quests/minor_quest/ma_wat_nid_15",
+   "name": "Cyberpsycho Sighting: Bloody Ritual"
+  },
+  {
+   "path": "quests/minor_quest/ma_wat_nid_22",
+   "name": "Cyberpsycho Sighting: Six Feet Under"
+  },
+  {
+   "path": "quests/minor_quest/mq001_scorpion",
+   "name": "I'll Fly Away"
+  },
+  {
+   "path": "quests/minor_quest/mq002_veterans",
+   "name": "Gun Music"
+  },
+  {
+   "path": "quests/minor_quest/mq003_orbitals",
+   "name": "Space Oddity"
+  },
+  {
+   "path": "quests/minor_quest/mq005_alley",
+   "name": "Only Pain"
+  },
+  {
+   "path": "quests/minor_quest/mq006_rollercoaster",
+   "name": "Love Rollercoaster"
+  },
+  {
+   "path": "quests/minor_quest/mq007_smartgun",
+   "name": "Machine Gun"
+  },
+  {
+   "path": "quests/minor_quest/mq008_party",
+   "name": "Stadium Love"
+  },
+  {
+   "path": "quests/minor_quest/mq010_barry",
+   "name": "Happy Together"
+  },
+  {
+   "path": "quests/minor_quest/mq011_wilson",
+   "name": "Shoot To Thrill"
+  },
+  {
+   "path": "quests/minor_quest/mq012_stud",
+   "name": "Burning Desire"
+  },
+  {
+   "path": "quests/minor_quest/mq013_punks",
+   "name": "A Day In The Life"
+  },
+  {
+   "path": "quests/minor_quest/mq014_02_second",
+   "name": "Stairway To Heaven"
+  },
+  {
+   "path": "quests/minor_quest/mq014_03_third",
+   "name": "Poem Of The Atoms"
+  },
+  {
+   "path": "quests/minor_quest/mq014_04_fourth",
+   "name": "Meetings Along The Edge"
+  },
+  {
+   "path": "quests/minor_quest/mq014_zen",
+   "name": "Imagine"
+  },
+  {
+   "path": "quests/minor_quest/mq015_wizardbook",
+   "name": "Spellbound"
+  },
+  {
+   "path": "quests/minor_quest/mq016_bartmoss",
+   "name": "KOLD MIRAGE"
+  },
+  {
+   "path": "quests/minor_quest/mq017_streetkid",
+   "name": "Small Man, Big Mouth"
+  },
+  {
+   "path": "quests/minor_quest/mq018_writer",
+   "name": "Killing In The Name"
+  },
+  {
+   "path": "quests/minor_quest/mq019_paparazzi",
+   "name": "Violence"
+  },
+  {
+   "path": "quests/minor_quest/mq021_guide",
+   "name": "Fortunate Son"
+  },
+  {
+   "path": "quests/minor_quest/mq022_ezekiel",
+   "name": "Ezekiel Saw the Wheel"
+  },
+  {
+   "path": "quests/minor_quest/mq023_bootleg",
+   "name": "The Ballad of Buck Ravers"
+  },
+  {
+   "path": "quests/minor_quest/mq024_sandra",
+   "name": "Full Disclosure"
+  },
+  {
+   "path": "quests/minor_quest/mq025_02_kabuki",
+   "name": "Beat on the Brat: Kabuki"
+  },
+  {
+   "path": "quests/minor_quest/mq025_03_arroyo",
+   "name": "Beat on the Brat: Arroyo"
+  },
+  {
+   "path": "quests/minor_quest/mq025_05_glen",
+   "name": "Beat on the Brat: The Glen"
+  },
+  {
+   "path": "quests/minor_quest/mq025_06_pacifica",
+   "name": "Beat on the Brat: Pacifica"
+  },
+  {
+   "path": "quests/minor_quest/mq025_07_fight_club",
+   "name": "Beat on the Brat: Rancho Coronado"
+  },
+  {
+   "path": "quests/minor_quest/mq025_psycho_brawl",
+   "name": "Beat on the Brat"
+  },
+  {
+   "path": "quests/minor_quest/mq026_conspiracy",
+   "name": "The Prophet's Song"
+  },
+  {
+   "path": "quests/minor_quest/mq027_stunts",
+   "name": "Living on the Edge"
+  },
+  {
+   "path": "quests/minor_quest/mq028_stalker",
+   "name": "Every Breath You Take"
+  },
+  {
+   "path": "quests/minor_quest/mq029_tourist",
+   "name": "The Highwayman"
+  },
+  {
+   "path": "quests/minor_quest/mq030_melisa",
+   "name": "Bullets"
+  },
+  {
+   "path": "quests/minor_quest/mq032_sacrum",
+   "name": "Sacrum Profanum"
+  },
+  {
+   "path": "quests/minor_quest/mq033_tarot",
+   "name": "Fool on the Hill"
+  },
+  {
+   "path": "quests/minor_quest/mq033_tarot_minor",
+   "name": "You Tell Me"
+  },
+  {
+   "path": "quests/minor_quest/mq035_ozob",
+   "name": "Send in the Clowns",
+   "keywords": [
+    "clown",
+    "bozo"
+   ]
+  },
+  {
+   "path": "quests/minor_quest/mq036_overload",
+   "name": "Sweet Dreams"
+  },
+  {
+   "path": "quests/minor_quest/mq037_brendan",
+   "name": "Coin Operated Boy"
+  },
+  {
+   "path": "quests/minor_quest/mq037_brendan_dumpster",
+   "name": "I Can See Clearly Now"
+  },
+  {
+   "path": "quests/minor_quest/mq037_brendan_hooligan001",
+   "name": "Spray Paint"
+  },
+  {
+   "path": "quests/minor_quest/mq038_neweridentity",
+   "name": "Big in Japan"
+  },
+  {
+   "path": "quests/minor_quest/mq040_biosculpt",
+   "name": "Raymond Chandler Evening"
+  },
+  {
+   "path": "quests/minor_quest/mq041_corpo",
+   "name": "War Pigs"
+  },
+  {
+   "path": "quests/minor_quest/mq042_nomad",
+   "name": "These Boots Are Made for Walkin'"
+  },
+  {
+   "path": "quests/minor_quest/mq043_cyberpsychos",
+   "name": "Psycho Killer"
+  },
+  {
+   "path": "quests/minor_quest/mq044_jakes_vehicle",
+   "name": "Sex On Wheels"
+  },
+  {
+   "path": "quests/minor_quest/mq045_victor_debt",
+   "name": "Paid in Full"
+  },
+  {
+   "path": "quests/minor_quest/mq046_cave_vehicle",
+   "name": "Murk Man Returns Again Once More Forever"
+  },
+  {
+   "path": "quests/minor_quest/mq047_ad_vehicle",
+   "name": "Dressed to Kill"
+  },
+  {
+   "path": "quests/minor_quest/mq048_cyberware",
+   "name": "Upgrade U"
+  },
+  {
+   "path": "quests/minor_quest/mq049_edgerunners",
+   "name": "Over the Edge"
+  },
+  {
+   "path": "quests/minor_quest/mq050_ken_block_tribute",
+   "name": "I'm in Love with My Car"
+  },
+  {
+   "path": "quests/minor_quest/mq055_romance_apartment",
+   "name": "I Really Want to Stay at Your House"
+  },
+  {
+   "path": "quests/minor_quest/mq056_race_replay",
+   "name": "The Distance"
+  },
+  {
+   "path": "quests/minor_quest/mq057_motorbreath",
+   "name": "Motorbreath"
+  },
+  {
+   "path": "quests/minor_quest/mq058_semimaru_crystalcoat",
+   "name": "Where Eagles Dare"
+  },
+  {
+   "path": "quests/minor_quest/mq059_freedom",
+   "name": "Freedom"
+  },
+  {
+   "path": "quests/minor_quest/mq060_nitro",
+   "name": "Nitro (Youth Energy)"
+  },
+  {
+   "path": "quests/minor_quest/mq061",
+   "name": "Welcome To Paradise"
+  },
+  {
+   "path": "quests/minor_quest/mq062_clampdown",
+   "name": "Clampdown"
+  },
+  {
+   "path": "quests/minor_quest/mws_se5_07",
+   "name": "Shape of a Pony"
+  },
+  {
+   "path": "quests/minor_quest/mws_wat_08_trauma_drama",
+   "name": "Career Opportunities"
+  },
+  {
+   "path": "quests/minor_quest/ue_metro_start",
+   "name": "Don't Sleep on the Subway"
+  },
+  {
+   "path": "quests/side_quest/sq004_riders_on_the_storm",
+   "name": "Riders on the Storm"
+  },
+  {
+   "path": "quests/side_quest/sq006_dream_on",
+   "name": "Dream On"
+  },
+  {
+   "path": "quests/side_quest/sq011_concert",
+   "name": "A Like Supreme"
+  },
+  {
+   "path": "quests/side_quest/sq011_johnny",
+   "name": "Second Conflict"
+  },
+  {
+   "path": "quests/side_quest/sq011_kerry",
+   "name": "Holdin' On"
+  },
+  {
+   "path": "quests/side_quest/sq012_lost_girl",
+   "name": "I Fought the Law"
+  },
+  {
+   "path": "quests/side_quest/sq017_01_riot_club",
+   "name": "I Don't Wanna Hear It"
+  },
+  {
+   "path": "quests/side_quest/sq017_02_lounge",
+   "name": "Off the Leash"
+  },
+  {
+   "path": "quests/side_quest/sq017_kerry",
+   "name": "Rebel! Rebel!"
+  },
+  {
+   "path": "quests/side_quest/sq018_jackie",
+   "name": "Heroes"
+  },
+  {
+   "path": "quests/side_quest/sq021_sick_dreams",
+   "name": "The Hunt"
+  },
+  {
+   "path": "quests/side_quest/sq023_bd_passion",
+   "name": "There Is A Light That Never Goes Out"
+  },
+  {
+   "path": "quests/side_quest/sq023_hit_order",
+   "name": "Sinnerman"
+  },
+  {
+   "path": "quests/side_quest/sq023_real_passion",
+   "name": "They Won't Go When I Go"
+  },
+  {
+   "path": "quests/side_quest/sq024_badlands_race",
+   "name": "The Beast in Me: Badlands"
+  },
+  {
+   "path": "quests/side_quest/sq024_city_race",
+   "name": "The Beast in Me: City Center"
+  },
+  {
+   "path": "quests/side_quest/sq024_santo_domingo_race",
+   "name": "The Beast in Me: Santo Domingo"
+  },
+  {
+   "path": "quests/side_quest/sq024_the_big_race",
+   "name": "The Beast in Me: The Big Race"
+  },
+  {
+   "path": "quests/side_quest/sq025_0_pickup",
+   "name": "Human Nature"
+  },
+  {
+   "path": "quests/side_quest/sq025_compensation",
+   "name": "Tune Up"
+  },
+  {
+   "path": "quests/side_quest/sq025_delamain",
+   "name": "Epistrophy"
+  },
+  {
+   "path": "quests/side_quest/sq025b_delamain_insurgence",
+   "name": "Don't Lose Your Mind"
+  },
+  {
+   "path": "quests/side_quest/sq025c01_angry",
+   "name": "Epistrophy: Wellsprings"
+  },
+  {
+   "path": "quests/side_quest/sq025c02_sad",
+   "name": "Epistrophy: North Oak"
+  },
+  {
+   "path": "quests/side_quest/sq025c03_mean",
+   "name": "Epistrophy: Coastview"
+  },
+  {
+   "path": "quests/side_quest/sq025c04_manic",
+   "name": "Epistrophy: Rancho Coronado"
+  },
+  {
+   "path": "quests/side_quest/sq025c05_scared",
+   "name": "Epistrophy: Northside"
+  },
+  {
+   "path": "quests/side_quest/sq025c06_mean",
+   "name": "Epistrophy: Badlands"
+  },
+  {
+   "path": "quests/side_quest/sq025c07_suicidal",
+   "name": "Epistrophy: The Glen"
+  },
+  {
+   "path": "quests/side_quest/sq026_01_suicide",
+   "name": "Both Sides, Now"
+  },
+  {
+   "path": "quests/side_quest/sq026_02_maiko",
+   "name": "Ex-Factor"
+  },
+  {
+   "path": "quests/side_quest/sq026_03_pizza",
+   "name": "Talkin' 'bout a Revolution"
+  },
+  {
+   "path": "quests/side_quest/sq026_04_hiromi",
+   "name": "Pisces"
+  },
+  {
+   "path": "quests/side_quest/sq027_01_basilisk_convoy",
+   "name": "With a Little Help from My Friends"
+  },
+  {
+   "path": "quests/side_quest/sq027_02_raffen_shiv_attack",
+   "name": "Queen of the Highway"
+  },
+  {
+   "path": "quests/side_quest/sq028_kerry_romance",
+   "name": "Boat Drinks"
+  },
+  {
+   "path": "quests/side_quest/sq029_sobchak_romance",
+   "name": "Following the River"
+  },
+  {
+   "path": "quests/side_quest/sq030_judy_romance",
+   "name": "Pyramid Song"
+  },
+  {
+   "path": "quests/side_quest/sq031_cinema",
+   "name": "Blistering Love"
+  },
+  {
+   "path": "quests/side_quest/sq031_rogue",
+   "name": "Chippin' In"
+  },
+  {
+   "path": "quests/side_quest/sq031_smack_my_bitch_up",
+   "name": "A Cool Metal Fire"
+  },
+  {
+   "path": "quests/side_quest/sq032_tapeworm",
+   "name": "Tapeworm"
+  },
+  {
+   "path": "quests/side_quest/sq_cyberpsychos_regina",
+   "name": "Cyberpsychosis"
+  },
+  {
+   "path": "quests/side_quest/sq_q001_tbug",
+   "name": "The Gift"
+  },
+  {
+   "path": "quests/side_quest/sq_q001_wakako",
+   "name": "The Gig"
+  },
+  {
+   "path": "quests/side_quest/sq_q001_wilson",
+   "name": "The Gun"
+  },
+  {
+   "path": "quests/street_stories/badlands/badlands_reward",
+   "name": "Every Grain of Sand"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_02",
+   "name": "Gig: Big Pete's Got Big Problems"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_03",
+   "name": "Gig: Flying Drugs"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_04",
+   "name": "Gig: Radar Love"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_05",
+   "name": "Gig: Goodbye, Night City"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_06",
+   "name": "Gig: No Fixers"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_07",
+   "name": "Gig: Dancing on a Minefield"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_08",
+   "name": "Gig: Trevor's Last Ride"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_09",
+   "name": "Gig: MIA"
+  },
+  {
+   "path": "quests/street_stories/badlands/inland_avenue/sts_bls_ina_11",
+   "name": "Gig: Sparring Partner"
+  },
+  {
+   "path": "quests/street_stories/city_center/city_center_reward",
+   "name": "Gas Gas Gas"
+  },
+  {
+   "path": "quests/street_stories/city_center/corpo_plaza/sts_cct_cpz_01",
+   "name": "Gig: Serial Suicide"
+  },
+  {
+   "path": "quests/street_stories/city_center/downtown/sts_cct_dtn_02",
+   "name": "Gig: An Inconvenient Killer"
+  },
+  {
+   "path": "quests/street_stories/city_center/downtown/sts_cct_dtn_03",
+   "name": "Gig: A Lack of Empathy"
+  },
+  {
+   "path": "quests/street_stories/city_center/downtown/sts_cct_dtn_04",
+   "name": "Gig: Guinea Pigs"
+  },
+  {
+   "path": "quests/street_stories/city_center/downtown/sts_cct_dtn_05",
+   "name": "Gig: The Frolics of Councilwoman Cole"
+  },
+  {
+   "path": "quests/street_stories/heywood/glen/sts_hey_gle_01",
+   "name": "Gig: Eye for an Eye"
+  },
+  {
+   "path": "quests/street_stories/heywood/glen/sts_hey_gle_03",
+   "name": "Gig: Psychofan"
+  },
+  {
+   "path": "quests/street_stories/heywood/glen/sts_hey_gle_04",
+   "name": "Gig: Fifth Column"
+  },
+  {
+   "path": "quests/street_stories/heywood/glen/sts_hey_gle_05",
+   "name": "Gig: Going Up or Down?"
+  },
+  {
+   "path": "quests/street_stories/heywood/glen/sts_hey_gle_06",
+   "name": "Gig: Life's Work"
+  },
+  {
+   "path": "quests/street_stories/heywood/heywood_reward",
+   "name": "God Bless This Mess"
+  },
+  {
+   "path": "quests/street_stories/heywood/vista_del_rey/sts_hey_rey_01",
+   "name": "Gig: Bring Me the Head of Gustavo Orta"
+  },
+  {
+   "path": "quests/street_stories/heywood/vista_del_rey/sts_hey_rey_02",
+   "name": "Gig: Sr. Ladrillo's Private Collection"
+  },
+  {
+   "path": "quests/street_stories/heywood/vista_del_rey/sts_hey_rey_06",
+   "name": "Gig: Jeopardy"
+  },
+  {
+   "path": "quests/street_stories/heywood/vista_del_rey/sts_hey_rey_08",
+   "name": "Gig: Old Friends"
+  },
+  {
+   "path": "quests/street_stories/heywood/vista_del_rey/sts_hey_rey_09",
+   "name": "Gig: Getting Warmer..."
+  },
+  {
+   "path": "quests/street_stories/heywood/wellsprings/sts_hey_spr_01",
+   "name": "Gig: On a Tight Leash"
+  },
+  {
+   "path": "quests/street_stories/heywood/wellsprings/sts_hey_spr_03",
+   "name": "Gig: The Lord Giveth and Taketh Away"
+  },
+  {
+   "path": "quests/street_stories/heywood/wellsprings/sts_hey_spr_06",
+   "name": "Gig: Hot Merchandise"
+  },
+  {
+   "path": "quests/street_stories/pacifica/coastview/sts_pac_cvi_02",
+   "name": "Gig: Two Wrongs Makes Us Right"
+  },
+  {
+   "path": "quests/street_stories/pacifica/west_wind_estates/sts_pac_wwd_05",
+   "name": "Gig: For My Son"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/arroyo/sts_std_arr_01",
+   "name": "Gig: Serious Side Effects"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/arroyo/sts_std_arr_03",
+   "name": "Gig: Race to the Top"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/arroyo/sts_std_arr_05",
+   "name": "Gig: Breaking News"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/arroyo/sts_std_arr_06",
+   "name": "Gig: Nasty Hangover"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/arroyo/sts_std_arr_10",
+   "name": "Gig: Severance Package"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/arroyo/sts_std_arr_11",
+   "name": "Gig: Hacking the Hacker"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/arroyo/sts_std_arr_12",
+   "name": "Gig: Desperate Measures"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/rancho_coronado/sts_std_rcr_01",
+   "name": "Gig: The Union Strikes Back"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/rancho_coronado/sts_std_rcr_02",
+   "name": "Gig: Cuckoo's Nest"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/rancho_coronado/sts_std_rcr_03",
+   "name": "Gig: Going-away Party"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/rancho_coronado/sts_std_rcr_04",
+   "name": "Gig: Error 404"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/rancho_coronado/sts_std_rcr_05",
+   "name": "Gig: Family Matters"
+  },
+  {
+   "path": "quests/street_stories/santo_domingo/santo_domingo_reward",
+   "name": "Ride Captain Ride"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_01",
+   "name": "Gig: Concrete Cage Trap"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_02",
+   "name": "Gig: Hippocratic Oath"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_03",
+   "name": "Gig: Backs Against the Wall"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_04",
+   "name": "Gig: Fixer, Merc, Soldier, Spy"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_05",
+   "name": "Gig: Last Login"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_06",
+   "name": "Gig: Shark in the Water"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_07",
+   "name": "Gig: Monster Hunt"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_08",
+   "name": "Gig: Woman of La Mancha"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_101",
+   "name": "Gig: Small Man, Big Evil"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_102",
+   "name": "Gig: Welcome to America, Comrade"
+  },
+  {
+   "path": "quests/street_stories/watson/kabuki/sts_wat_kab_107",
+   "name": "Gig: Troublesome Neighbors"
+  },
+  {
+   "path": "quests/street_stories/watson/little_china/sts_wat_lch_01",
+   "name": "Gig: Catch a Tyger's Toe"
+  },
+  {
+   "path": "quests/street_stories/watson/little_china/sts_wat_lch_03",
+   "name": "Gig: Bloodsport"
+  },
+  {
+   "path": "quests/street_stories/watson/little_china/sts_wat_lch_05",
+   "name": "Gig: Playing for Keeps"
+  },
+  {
+   "path": "quests/street_stories/watson/little_china/sts_wat_lch_06",
+   "name": "Gig: The Heisenberg Principle"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_01",
+   "name": "Gig: Occupational Hazard"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_02",
+   "name": "Gig: Many Ways to Skin a Cat"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_03",
+   "name": "Gig: Flight of the Cheetah"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_04",
+   "name": "Gig: Dirty Biz"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_05",
+   "name": "Gig: Rite of Passage"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_06",
+   "name": "Gig: Lousy Kleppers"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_07",
+   "name": "Gig: Scrolls before Swine"
+  },
+  {
+   "path": "quests/street_stories/watson/northside_industrial_district/sts_wat_nid_12",
+   "name": "Gig: Freedom of the Press"
+  },
+  {
+   "path": "quests/street_stories/watson/watson_reward",
+   "name": "Last Call"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/charter_hill/sts_wbr_hil_01",
+   "name": "Gig: Until Death Do Us Part"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/charter_hill/sts_wbr_hil_06",
+   "name": "Gig: Family Heirloom"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/charter_hill/sts_wbr_hil_07",
+   "name": "Gig: Tyger and Vulture"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/japan_town/sts_wbr_jpn_01",
+   "name": "Gig: Olive Branch"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/japan_town/sts_wbr_jpn_02",
+   "name": "Gig: We Have Your Wife"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/japan_town/sts_wbr_jpn_03",
+   "name": "Gig: A Shrine Defiled"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/japan_town/sts_wbr_jpn_05",
+   "name": "Gig: Wakako's Favorite"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/japan_town/sts_wbr_jpn_09",
+   "name": "Gig: Hothead"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/japan_town/sts_wbr_jpn_12",
+   "name": "Gig: Greed Never Pays"
+  },
+  {
+   "path": "quests/street_stories/wesbrook/westbrook_reward",
+   "name": "Professional Widow"
+  },
+  {
+   "path": "quests/vehicle_metaquest/arch",
+   "name": "Nazaré \"Racer\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/archer_bandit",
+   "name": "Quartz \"Bandit\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/archer_quartz",
+   "name": "Quartz EC-L r275"
+  },
+  {
+   "path": "quests/vehicle_metaquest/brennan_apollo",
+   "name": "Apollo"
+  },
+  {
+   "path": "quests/vehicle_metaquest/chevalier_emperor",
+   "name": "Emperor 620 Ragnar"
+  },
+  {
+   "path": "quests/vehicle_metaquest/chevalier_thrax",
+   "name": "Thrax 388 Jefferson"
+  },
+  {
+   "path": "quests/vehicle_metaquest/herrera_outlaw",
+   "name": "Outlaw"
+  },
+  {
+   "path": "quests/vehicle_metaquest/mahir_supron",
+   "name": "Supron FS3"
+  },
+  {
+   "path": "quests/vehicle_metaquest/makigai_maimai",
+   "name": "MaiMai P126"
+  },
+  {
+   "path": "quests/vehicle_metaquest/mizutani_shion",
+   "name": "Shion MZ2"
+  },
+  {
+   "path": "quests/vehicle_metaquest/mizutani_shion_nomad",
+   "name": "Shion \"Coyote\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/quadra_turbo",
+   "name": "Turbo-R 740"
+  },
+  {
+   "path": "quests/vehicle_metaquest/quadra_type66",
+   "name": "Type-66 640 TS"
+  },
+  {
+   "path": "quests/vehicle_metaquest/quadra_type66_avenger",
+   "name": "Quadra Type-66 Avenger"
+  },
+  {
+   "path": "quests/vehicle_metaquest/quadra_type66_nomad",
+   "name": "Quadra Type-66 \"Javelina\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/quadra_type66_nomad_ncu",
+   "name": "Quadra Type-66 \"Cthulhu\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/rayfield_aerondight",
+   "name": "Rayfield Aerondight \"Guinevere\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/rayfield_caliburn",
+   "name": "Rayfield Caliburn"
+  },
+  {
+   "path": "quests/vehicle_metaquest/thorton_colby",
+   "name": "Colby C125"
+  },
+  {
+   "path": "quests/vehicle_metaquest/thorton_colby_nomad",
+   "name": "Thorton Colby \"Little Mule\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/thorton_colby_pickup",
+   "name": "Thorton Colby CX410 Butte"
+  },
+  {
+   "path": "quests/vehicle_metaquest/thorton_galena",
+   "name": "Galena G240"
+  },
+  {
+   "path": "quests/vehicle_metaquest/thorton_galena_nomad",
+   "name": "Thorton Galena \"Gecko\""
+  },
+  {
+   "path": "quests/vehicle_metaquest/thorton_mackinaw",
+   "name": "Mackinaw MTL1"
+  },
+  {
+   "path": "quests/vehicle_metaquest/villefort_alvarado",
+   "name": "Alvarado V4F 570 Delegate"
+  },
+  {
+   "path": "quests/vehicle_metaquest/villefort_columbus",
+   "name": "Columbus V340-F Freight"
+  },
+  {
+   "path": "quests/vehicle_metaquest/villefort_cortes",
+   "name": "Cortes V5000 Valor"
+  },
+  {
+   "path": "quests/vehicle_metaquest/yaiba_kusanagi",
+   "name": "Kusanagi CT-3X"
+  }
+ ]
+}

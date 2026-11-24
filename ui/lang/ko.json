@@ -26,6 +26,20 @@
   "verdict.repeatFaultBuild": {
     "other": "이 동일한 오류({fault}, 게임 빌드 {build})가 {from}부터 {to}까지 {n}번 발생했습니다. 서로 무관한 크래시 {n}번이 아니라 하나의 반복되는 문제입니다."
   },
+  "verdict.sameStepAll": {
+    "other": "충돌({n}회)이 모두 같은 퀘스트 단계에서 일어났습니다: {step}."
+  },
+  "verdict.sameStepSome": {
+    "other": "이 충돌 중 {n}회(전체 {total}회 중)가 같은 퀘스트 단계에서 일어났습니다: {step}."
+  },
+  "verdict.sameStepN": {
+    "other": "같은 퀘스트 단계에서 일어난 충돌({n}회): {step}."
+  },
+  "verdict.sameStepVehicle": "매번 V는 차량에 타고 있었습니다.",
+  "verdict.sameStepMods": "이것부터 확인하세요. 이름이나 파일에 이 퀘스트가 언급됩니다({words}): {mods}. 이름에서 나온 단서일 뿐 증거는 아닙니다.",
+  "verdict.sameStepNoMods": "켜져 있는 모드 중 이름이나 파일에 이 퀘스트를 언급하는 것은 없습니다({words}).",
+  "verdict.findItPush": "아무것도 기록되지 않아 어떤 로그도 원인을 알려 주지 않습니다. 하지만 계속 다시 일어나고 있고, 다시 일으킬 수 있는 충돌이야말로 \"원인 찾기\"가 필요한 경우입니다.",
+  "suspect.questWord": "이름이나 파일에 \"{word}\"가 있고, 충돌이 {step}에서 계속 일어납니다. 이름에서 나온 단서일 뿐 증거는 아닙니다.",
   "verdict.ruledOutAll": {
     "other": "{mods} 모드는 단서처럼 보였지만 배제되었습니다. 정상 종료된 세션에서도 같은 일이 일어나기 때문입니다. 그 밖에 눈에 띄는 것이 없으므로 이 크래시에 대해 지목된 원인은 아직 없습니다."
   },
@@ -797,6 +811,19 @@
   "ui.dx.noSuspect": "눈에 띄는 모드 하나가 없습니다. 상시 문제는 상태 탭을 보세요.",
   "ui.dx.ruledOut": "배제됨",
   "ui.dx.openAcr": "Advanced Crash Reporter 리포트 열기",
+  "ui.dx.inVehicle": "차량 탑승 중",
+  "ui.dx.fiPush.title": "\"원인 찾기\"는 바로 이런 충돌을 위한 기능입니다",
+  "ui.dx.fiPush.text": {
+    "other": "이 오류는 아무 기록 없이 일어났습니다({n}회). \"원인 찾기\"가 모드의 어느 절반을 끌지 알려 주면, 같은 장소로 돌아가 다시 시도합니다. 라운드마다 목록이 절반으로 줄어 마지막에 모드 하나가 남습니다. 스스로 무언가를 끄지는 않습니다."
+  },
+  "ui.dx.fiPush.start": "이 충돌로 \"원인 찾기\" 시작",
+  "ui.dx.fiPush.open": "\"원인 찾기\" 열기",
+  "ui.dx.trigger.title": "충돌했을 때 무엇을 하고 있었나요?",
+  "ui.dx.trigger.placeholder": "영어로: 예 honk, door",
+  "ui.dx.trigger.hint": "{thing}에 반응하는 모드: {mods}",
+  "ui.dx.trigger.none": "켜져 있는 모드의 이름이나 파일 이름에 {thing}이(가) 없습니다.",
+  "ui.dx.trigger.note": "모드 이름과 파일 이름에서 얻은 힌트이지 판정이 아닙니다. 영어 단어를 이해합니다(horn, door, phone...).",
+  "ui.dx.trigger.nothing": "아직 맞춰 볼 것이 없습니다. 간단한 영어 단어가 가장 좋습니다: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "세션 기록 · 각 플레이 세션이 끝난 방식",
   "ui.trace.earlier": {
     "other": "이전 +{n}"
@@ -1143,6 +1170,7 @@
   "ui.report.aiHelp": "<b>AI용 복사</b>는 같은 증거로 질문을 만들어, Claude, ChatGPT 등 이미 쓰고 있는 어시스턴트에 붙여 넣을 수 있게 합니다. Crash Doctor는 어떤 챗봇도 스스로 볼 수 없는 정보(오류를 일으킨 명령어, 크래시 순간의 비디오 메모리, 정상 종료된 세션으로 이미 배제된 것)를 모으므로, 이를 넘겨주는 것이 기억에 의존해 크래시를 설명하는 것보다 훨씬 가치 있습니다. 어시스턴트에게 모드 이름을 지어내지 말라는 요청도 함께 넣습니다. Crash Doctor는 어디에도 아무것도 보내지 않으며, 클립보드에 텍스트를 넣을 뿐입니다.",
   "ui.report.htmlHelp": "<b>전체 리포트를 HTML로 저장</b>은 어떤 브라우저에서도 열리는 독립된 파일 하나(모든 세션, 모든 크래시, 전체 상태 목록)를 씁니다. 창이 영어가 아니면 파일에 영어 사본도 함께 들어 있어 클릭 한 번으로 볼 수 있습니다. 대부분의 도움 페이지는 파일 첨부를 허용하지 않으므로, 첨부가 가능한 곳, Crash Doctor 버그 리포트, 또는 설정을 바꾸거나 모드를 끌 때 전후를 비교하는 개인 기록용입니다.",
   "ui.report.privacy": "어느 것에도 게임 경로와 하드웨어 외의 개인 정보는 들어 있지 않으며, Windows 계정 아래의 폴더 경로는 먼저 바꿔 둡니다.",
+  "ui.report.outside": "Crash Doctor는 게임 밖에서 실행되는 앱입니다. 게임과 모드가 남긴 로그와 충돌 보고서를 읽을 뿐 게임에 로드되지 않으므로 충돌을 일으키거나 게임을 느리게 만들 수 없습니다.",
   "ui.report.copy": "요약 복사",
   "ui.report.copyAi": "AI용 복사",
   "ui.report.save": "전체 리포트를 HTML로 저장",
@@ -1152,6 +1180,8 @@
   "ui.noClipboard": "클립보드에 접근할 수 없습니다. 아래 텍스트를 선택해 복사하세요.",
   "ui.selectCopy": "텍스트를 선택해 복사하세요.",
   "ui.sum.head": "Crash Doctor {v} 리포트 — {when}",
+  "ui.sum.outside": "(Crash Doctor는 게임 밖에서 실행되며 게임에 로드되지 않습니다.)",
+  "ui.sum.doing": "그때 하던 일:",
   "ui.sum.driver": "드라이버 {v}",
   "ui.sum.frameworks": "프레임워크: {list}",
   "ui.sum.latest": "최근 크래시",

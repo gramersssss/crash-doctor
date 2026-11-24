@@ -220,3 +220,25 @@ English whatever the window shows, because the people answering them mostly read
 - One width for the main column: the notices above the views (new crashes, video memory, update, repairable save)
   used their own 1120px while the views grew to 1480px on wide windows. `--content-max` on `.main` now sets both.
 - A save Crash Doctor can repair is the first Health item and gets a notice at the top of every page.
+
+## Where in the story, Find it for a silent repeat, "what were you doing" (0.8.3)
+- BarnieSandlers69 (Nexus bug 1176386, 18 Nov 2026): five crashes at one instruction in the game's own code, nothing
+  logged before any of them. The logs had nothing; the save the game writes into every crash report did: all five at
+  the same quest step (Send in the Clowns, meeting Ozob) with V in a car, honking for him. So since 0.8.3 the crash
+  report's `attch\metadata.9.json` is read for `trackedQuestEntry` (by name, wherever it sits) and the telemetry for
+  `Streaming/MountState` (`Clues.cs`). The quest step is a fact and is said plainly with the count ("All 5 crashes
+  happened at the same quest step"), per fault, or among crashes with no dump. Quest names come from
+  `knowledge\quests\quests.json`; an unknown path is shown tidied, never guessed.
+- Mods whose name or file names mention that quest (its id, the NPC in its folder name, a few hand-kept keywords such
+  as "clown" for mq035) are listed as "check these first" and as low suspects, always labelled "a lead from a name,
+  not evidence". Frameworks are never listed.
+- The same fault twice or more with nothing logged (no script error, no ArchiveXL error, no driver, no module named
+  but the game's own) gets a sentence and a button for Find it: no log will ever name it, and a crash that comes back
+  on demand is what bisecting is for.
+- "What were you doing when it crashed?" is an optional box on the diagnosis. Its words are matched against the
+  enabled mods' names and file names in the page only (a small table turns "honking" into horn/honk, "car" into
+  vehicle/drive/traffic...) and shown as "Mods that react to <thing>", a hint and never a verdict. It understands
+  English words, and says so in every language. It is never saved to disk; Copy summary and Copy for an AI include
+  it when filled in, because that is where it helps.
+- Crash Doctor never loads into the game, and now says so on the Report page, in the copied summary and on the Nexus
+  page: the first question on Barnie's report was whether Crash Doctor itself could be the cause.

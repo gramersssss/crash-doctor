@@ -28,6 +28,23 @@
     "one": "This exact fault ({fault} on game build {build}) has happened {n} time between {from} and {to}.",
     "other": "This exact fault ({fault} on game build {build}) has happened {n} times between {from} and {to} - it is one repeating problem, not {n} unrelated crashes."
   },
+  "verdict.sameStepAll": {
+    "one": "{n} crash happened at this quest step: {step}.",
+    "other": "All {n} crashes happened at the same quest step: {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "{n} of these {total} crashes happened at the same quest step: {step}.",
+    "other": "{n} of these {total} crashes happened at the same quest step: {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "{n} crash happened at this quest step: {step}.",
+    "other": "{n} of your crashes happened at the same quest step: {step}."
+  },
+  "verdict.sameStepVehicle": "Each time, V was in a vehicle.",
+  "verdict.sameStepMods": "Check these first - their names or files mention this quest ({words}): {mods}. That is a lead from a name, not evidence.",
+  "verdict.sameStepNoMods": "No enabled mod's name or files mention this quest ({words}).",
+  "verdict.findItPush": "Nothing was logged, so no log will name the cause - but it keeps coming back, and a crash you can make happen again is exactly what Find it is for.",
+  "suspect.questWord": "Its name or files mention \"{word}\", and the crashes keep happening at {step}. A lead from a name, not evidence.",
   "verdict.ruledOutAll": {
     "one": "{mods} looked like a lead and was ruled out: the same thing happens in sessions that end normally. Nothing else stands out, so there is no named cause for this one yet.",
     "other": "{mods} looked like leads and were ruled out: the same thing happens in sessions that end normally. Nothing else stands out, so there is no named cause for this one yet."
@@ -890,6 +907,20 @@
   "ui.dx.noSuspect": "No single mod stands out. See Health for standing problems.",
   "ui.dx.ruledOut": "Ruled out",
   "ui.dx.openAcr": "Open Advanced Crash Reporter's report",
+  "ui.dx.inVehicle": "in a vehicle",
+  "ui.dx.fiPush.title": "Find it is made for this crash",
+  "ui.dx.fiPush.text": {
+    "one": "This fault has happened {n} time with nothing logged.",
+    "other": "This fault has happened {n} times with nothing logged. Find it tells you which half of your mods to switch off; you go back to the same spot and try again, and each round halves the list until one mod is left. It never switches anything off itself."
+  },
+  "ui.dx.fiPush.start": "Start Find it for this crash",
+  "ui.dx.fiPush.open": "Open Find it",
+  "ui.dx.trigger.title": "What were you doing when it crashed?",
+  "ui.dx.trigger.placeholder": "e.g. honking, opening a door",
+  "ui.dx.trigger.hint": "Mods that react to {thing}: {mods}",
+  "ui.dx.trigger.none": "No enabled mod's name or file names mention {thing}.",
+  "ui.dx.trigger.note": "A hint from mod names and file names, not a verdict. It understands English words.",
+  "ui.dx.trigger.nothing": "Nothing to match yet. Plain words work best: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Session trace · how each play session ended",
   "ui.trace.earlier": {
     "one": "+{n} earlier",
@@ -1265,6 +1296,7 @@
   "ui.report.aiHelp": "<b>Copy for an AI</b> builds the same evidence into a question you can paste into Claude, ChatGPT or any assistant you already use. Crash Doctor gathers things no chatbot can see on its own (the faulting instruction, the video memory at the moment of death, and what the sessions that ended normally have already ruled out), so handing those over is worth far more than describing the crash from memory. It also asks the assistant not to invent mod names. Nothing is sent anywhere by Crash Doctor; it only puts text on your clipboard.",
   "ui.report.htmlHelp": "<b>Save full report as HTML</b> writes one self-contained file (every session, every crash, the whole health list) that opens in any browser. When the window is not in English, the file carries an English copy as well, one click away. Most help pages will not let you attach a file, so it is for somewhere that does, for a Crash Doctor bug report, or as your own before-and-after record when you change a setting or switch a mod off.",
   "ui.report.privacy": "None of them contains personal data beyond your game path and hardware, and folder paths under your Windows account are replaced first.",
+  "ui.report.outside": "Crash Doctor is an outside app. It reads the logs and crash reports the game and your mods leave behind, and it never loads into the game, so it cannot cause a crash or slow the game down.",
   "ui.report.copy": "Copy summary",
   "ui.report.copyAi": "Copy for an AI",
   "ui.report.save": "Save full report as HTML",
@@ -1274,6 +1306,8 @@
   "ui.noClipboard": "Could not reach the clipboard. Select the text below and copy it.",
   "ui.selectCopy": "Select the text and copy it.",
   "ui.sum.head": "Crash Doctor {v} report — {when}",
+  "ui.sum.outside": "(Crash Doctor runs outside the game and never loads into it.)",
+  "ui.sum.doing": "What I was doing:",
   "ui.sum.driver": "driver {v}",
   "ui.sum.frameworks": "frameworks: {list}",
   "ui.sum.latest": "LATEST CRASH",

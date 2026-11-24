@@ -1,0 +1,15 @@
+Registered crash info file...
+!!!CRASHED!!!
+Error Reason: Unhandled exception
+Expression: EXCEPTION_ACCESS_VIOLATION (0xC0000005)
+
+"uptimeSeconds":258
+"exceptionCode":0xC0000005
+"Game/Patch@7#TID=0":"2.5"
+"Engine/OOM@4#TID=0":"false"
+"Gpu/Device/Name@2697#TID=0":"Fixture Graphics 16 GB"
+"Gpu/Device/TotalMemoryMB@2696#TID=0":"16050"
+"Gpu/Device/UsedMemoryMB@28607926691886#TID=0":"9585"
+"Game/SessionDesc/WorldName@27584005606968#TID=0":"03_night_city"
+"Streaming/LastObserverPosition@28607926691801#TID=0":"[-703, 921, 13]"
+"Streaming/MountState@27584005640051#TID=0":"Mounted"

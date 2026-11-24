@@ -26,6 +26,20 @@
   "verdict.repeatFaultBuild": {
     "other": "まったく同じ障害（ゲームビルド{build}での{fault}）が{from}から{to}までに{n}回起きています。これは1つの問題が繰り返しているのであり、無関係な{n}回のクラッシュではありません。"
   },
+  "verdict.sameStepAll": {
+    "other": "クラッシュ（{n}回）はすべて同じクエストの段階で起きています：{step}。"
+  },
+  "verdict.sameStepSome": {
+    "other": "これらのクラッシュのうち{n}回（全{total}回中）が同じクエストの段階で起きています：{step}。"
+  },
+  "verdict.sameStepN": {
+    "other": "同じクエストの段階で起きたクラッシュ（{n}回）：{step}。"
+  },
+  "verdict.sameStepVehicle": "毎回、Vは乗り物に乗っていました。",
+  "verdict.sameStepMods": "まずこれらを確認してください。名前やファイルがこのクエストに触れています（{words}）：{mods}。名前から得た手がかりで、証拠ではありません。",
+  "verdict.sameStepNoMods": "有効なMODの名前やファイルで、このクエストに触れているものはありません（{words}）。",
+  "verdict.findItPush": "ログには何も残っていないので、どのログも原因を示しません。しかし繰り返し起きており、再現できるクラッシュこそ「原因を探す」が向いているケースです。",
+  "suspect.questWord": "名前やファイルに「{word}」があり、クラッシュは{step}で繰り返し起きています。名前から得た手がかりで、証拠ではありません。",
   "verdict.ruledOutAll": {
     "other": "{mods}は手がかりに見えましたが、除外されました。正常に終了したセッションでも同じことが起きているためです。ほかに目立つものはないため、このクラッシュの原因はまだ特定できていません。"
   },
@@ -797,6 +811,19 @@
   "ui.dx.noSuspect": "特に目立つMODはありません。継続的な問題については「ヘルス」を参照してください。",
   "ui.dx.ruledOut": "除外",
   "ui.dx.openAcr": "Advanced Crash Reporterのレポートを開く",
+  "ui.dx.inVehicle": "乗り物に乗車中",
+  "ui.dx.fiPush.title": "「原因を探す」はこのクラッシュのための機能です",
+  "ui.dx.fiPush.text": {
+    "other": "この障害はログに何も残さずに起きています（{n}回）。「原因を探す」はMODのどの半分をオフにするかを示します。同じ場所に戻って再び試すと、1ラウンドごとにリストが半分になり、最後に1つのMODが残ります。自分で何かをオフにすることはありません。"
+  },
+  "ui.dx.fiPush.start": "このクラッシュで「原因を探す」を始める",
+  "ui.dx.fiPush.open": "「原因を探す」を開く",
+  "ui.dx.trigger.title": "クラッシュしたとき何をしていましたか？",
+  "ui.dx.trigger.placeholder": "英語で：例 honk, door",
+  "ui.dx.trigger.hint": "{thing}に反応するMOD：{mods}",
+  "ui.dx.trigger.none": "有効なMODの名前やファイル名に{thing}を含むものはありません。",
+  "ui.dx.trigger.note": "MOD名とファイル名からのヒントで、判定ではありません。英単語を理解します（horn, door, phone…）。",
+  "ui.dx.trigger.nothing": "まだ照合できるものがありません。簡単な英単語が最適です：horn, door, phone, elevator, car, sleep。",
   "ui.trace.title": "セッション履歴 · 各プレイセッションの終わり方",
   "ui.trace.earlier": {
     "other": "+以前の{n}件"
@@ -1143,6 +1170,7 @@
   "ui.report.aiHelp": "<b>AI用にコピー</b>は、同じ証拠を、Claude、ChatGPT、または普段使っているアシスタントに貼り付けられる質問にまとめます。Crash Doctorは、チャットボットが単独では見られない情報（障害が起きた命令、クラッシュした瞬間のビデオメモリ、正常に終了したセッションですでに除外されたもの）を集めるため、それらを渡すほうが、記憶からクラッシュを説明するよりはるかに価値があります。また、アシスタントにMOD名をでっち上げないよう求めます。Crash Doctorはどこにも何も送信しません。クリップボードにテキストを置くだけです。",
   "ui.report.htmlHelp": "<b>完全なレポートをHTMLで保存</b>は、どのブラウザーでも開ける自己完結型のファイルを1つ書き出します（すべてのセッション、すべてのクラッシュ、ヘルスの一覧すべて）。ウィンドウが英語でない場合、ファイルには英語版も含まれ、ワンクリックで切り替えられます。ほとんどのヘルプページではファイルを添付できないため、添付できる場所や、Crash Doctorのバグ報告、または設定を変えたりMODをオフにしたりしたときの自分用の比較記録として使ってください。",
   "ui.report.privacy": "どれも、ゲームのパスとハードウェア以外の個人データは含みません。また、Windowsアカウント以下のフォルダーパスは事前に置き換えられます。",
+  "ui.report.outside": "Crash Doctorはゲームの外で動くアプリです。ゲームとMODが残したログやクラッシュレポートを読むだけで、ゲームに読み込まれることはないため、クラッシュの原因になったりゲームを重くしたりすることはありません。",
   "ui.report.copy": "概要をコピー",
   "ui.report.copyAi": "AI用にコピー",
   "ui.report.save": "完全なレポートをHTMLで保存",
@@ -1152,6 +1180,8 @@
   "ui.noClipboard": "クリップボードにアクセスできませんでした。下のテキストを選択してコピーしてください。",
   "ui.selectCopy": "テキストを選択してコピーしてください。",
   "ui.sum.head": "Crash Doctor {v} レポート — {when}",
+  "ui.sum.outside": "（Crash Doctorはゲームの外で動作し、ゲームに読み込まれることはありません。）",
+  "ui.sum.doing": "そのとき私がしていたこと：",
   "ui.sum.driver": "ドライバー {v}",
   "ui.sum.frameworks": "フレームワーク：{list}",
   "ui.sum.latest": "【最新のクラッシュ】",

@@ -28,6 +28,23 @@
     "one": "Bu hatanın aynısı ({fault}, oyun sürümü {build}) {from} ile {to} arasında {n} kez yaşandı.",
     "other": "Bu hatanın aynısı ({fault}, oyun sürümü {build}) {from} ile {to} arasında {n} kez yaşandı - bu tek bir tekrarlayan sorun, birbiriyle ilgisiz {n} çökme değil."
   },
+  "verdict.sameStepAll": {
+    "one": "Tüm çökmeler ({n}) aynı görev adımında oldu: {step}.",
+    "other": "Tüm çökmeler ({n}) aynı görev adımında oldu: {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "Bu çökmelerden {n} / {total} aynı görev adımında oldu: {step}.",
+    "other": "Bu çökmelerden {n} / {total} aynı görev adımında oldu: {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "Aynı görev adımındaki çökmeler ({n}): {step}.",
+    "other": "Aynı görev adımındaki çökmeler ({n}): {step}."
+  },
+  "verdict.sameStepVehicle": "Her seferinde V bir araçtaydı.",
+  "verdict.sameStepMods": "Önce bunlara bak - adları veya dosyaları bu görevden söz ediyor ({words}): {mods}. Bu bir addan çıkan ipucu, kanıt değil.",
+  "verdict.sameStepNoMods": "Etkin hiçbir modun adı veya dosyaları bu görevden söz etmiyor ({words}).",
+  "verdict.findItPush": "Hiçbir şey kaydedilmedi, yani hiçbir günlük nedeni söylemeyecek - ama tekrar tekrar oluyor ve yeniden oluşturabildiğin bir çökme tam da \"Bul\" özelliğinin işi.",
+  "suspect.questWord": "Adı veya dosyaları \"{word}\" diyor ve çökmeler şurada tekrarlanıyor: {step}. Bir addan çıkan ipucu, kanıt değil.",
   "verdict.ruledOutAll": {
     "one": "{mods} bir ipucu gibi görünüyordu ve elendi: aynı şey normal biten oturumlarda da oluyor. Öne çıkan başka bir şey yok, bu yüzden bunun için henüz adı konmuş bir neden yok.",
     "other": "{mods} ipucu gibi görünüyordu ve elendi: aynı şey normal biten oturumlarda da oluyor. Öne çıkan başka bir şey yok, bu yüzden bunun için henüz adı konmuş bir neden yok."
@@ -890,6 +907,20 @@
   "ui.dx.noSuspect": "Tek başına öne çıkan bir mod yok. Kalıcı sorunlar için Sağlık bölümüne bakın.",
   "ui.dx.ruledOut": "Elendi",
   "ui.dx.openAcr": "Advanced Crash Reporter raporunu aç",
+  "ui.dx.inVehicle": "araçta",
+  "ui.dx.fiPush.title": "\"Bul\" tam bu çökme için yapıldı",
+  "ui.dx.fiPush.text": {
+    "one": "Bu hata hiçbir şey kaydedilmeden oldu (kez: {n}). \"Bul\" modlarının hangi yarısını kapatacağını söyler; aynı yere dönüp yeniden denersin ve her tur listeyi tek bir mod kalana kadar yarıya indirir. Kendi başına hiçbir şeyi kapatmaz.",
+    "other": "Bu hata hiçbir şey kaydedilmeden oldu (kez: {n}). \"Bul\" modlarının hangi yarısını kapatacağını söyler; aynı yere dönüp yeniden denersin ve her tur listeyi tek bir mod kalana kadar yarıya indirir. Kendi başına hiçbir şeyi kapatmaz."
+  },
+  "ui.dx.fiPush.start": "Bu çökme için \"Bul\"u başlat",
+  "ui.dx.fiPush.open": "\"Bul\"u aç",
+  "ui.dx.trigger.title": "Çöktüğünde ne yapıyordun?",
+  "ui.dx.trigger.placeholder": "İngilizce, ör. honk, door",
+  "ui.dx.trigger.hint": "{thing} ile ilgili modlar: {mods}",
+  "ui.dx.trigger.none": "Etkin hiçbir modun adı veya dosya adları {thing} içermiyor.",
+  "ui.dx.trigger.note": "Mod ve dosya adlarından bir ipucu, karar değil. İngilizce kelimeleri anlar (horn, door, phone...).",
+  "ui.dx.trigger.nothing": "Henüz eşleşecek bir şey yok. En iyi sade İngilizce kelimeler çalışır: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Oturum izi · her oyun oturumu nasıl bitti",
   "ui.trace.earlier": {
     "one": "+{n} daha eski",
@@ -1265,6 +1296,7 @@
   "ui.report.aiHelp": "<b>Yapay zekâ için kopyala</b>, aynı kanıtı Claude, ChatGPT ya da zaten kullandığınız herhangi bir asistana yapıştırabileceğiniz bir soruya dönüştürür. Crash Doctor hiçbir sohbet botunun kendi başına göremeyeceği şeyleri toplar (hata veren komut, çökme anındaki video belleği ve normal biten oturumların zaten elediği şeyler), bu yüzden bunları vermek, çökmeyi hafızadan anlatmaktan çok daha değerlidir. Ayrıca asistandan mod adı uydurmamasını ister. Crash Doctor hiçbir yere hiçbir şey göndermez; yalnızca panonuza metin koyar.",
   "ui.report.htmlHelp": "<b>Tam raporu HTML olarak kaydet</b>, her tarayıcıda açılan, kendi içinde eksiksiz tek bir dosya yazar (her oturum, her çökme, tüm sağlık listesi). Pencere İngilizce değilken dosya, bir tık uzaklıkta bir İngilizce kopya da taşır. Çoğu yardım sayfası dosya eklemenize izin vermez, bu yüzden bu dosya izin veren bir yer, bir Crash Doctor hata bildirimi ya da bir ayarı değiştirdiğinizde veya bir modu kapattığınızda kendi öncesi-sonrası kaydınız içindir.",
   "ui.report.privacy": "Bunların hiçbiri oyun yolunuz ve donanımınız dışında kişisel veri içermez ve Windows hesabınızın altındaki klasör yolları önceden değiştirilir.",
+  "ui.report.outside": "Crash Doctor oyunun dışında çalışan bir uygulamadır. Oyunun ve modlarının geride bıraktığı günlükleri ve çökme raporlarını okur ve asla oyuna yüklenmez; bu yüzden çökmeye neden olamaz veya oyunu yavaşlatamaz.",
   "ui.report.copy": "Özeti kopyala",
   "ui.report.copyAi": "Yapay zekâ için kopyala",
   "ui.report.save": "Tam raporu HTML olarak kaydet",
@@ -1274,6 +1306,8 @@
   "ui.noClipboard": "Panoya erişilemedi. Aşağıdaki metni seçip kopyalayın.",
   "ui.selectCopy": "Metni seçip kopyalayın.",
   "ui.sum.head": "Crash Doctor {v} raporu — {when}",
+  "ui.sum.outside": "(Crash Doctor oyunun dışında çalışır ve asla oyuna yüklenmez.)",
+  "ui.sum.doing": "Ne yapıyordum:",
   "ui.sum.driver": "sürücü {v}",
   "ui.sum.frameworks": "framework'ler: {list}",
   "ui.sum.latest": "SON ÇÖKME",

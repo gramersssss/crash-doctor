@@ -32,6 +32,26 @@
     "many": "Přesně tato chyba ({fault} na sestavení hry {build}) nastala mezi {from} a {to} {n}× – jde o jeden opakující se problém, ne o {n} nesouvisejících pádů.",
     "other": "Přesně tato chyba ({fault} na sestavení hry {build}) nastala mezi {from} a {to} {n}× – jde o jeden opakující se problém, ne o {n} nesouvisejících pádů."
   },
+  "verdict.sameStepAll": {
+    "one": "Všechny pády ({n}) nastaly ve stejném kroku úkolu: {step}.",
+    "few": "Všechny pády ({n}) nastaly ve stejném kroku úkolu: {step}.",
+    "other": "Všechny pády ({n}) nastaly ve stejném kroku úkolu: {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "Z těchto pádů nastalo {n} z {total} ve stejném kroku úkolu: {step}.",
+    "few": "Z těchto pádů nastalo {n} z {total} ve stejném kroku úkolu: {step}.",
+    "other": "Z těchto pádů nastalo {n} z {total} ve stejném kroku úkolu: {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "Pády ve stejném kroku úkolu ({n}): {step}.",
+    "few": "Pády ve stejném kroku úkolu ({n}): {step}.",
+    "other": "Pády ve stejném kroku úkolu ({n}): {step}."
+  },
+  "verdict.sameStepVehicle": "Pokaždé byl(a) V ve vozidle.",
+  "verdict.sameStepMods": "Zkontroluj je jako první - jejich název nebo soubory zmiňují tento úkol ({words}): {mods}. Je to stopa z názvu, ne důkaz.",
+  "verdict.sameStepNoMods": "Žádný zapnutý mod nezmiňuje tento úkol v názvu ani v souborech ({words}).",
+  "verdict.findItPush": "Nic nebylo zapsáno do logů, takže žádný log příčinu nepojmenuje - ale pád se vrací, a pád, který lze znovu vyvolat, je přesně to, k čemu slouží „Najít příčinu“.",
+  "suspect.questWord": "Jeho název nebo soubory zmiňují „{word}“ a pády se opakují v kroku {step}. Stopa z názvu, ne důkaz.",
   "verdict.ruledOutAll": {
     "one": "{mods} vypadal jako stopa a byl vyloučen: totéž se děje i v relacích, které skončí normálně. Nic jiného nevyčnívá, takže tento pád zatím nemá pojmenovanou příčinu.",
     "few": "{mods} vypadaly jako stopy a byly vyloučeny: totéž se děje i v relacích, které skončí normálně. Nic jiného nevyčnívá, takže tento pád zatím nemá pojmenovanou příčinu.",
@@ -1074,6 +1094,21 @@
   "ui.dx.noSuspect": "Žádný jednotlivý mod nevyčnívá. Trvalé problémy najdeš na stránce Zdraví.",
   "ui.dx.ruledOut": "Vyloučeno",
   "ui.dx.openAcr": "Otevřít hlášení z Advanced Crash Reporter",
+  "ui.dx.inVehicle": "ve vozidle",
+  "ui.dx.fiPush.title": "„Najít příčinu“ je stvořené pro tento pád",
+  "ui.dx.fiPush.text": {
+    "one": "Tato chyba nastala bez jakéhokoli záznamu v logu (kolikrát: {n}). „Najít příčinu“ ti řekne, kterou polovinu modů vypnout; vrátíš se na stejné místo a zkusíš to znovu a každé kolo seznam způlí, dokud nezbude jeden mod. Samo nikdy nic nevypíná.",
+    "few": "Tato chyba nastala bez jakéhokoli záznamu v logu (kolikrát: {n}). „Najít příčinu“ ti řekne, kterou polovinu modů vypnout; vrátíš se na stejné místo a zkusíš to znovu a každé kolo seznam způlí, dokud nezbude jeden mod. Samo nikdy nic nevypíná.",
+    "other": "Tato chyba nastala bez jakéhokoli záznamu v logu (kolikrát: {n}). „Najít příčinu“ ti řekne, kterou polovinu modů vypnout; vrátíš se na stejné místo a zkusíš to znovu a každé kolo seznam způlí, dokud nezbude jeden mod. Samo nikdy nic nevypíná."
+  },
+  "ui.dx.fiPush.start": "Spustit „Najít příčinu“ pro tento pád",
+  "ui.dx.fiPush.open": "Otevřít „Najít příčinu“",
+  "ui.dx.trigger.title": "Co jsi dělal(a), když hra spadla?",
+  "ui.dx.trigger.placeholder": "anglicky, např. honk, door",
+  "ui.dx.trigger.hint": "Mody, které reagují na {thing}: {mods}",
+  "ui.dx.trigger.none": "Žádný zapnutý mod nezmiňuje {thing} v názvu ani v názvech souborů.",
+  "ui.dx.trigger.note": "Nápověda z názvů modů a souborů, ne verdikt. Rozumí anglickým slovům (horn, door, phone...).",
+  "ui.dx.trigger.nothing": "Zatím není co porovnat. Nejlépe fungují jednoduchá anglická slova: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Průběh relací · jak skončila každá herní relace",
   "ui.trace.earlier": {
     "one": "+{n} dřívější",
@@ -1504,6 +1539,7 @@
   "ui.report.aiHelp": "<b>Kopírovat pro AI</b> sestaví stejné důkazy do otázky, kterou můžeš vložit do Claude, ChatGPT nebo jakéhokoli asistenta, kterého už používáš. Crash Doctor shromažďuje věci, které žádný chatbot sám nevidí (chybující instrukci, videopaměť v okamžiku pádu a to, co už vyloučily relace, které skončily normálně), takže jejich předání má mnohem větší cenu než popis pádu zpaměti. Zároveň asistenta žádá, aby si nevymýšlel názvy modů. Crash Doctor nic nikam neposílá; jen vloží text do tvé schránky.",
   "ui.report.htmlHelp": "<b>Uložit úplné hlášení jako HTML</b> zapíše jeden samostatný soubor (každá relace, každý pád, celý seznam ze stránky Zdraví), který se otevře v libovolném prohlížeči. Když okno není v angličtině, soubor obsahuje i anglickou kopii, vzdálenou jedno kliknutí. Většina stránek s pomocí nedovolí připojit soubor, takže je určen tam, kde to jde, pro hlášení chyby aplikace Crash Doctor, nebo jako tvůj vlastní záznam před a po, když změníš nastavení nebo vypneš mod.",
   "ui.report.privacy": "Žádný z nich neobsahuje osobní údaje kromě cesty ke hře a hardwaru a cesty ke složkám pod tvým účtem Windows se předem nahradí.",
+  "ui.report.outside": "Crash Doctor je samostatná aplikace. Čte logy a hlášení o pádech, které po sobě nechává hra a tvoje mody, a nikdy se do hry nenačítá, takže nemůže způsobit pád ani hru zpomalit.",
   "ui.report.copy": "Kopírovat souhrn",
   "ui.report.copyAi": "Kopírovat pro AI",
   "ui.report.save": "Uložit úplné hlášení jako HTML",
@@ -1513,6 +1549,8 @@
   "ui.noClipboard": "Schránka není dostupná. Označ text níže a zkopíruj ho.",
   "ui.selectCopy": "Označ text a zkopíruj ho.",
   "ui.sum.head": "Hlášení Crash Doctor {v} — {when}",
+  "ui.sum.outside": "(Crash Doctor běží mimo hru a nikdy se do ní nenačítá.)",
+  "ui.sum.doing": "Co jsem dělal(a):",
   "ui.sum.driver": "ovladač {v}",
   "ui.sum.frameworks": "frameworky: {list}",
   "ui.sum.latest": "POSLEDNÍ PÁD",

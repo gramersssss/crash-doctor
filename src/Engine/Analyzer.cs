@@ -27,6 +27,9 @@ public static class Analyzer
         foreach (var s in sessions) SayAfterGameUpdate(d, s);
         r.CrashGroups = GroupBySignature(d, sessions);
         foreach (var g in r.CrashGroups) NoteGroupOnSessions(g, sessions);
+        // repeating crashes at one quest step, the mods that mention it, and Find it for a fault nothing names (Clues.cs)
+        Clues.SayQuestStep(d, r.CrashGroups, sessions);
+        Clues.SayFindIt(r.CrashGroups, sessions);
         var merged = History.Merge(sessions, History.Load().Where(s => !History.Hidden(s, clearedAt)).ToList());
         // remembered sessions carry whatever recording they had when saved; refresh from the files that still exist
         VramLogs.Attach(d.VramLogs, merged);
@@ -263,6 +266,8 @@ public static class Analyzer
         {
             if (report.VramKnown) { s.VramUsedMB = report.VramUsedMB; s.VramTotalMB = report.VramTotalMB; }
             s.Exception = report.Exception; s.Position = report.Position; s.Screenshot = report.Screenshot;
+            // where V was in the story, from the save inside the crash report (Clues.cs)
+            s.QuestStep = report.QuestEntry; s.QuestName = Clues.QuestStepName(report.QuestEntry); s.Mounted = report.Mounted;
             if (report.Dump is { } dump)
             {
                 s.Signature = dump.Signature;
@@ -431,6 +436,7 @@ public static class Analyzer
             var raw = appcrash.Module ?? "";
             if (Regex.IsMatch(raw, @"^(nvwgf2um|nvlddmkm|nvgpucomp|amdxc64|amdxx64|atidxx|igd)", RegexOptions.IgnoreCase)) { s.EndKind = EndKind.Gpu; s.Confidence = 3; s.Verdict = L.Cat(L.T("verdict.winDriver", raw), partialNote); s.Suspects.Add(new Suspect { Mod = L.T("suspect.gpuDriver.name"), Level = "high", Why = L.T("suspect.gpuDriver.why"), Actions = { new UiAction("open:driver", L.T("act.deviceManager")) } }); return; }
             if (mod != raw && d.Mods.Find(mod) != null) { s.EndKind = EndKind.Script; s.Confidence = 3; s.Verdict = L.Cat(L.T("verdict.winModDll", raw, mod), partialNote); s.Suspects.Add(SuspectFor(d, mod, "high", L.T("suspect.nativeCode"))); return; }
+            s.NothingNamed = scriptErrs.Count == 0 && (raw.Length == 0 || raw.Equals("unknown", StringComparison.OrdinalIgnoreCase) || raw.StartsWith("Cyberpunk2077", StringComparison.OrdinalIgnoreCase));
             s.Verdict = raw.Length == 0 || raw.Equals("unknown", StringComparison.OrdinalIgnoreCase)
                 ? L.Cat(L.T("verdict.winUnknown"), partialNote)
                 : L.Cat(L.T("verdict.winModule", raw), raw.StartsWith("Cyberpunk2077", StringComparison.OrdinalIgnoreCase) ? L.T("verdict.winGameItself") : "", partialNote);
@@ -492,7 +498,7 @@ public static class Analyzer
         else if (activity != null && activity.Tag == "world") { s.EndKind = EndKind.Script; s.Verdict = L.T("verdict.sectorPatch"); }
         else if (power != null) { s.Verdict = L.T("verdict.pcDown"); s.Confidence = 2; }
         else if (s.CrashTime == null) { s.Verdict = L.T("verdict.noRecord"); }
-        else s.Verdict = L.T("verdict.nothingLogged");
+        else { s.Verdict = L.T("verdict.nothingLogged"); s.NothingNamed = xlErrs.Count == 0; }
         var cluster = all.Count(x => x != s && x.District != null && x.District == s.District && x.EndKind != EndKind.Clean);
         if (s.District != null && cluster >= 2) s.Verdict = L.Cat(s.Verdict, L.T("verdict.districtCluster", cluster + 1, s.District));
         AddScriptSuspects(d, s, scriptErrs, xlErrs, crashAt, el);

@@ -28,6 +28,23 @@
     "one": "Genau dieser Fehler ({fault} auf Spiel-Build {build}) ist zwischen {from} und {to} {n}-mal aufgetreten.",
     "other": "Genau dieser Fehler ({fault} auf Spiel-Build {build}) ist zwischen {from} und {to} {n}-mal aufgetreten – es ist ein wiederkehrendes Problem, nicht {n} voneinander unabhängige Abstürze."
   },
+  "verdict.sameStepAll": {
+    "one": "Alle Abstürze ({n}) passierten beim selben Questschritt: {step}.",
+    "other": "Alle Abstürze ({n}) passierten beim selben Questschritt: {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "Von diesen Abstürzen passierten {n} von {total} beim selben Questschritt: {step}.",
+    "other": "Von diesen Abstürzen passierten {n} von {total} beim selben Questschritt: {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "Abstürze beim selben Questschritt ({n}): {step}.",
+    "other": "Abstürze beim selben Questschritt ({n}): {step}."
+  },
+  "verdict.sameStepVehicle": "Jedes Mal saß V in einem Fahrzeug.",
+  "verdict.sameStepMods": "Prüfe diese zuerst - ihr Name oder ihre Dateien erwähnen diese Quest ({words}): {mods}. Das ist ein Hinweis aus einem Namen, kein Beweis.",
+  "verdict.sameStepNoMods": "Kein aktivierter Mod erwähnt diese Quest in Name oder Dateien ({words}).",
+  "verdict.findItPush": "Es wurde nichts protokolliert, also wird kein Log die Ursache nennen - aber der Absturz kommt immer wieder, und ein Absturz, den du erneut auslösen kannst, ist genau das, wofür „Ursache finden“ da ist.",
+  "suspect.questWord": "Name oder Dateien erwähnen „{word}“, und die Abstürze passieren immer wieder bei {step}. Ein Hinweis aus einem Namen, kein Beweis.",
   "verdict.ruledOutAll": {
     "one": "{mods} sah nach einer Spur aus und wurde ausgeschlossen: Dasselbe passiert auch in Sitzungen, die normal enden. Sonst fällt nichts auf, deshalb gibt es für diesen Absturz noch keine benannte Ursache.",
     "other": "{mods} sahen nach Spuren aus und wurden ausgeschlossen: Dasselbe passiert auch in Sitzungen, die normal enden. Sonst fällt nichts auf, deshalb gibt es für diesen Absturz noch keine benannte Ursache."
@@ -890,6 +907,20 @@
   "ui.dx.noSuspect": "Kein einzelner Mod fällt auf. Unter „Zustand“ stehen dauerhafte Probleme.",
   "ui.dx.ruledOut": "Ausgeschlossen",
   "ui.dx.openAcr": "Bericht von Advanced Crash Reporter öffnen",
+  "ui.dx.inVehicle": "im Fahrzeug",
+  "ui.dx.fiPush.title": "„Ursache finden“ ist für diesen Absturz gemacht",
+  "ui.dx.fiPush.text": {
+    "one": "Dieser Fehler ist ohne Protokolleintrag aufgetreten (bisher {n}-mal). „Ursache finden“ sagt dir, welche Hälfte deiner Mods du abschaltest; du gehst an dieselbe Stelle zurück und versuchst es erneut, und jede Runde halbiert die Liste, bis ein Mod übrig ist. Es schaltet selbst nie etwas ab.",
+    "other": "Dieser Fehler ist ohne Protokolleintrag aufgetreten (bisher {n}-mal). „Ursache finden“ sagt dir, welche Hälfte deiner Mods du abschaltest; du gehst an dieselbe Stelle zurück und versuchst es erneut, und jede Runde halbiert die Liste, bis ein Mod übrig ist. Es schaltet selbst nie etwas ab."
+  },
+  "ui.dx.fiPush.start": "„Ursache finden“ für diesen Absturz starten",
+  "ui.dx.fiPush.open": "„Ursache finden“ öffnen",
+  "ui.dx.trigger.title": "Was hast du gemacht, als es abstürzte?",
+  "ui.dx.trigger.placeholder": "auf Englisch, z. B. honk, door",
+  "ui.dx.trigger.hint": "Mods, die auf {thing} reagieren: {mods}",
+  "ui.dx.trigger.none": "Kein aktivierter Mod erwähnt {thing} im Namen oder in Dateinamen.",
+  "ui.dx.trigger.note": "Ein Hinweis aus Mod- und Dateinamen, kein Urteil. Es versteht englische Wörter (horn, door, phone ...).",
+  "ui.dx.trigger.nothing": "Noch nichts zum Abgleichen. Einfache englische Wörter gehen am besten: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Sitzungsverlauf · wie jede Spielsitzung endete",
   "ui.trace.earlier": {
     "one": "+{n} früher",
@@ -1265,6 +1296,7 @@
   "ui.report.aiHelp": "<b>Für eine KI kopieren</b> baut dieselben Belege in eine Frage ein, die du in Claude, ChatGPT oder einen anderen Assistenten einfügen kannst, den du schon nutzt. Crash Doctor sammelt Dinge, die kein Chatbot selbst sehen kann (die fehlerauslösende Instruktion, den Videospeicher im Moment des Absturzes und was die normal beendeten Sitzungen bereits ausgeschlossen haben), deshalb ist es weit mehr wert, diese weiterzugeben, als den Absturz aus dem Gedächtnis zu beschreiben. Außerdem bittet es den Assistenten, keine Mod-Namen zu erfinden. Crash Doctor sendet nichts irgendwohin; es legt nur Text in deine Zwischenablage.",
   "ui.report.htmlHelp": "<b>Bericht als HTML speichern</b> schreibt eine einzige, in sich geschlossene Datei (jede Sitzung, jeder Absturz, die ganze Zustandsliste), die sich in jedem Browser öffnen lässt. Wenn das Fenster nicht auf Englisch ist, enthält die Datei zusätzlich eine englische Fassung, einen Klick entfernt. Die meisten Hilfeseiten lassen keine Dateianhänge zu, sie ist also für Orte, die das erlauben, für einen Crash Doctor-Fehlerbericht oder als eigener Vorher-nachher-Vergleich, wenn du eine Einstellung änderst oder einen Mod ausschaltest.",
   "ui.report.privacy": "Keiner davon enthält persönliche Daten außer deinem Spielpfad und deiner Hardware, und Ordnerpfade unter deinem Windows-Konto werden vorher ersetzt.",
+  "ui.report.outside": "Crash Doctor ist ein eigenständiges Programm. Es liest die Logs und Absturzberichte, die das Spiel und deine Mods hinterlassen, und wird nie ins Spiel geladen - es kann also keinen Absturz verursachen und das Spiel nicht verlangsamen.",
   "ui.report.copy": "Zusammenfassung kopieren",
   "ui.report.copyAi": "Für eine KI kopieren",
   "ui.report.save": "Bericht als HTML speichern",
@@ -1274,6 +1306,8 @@
   "ui.noClipboard": "Die Zwischenablage war nicht erreichbar. Markiere den Text unten und kopiere ihn.",
   "ui.selectCopy": "Markiere den Text und kopiere ihn.",
   "ui.sum.head": "Crash Doctor {v} Bericht — {when}",
+  "ui.sum.outside": "(Crash Doctor läuft außerhalb des Spiels und wird nie hineingeladen.)",
+  "ui.sum.doing": "Was ich gerade gemacht habe:",
   "ui.sum.driver": "Treiber {v}",
   "ui.sum.frameworks": "Frameworks: {list}",
   "ui.sum.latest": "LETZTER ABSTURZ",
