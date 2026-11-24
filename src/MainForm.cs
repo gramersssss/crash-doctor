@@ -398,15 +398,40 @@ public sealed class MainForm : Form
         }
         if (id.StartsWith("bisect:") && _report != null)
         {
-            if (id.StartsWith("bisect:start:"))
+            // "bisect:start:<signature>" tests every mod; "bisect:startrecent:<window>:<signature>" only the mods installed or
+            // updated in that window (0.8.3; window "s" = since the last good session, or a number of days)
+            if (id.StartsWith("bisect:start:") || id.StartsWith("bisect:startrecent:") || id == "bisect:widen")
             {
-                var sig = id["bisect:start:".Length..];
-                var n = Bisect.CandidateCount(_report);
-                var steps = n > 1 ? (int)Math.Ceiling(Math.Log2(n)) : 1;
+                string sig; string? win = null; DateTime? since = null;
+                if (id == "bisect:widen")
+                {
+                    // a recent-only hunt cleared every recent mod: the same fault, every mod this time
+                    var old = Bisect.Load(); if (old == null) return;
+                    sig = old.Signature;
+                }
+                else if (id.StartsWith("bisect:startrecent:"))
+                {
+                    var rest = id["bisect:startrecent:".Length..]; var c = rest.IndexOf(':'); if (c < 0) return;
+                    win = rest[..c]; sig = rest[(c + 1)..];
+                    since = FindIt.Since(_report, win);
+                }
+                else sig = id["bisect:start:".Length..];
+                var all = Bisect.CandidateCount(_report);
+                if (win != null)
+                {
+                    var n = since == null ? 0 : Bisect.CandidateCount(_report, since);
+                    if (n == 0)
+                    {
+                        // nothing new in that window: say so, and offer the full hunt instead
+                        if (MessageBox.Show(this, L.R(L.P("host.bisectNoneRecent", all, sig)), "Crash Doctor", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                        win = null; since = null;
+                    }
+                    else if (MessageBox.Show(this, L.R(L.P("host.bisectStartRecent", n, sig, L.Date(since!.Value, "dmt"), Bisect.Rounds(n, true), Bisect.Manager(_report))), "Crash Doctor", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                }
                 // before 0.8.0 the count and the rounds were shown as a literal "{n}" and "{steps}": the text was not interpolated
-                if (MessageBox.Show(this, L.R(L.P("host.bisectStart", steps, sig, Bisect.Manager(_report), n)), "Crash Doctor", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                if (win == null && MessageBox.Show(this, L.R(L.P("host.bisectStart", Bisect.Rounds(all, false), sig, Bisect.Manager(_report), all)), "Crash Doctor", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
                 var d = Collectors.CollectAll(_game!, DateTime.Now.AddDays(-30));
-                Bisect.Start(d, _report, sig);
+                Bisect.Start(d, _report, sig, since, win);
                 await ScanAsync();
                 Post(new { cmd = "go", view = "bisect" });
                 return;

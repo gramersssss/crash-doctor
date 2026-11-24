@@ -728,6 +728,17 @@
     "one": "Ez a kör nem vehető át a jelenlegi beállításodból: a tesztben még szereplő {n} mod közül legalább egynek kikapcsolva, egynek pedig bekapcsolva kell lennie, különben semmi sem derül ki.",
     "other": "Ez a kör nem vehető át a jelenlegi beállításodból: a tesztben még szereplő {n} mod közül legalább egynek kikapcsolva, egynek pedig bekapcsolva kell lennie, különben semmi sem derül ki."
   },
+  "bisect.scopeRecent": "Csak a {date} óta telepített vagy frissített modok.",
+  "bisect.recentFirst": {
+    "one": "Ez az első kör azt nézi meg, hogy egyáltalán a legújabb mod-e a hibás: az ebben az időszakban telepített vagy frissített {n} mod kikapcsol. Ha a hiba így is visszatér, nem az az oka.",
+    "other": "Ez az első kör azt nézi meg, hogy egyáltalán a legújabb modok egyike-e a hibás: az ebben az időszakban telepített vagy frissített mind a {n} mod egyszerre kikapcsol. Ha a hiba így is visszatér, egyikük sem az oka."
+  },
+  "bisect.recentClear": "Nem a legújabb modok egyike.",
+  "bisect.recentClearWhy": {
+    "one": "A hiba visszatért, pedig a {date} óta telepített vagy frissített {n} mod ki volt kapcsolva, tehát nem az az oka. A többi modod nem lett tesztelve.",
+    "other": "A hiba visszatért, pedig a {date} óta telepített vagy frissített mind a {n} mod ki volt kapcsolva, tehát egyikük sem az oka. A többi modod nem lett tesztelve."
+  },
+  "bisect.recentClearNext": "Kapcsold vissza őket itt: {manager}, majd keresd újra ugyanazt a hibát az összes moddal.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "már nincs telepítve",
   "chg.stateDisabled": "most kikapcsolva",
@@ -817,6 +828,14 @@
   "host.bisectContinue": {
     "one": "Ehhez a körhöz a most bekapcsolt állapotot használod?\n\nA tesztben még szereplő modok közül {n} most ki van kapcsolva, {on} pedig be. A Crash Doctor pontosan ezt veszi ennek a körnek a kért lista helyett, és mostantól kezdi a számolást. A modkezelődben semmi sem változik.",
     "other": "Ehhez a körhöz a most bekapcsolt állapotot használod?\n\nA tesztben még szereplő modok közül {n} most ki van kapcsolva, {on} pedig be. A Crash Doctor pontosan ezt veszi ennek a körnek a kért lista helyett, és mostantól kezdi a számolást. A modkezelődben semmi sem változik."
+  },
+  "host.bisectStartRecent": {
+    "one": "Csak a legújabb modok között keressük: {fault}?\n\nA „Keresd meg” csak a {since} óta telepített vagy frissített {n} modot teszteli. Az első kör kikapcsolja, hogy kiderüljön, egyáltalán tőle jön-e az összeomlás. Ha az összeomlás így is visszatér, nem ez a mod az oka, és a keresést kiterjesztheted az összes modra. {rounds} játékkörre számíts.\n\nA Crash Doctor maga soha nem változtat semmit: a modokat te kapcsolod itt: {manager}, ő pedig ellenőrzi, mi van ténylegesen bekapcsolva, és a naplóidból olvassa ki az eredményt.",
+    "other": "Csak a legújabb modok között keressük: {fault}?\n\nA „Keresd meg” csak a {since} óta telepített vagy frissített {n} modot teszteli. Az első kör mindet egyszerre kikapcsolja, hogy kiderüljön, egyáltalán valamelyikükből jön-e az összeomlás. Ha az összeomlás így is visszatér, egyikük sem az oka, és a keresést kiterjesztheted az összes modra. Nagyjából {rounds} játékkörre számíts.\n\nA Crash Doctor maga soha nem változtat semmit: a modokat te kapcsolod itt: {manager}, ő pedig ellenőrzi, mi van ténylegesen bekapcsolva, és a naplóidból olvassa ki az eredményt."
+  },
+  "host.bisectNoneRecent": {
+    "one": "Ebben az időszakban semmi nem lett telepítve vagy frissítve (a keretrendszereket és a kitűzött modokat nem számítva), így nincs új mod, amit tesztelni lehetne.\n\nInkább a meglévő {n} mod között keressük: {fault}?",
+    "other": "Ebben az időszakban semmi nem lett telepítve vagy frissítve (a keretrendszereket és a kitűzött modokat nem számítva), így nincs új mod, amit tesztelni lehetne.\n\nInkább mind a {n} mod között keressük: {fault}?"
   },
   "host.saveRepair": "Készüljön javított másolat erről a mentésről: {save}?\n\nA Crash Doctor egy ÚJ mentést ír a mentésmappádba ({new}). Az eredeti ({save}) nem változik.\n\nTöltsd be a játékban az új mentést ({new}), hogy ellenőrizd, és tartsd meg az eredetit ({save}), amíg elégedett nem vagy. A Visszavonás újra eltávolítja a másolatot.",
   "host.saveUndo": "Eltávolítod a Crash Doctor által készített javított másolatot ({new})?\n\nCsak ez a mappa törlődik, és csak akkor, ha a játék nem mentett rá. Az eredeti mentésedhez nem nyúl.",
@@ -1040,6 +1059,25 @@
   "ui.bisect.continueHelp": "Nem tudod vagy nem akarod kikapcsolni ezeket? Használd ehhez a körhöz azt, ami most be van kapcsolva.",
   "ui.bisect.continued": "Ez a kör a saját beállításodat használja: azt, ami be volt kapcsolva, amikor a folytatást választottad.",
   "ui.bisect.kept": "Az egész keresés alatt bekapcsolva marad (rögzítve, vagy egy rögzített mod függ tőle)",
+  "ui.bisect.scopeHead": "Mely modokat teszteljük",
+  "ui.bisect.scopeAll": "Minden mod",
+  "ui.bisect.scopeGood": "Az utolsó jó játékom óta, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Utolsó {n} nap",
+    "other": "Utolsó {n} nap"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} mod telepítve vagy frissítve {date} óta",
+    "other": "{n} mod telepítve vagy frissítve {date} óta"
+  },
+  "ui.bisect.keptOn": "bekapcsolva marad",
+  "ui.bisect.recentNone": "Ebben az időszakban semmi nem lett telepítve vagy frissítve (a keretrendszereket és a kitűzött modokat nem számítva), így a lenti keresés mind a {n} modot teszteli.",
+  "ui.bisect.recentLead": "A lenti keresés csak ezeket teszteli. Az első kör mindet egyszerre kikapcsolja, hogy kiderüljön, egyáltalán valamelyikükből jön-e az összeomlás; ha így is visszatér, a keresést kiterjesztheted az összes modra. A „bekapcsolva marad” jelölésű modok keretrendszerek vagy kitűzöttek, és mint minden keresésnél, bekapcsolva maradnak.",
+  "ui.bisect.undated": {
+    "one": "{n} modnál nem sikerült telepítési dátumot olvasni, ezért a legújabb modok közötti keresés kihagyja.",
+    "other": "{n} modnál nem sikerült telepítési dátumot olvasni, ezért a legújabb modok közötti keresés kihagyja őket."
+  },
+  "ui.bisect.widen": "Újrakeresés az összes moddal",
   "ui.findit.title": "Együtt tartva, bekapcsolva tartva",
   "ui.findit.lead": "A Keresd meg egy modot az összes tőle függő moddal együtt kapcsol ki, hogy a játék továbbra is el tudjon indulni.",
   "ui.findit.read": "Ezen a PC-n beolvasva: {sources}. Amit kihagy, azt add hozzá lent.",
@@ -1049,6 +1087,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "fájlok a mappájában",
   "ui.findit.src.manual": "te adtad hozzá",
+  "ui.findit.how.modio": "a játék mod menüje",
+  "ui.findit.how.files": "legújabb fájl",
   "ui.findit.pinned": "Mindig bekapcsolva",
   "ui.findit.noPins": "Nincs semmi rögzítve.",
   "ui.findit.neededByPin": "egy rögzített mod függ tőle",

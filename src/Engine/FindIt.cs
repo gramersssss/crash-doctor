@@ -43,6 +43,13 @@ public sealed class FindItInfo
     public List<string> Mods { get; set; } = new();       // enabled mods Find it could test, for the pickers
     public List<string> Sources { get; set; } = new();    // what was read for links (vortex, redscript, cet, folder)
     public int Groups { get; set; }                       // mods that have at least one link to another enabled mod
+    // 0.8.3: "recently installed or updated" (ModDates.cs) - when each enabled mod was installed or updated, how many
+    // testable mods have no readable date, and the end of the last good session (ended normally, played 15+ min)
+    public List<ModDate> Dated { get; set; } = new();
+    public int Undated { get; set; }
+    public DateTime? LastGood { get; set; }
+    public double LastGoodMinutes { get; set; }
+    public int Testable { get; set; }                     // what a hunt over every mod would test (Bisect.CandidateCount)
 }
 
 public static class FindIt
@@ -236,8 +243,29 @@ public static class FindIt
         info.PinnedNeeds = Needed(info.Pinned, info.Links).Where(x => !info.Pinned.Contains(x, StringComparer.OrdinalIgnoreCase)).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
         info.Mods = enabled.Where(n => !Bisect.IsFramework(n)).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
         info.Groups = info.Links.SelectMany(l => new[] { l.Mod, l.Needs }).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+        try
+        {
+            var kept = new HashSet<string>(info.Pinned.Concat(info.PinnedNeeds), StringComparer.OrdinalIgnoreCase);
+            info.Dated = ModDates.Read(g, inv);
+            foreach (var d in info.Dated) d.Kept = Bisect.IsFramework(d.Name) || kept.Contains(d.Name);
+            var dated = new HashSet<string>(info.Dated.Select(x => x.Name), StringComparer.OrdinalIgnoreCase);
+            info.Undated = inv.Mods.Where(m => m.Status == "enabled" && !Bisect.IsFramework(m.Name) && !kept.Contains(m.Name) && !dated.Contains(m.Name))
+                                   .Select(m => m.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+        }
+        catch { }
         return info;
     }
+
+    /// <summary>The window a "recent" hunt was asked for: "s" = since the last good session, else a number of days.</summary>
+    public static DateTime? Since(Report r, string window)
+    {
+        if (window == "s") return r.FindIt?.LastGood;
+        return int.TryParse(window, out var days) && days is > 0 and <= 365 ? DateTime.Now.AddDays(-days) : null;
+    }
+
+    /// <summary>Mods a "recent" hunt would test: enabled, dated at or after <paramref name="since"/>, not kept on.</summary>
+    public static HashSet<string> Recent(Report r, DateTime since) =>
+        new((r.FindIt?.Dated ?? new()).Where(d => d.At >= since && !d.Kept).Select(d => d.Name), StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Everything the given mods need, transitively (not including themselves unless needed by another).</summary>
     public static HashSet<string> Needed(IEnumerable<string> mods, List<DepLink> links)

@@ -645,6 +645,15 @@
   "bisect.continueNothing": {
     "other": "无法用你当前的设置进行这一轮：仍在测试中的 {n} 个模组里，至少要有一个关闭、一个开启，否则什么也得不出。"
   },
+  "bisect.scopeRecent": "仅限 {date} 以来安装或更新的模组。",
+  "bisect.recentFirst": {
+    "other": "第一轮先确认问题到底是不是出在最新的模组上：这段时间内安装或更新的 {n} 个模组会一起关闭。如果故障仍然出现，那么它们都不是原因。"
+  },
+  "bisect.recentClear": "不是最新的模组之一。",
+  "bisect.recentClearWhy": {
+    "other": "{date} 以来安装或更新的 {n} 个模组全部关闭后，故障仍然出现，所以它们都不是原因。你的其他模组从未被测试过。"
+  },
+  "bisect.recentClearNext": "请在{manager}中把它们重新开启，然后用全部模组再次排查同一个故障。",
   "chg.withState": "{text}（{state}）",
   "chg.stateGone": "已不再安装",
   "chg.stateDisabled": "现已禁用",
@@ -726,6 +735,12 @@
   "host.bisectStop": "停止排查并丢弃进度？\n\n你的模组会完全保持现在的状态。准备好后，在 {manager} 中把你关闭的那些重新开启。",
   "host.bisectContinue": {
     "other": "这一轮使用现在开启的设置？\n\n仍在测试中的模组有 {n} 个现在是关闭的，{on} 个是开启的。Crash Doctor 会完全按这个状态作为这一轮，而不是用它要求的列表，并从现在开始计时。你的模组管理器中不会有任何更改。"
+  },
+  "host.bisectStartRecent": {
+    "other": "只在最新的模组中排查 {fault}？\n\n“排查”只会测试 {since} 以来安装或更新的 {n} 个模组。第一轮会把它们一起关闭，先确认崩溃到底是不是来自其中之一。如果崩溃仍然出现，那么它们都不是原因，你可以把排查扩大到全部模组。预计需要玩大约 {rounds} 轮。\n\nCrash Doctor 自己从不改动任何东西：由你在{manager}中开关模组，它只检查实际启用了什么，并从你的日志中读取结果。"
+  },
+  "host.bisectNoneRecent": {
+    "other": "这段时间内没有安装或更新任何东西（框架和已固定的模组除外），所以没有新模组可测。\n\n改为在全部 {n} 个模组中排查 {fault}？"
   },
   "host.saveRepair": "为 {save} 制作一个修复后的副本？\n\nCrash Doctor 会把一个新存档 {new} 写入你的存档文件夹。{save} 本身不会被更改。\n\n请在游戏中读取 {new} 来检查，在你满意之前保留 {save}。撤销会再次删除这个副本。",
   "host.saveUndo": "删除 Crash Doctor 制作的修复副本 {new}？\n\n只会删除那个文件夹，而且只在游戏没有覆盖保存它的情况下才删除。你的原始存档不会被动到。",
@@ -931,6 +946,22 @@
   "ui.bisect.continueHelp": "无法或不想关闭这些？那这一轮就改用现在开启的设置。",
   "ui.bisect.continued": "这一轮使用你自己的设置：即你选择继续时开启的内容。",
   "ui.bisect.kept": "整个排查期间保持开启（已固定，或被已固定的模组需要）",
+  "ui.bisect.scopeHead": "要测试哪些模组",
+  "ui.bisect.scopeAll": "全部模组",
+  "ui.bisect.scopeGood": "自我上次正常的会话以来，{date}",
+  "ui.bisect.scopeDays": {
+    "other": "最近 {n} 天"
+  },
+  "ui.bisect.recentHead": {
+    "other": "{date} 以来安装或更新的模组：{n} 个"
+  },
+  "ui.bisect.keptOn": "保持开启",
+  "ui.bisect.recentNone": "这段时间内没有安装或更新任何东西（框架和已固定的模组除外），所以下方的排查会测试全部 {n} 个模组。",
+  "ui.bisect.recentLead": "下方的排查只测试这些模组。第一轮会把它们一起关闭，先确认崩溃到底是不是来自其中之一；如果仍然崩溃，你可以把排查扩大到全部模组。标为“保持开启”的模组是框架或已固定的模组，和每次排查一样保持开启。",
+  "ui.bisect.undated": {
+    "other": "有 {n} 个模组读不到安装日期，所以只排查最新模组时会把它们排除在外。"
+  },
+  "ui.bisect.widen": "用全部模组重新排查",
   "ui.findit.title": "一起处理，保持开启",
   "ui.findit.lead": "排查在关闭一个模组时，会同时关闭所有需要它的模组，这样游戏仍能启动。",
   "ui.findit.read": "已在这台电脑上读取：{sources}。缺少的请在下面添加。",
@@ -940,6 +971,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "其文件夹中的文件",
   "ui.findit.src.manual": "由你添加",
+  "ui.findit.how.modio": "游戏的模组菜单",
+  "ui.findit.how.files": "最新文件",
   "ui.findit.pinned": "始终开启",
   "ui.findit.noPins": "没有固定任何模组。",
   "ui.findit.neededByPin": "被已固定的模组需要",

@@ -728,6 +728,17 @@
     "one": "Diese Runde lässt sich nicht aus deinem aktuellen Setup übernehmen: Von dem {n} Mod, der noch im Test ist, muss mindestens einer aus und einer an sein, sonst lässt sich nichts herausfinden.",
     "other": "Diese Runde lässt sich nicht aus deinem aktuellen Setup übernehmen: Von den {n} Mods, die noch im Test sind, muss mindestens einer aus und einer an sein, sonst lässt sich nichts herausfinden."
   },
+  "bisect.scopeRecent": "Nur Mods, die seit {date} installiert oder aktualisiert wurden.",
+  "bisect.recentFirst": {
+    "one": "Diese erste Runde klärt, ob es überhaupt die neueste Mod ist: Die {n} Mod, die in dieser Zeit installiert oder aktualisiert wurde, wird ausgeschaltet. Kommt der Fehler trotzdem wieder, ist sie nicht die Ursache.",
+    "other": "Diese erste Runde klärt, ob es überhaupt eine der neuesten Mods ist: Alle {n} Mods, die in dieser Zeit installiert oder aktualisiert wurden, werden zusammen ausgeschaltet. Kommt der Fehler trotzdem wieder, ist keine von ihnen die Ursache."
+  },
+  "bisect.recentClear": "Es ist keine der neuesten Mods.",
+  "bisect.recentClearWhy": {
+    "one": "Der Fehler kam wieder, obwohl die {n} seit {date} installierte oder aktualisierte Mod ausgeschaltet war, also ist sie nicht die Ursache. Deine anderen Mods wurden nie getestet.",
+    "other": "Der Fehler kam wieder, obwohl alle {n} seit {date} installierten oder aktualisierten Mods ausgeschaltet waren, also ist keine von ihnen die Ursache. Deine anderen Mods wurden nie getestet."
+  },
+  "bisect.recentClearNext": "Schalte sie in {manager} wieder ein und jage denselben Fehler dann noch einmal mit allen Mods.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "nicht mehr installiert",
   "chg.stateDisabled": "jetzt deaktiviert",
@@ -817,6 +828,14 @@
   "host.bisectContinue": {
     "one": "Das, was jetzt eingeschaltet ist, für diese Runde verwenden?\n\n{n} Mod, der noch im Test ist, ist gerade aus, und {on} sind an. Crash Doctor nimmt genau das als diese Runde statt der Liste, um die es gebeten hat, und beginnt ab jetzt zu zählen. In deinem Mod-Manager wird nichts geändert.",
     "other": "Das, was jetzt eingeschaltet ist, für diese Runde verwenden?\n\n{n} Mods, die noch im Test sind, sind gerade aus, und {on} sind an. Crash Doctor nimmt genau das als diese Runde statt der Liste, um die es gebeten hat, und beginnt ab jetzt zu zählen. In deinem Mod-Manager wird nichts geändert."
+  },
+  "host.bisectStartRecent": {
+    "one": "{fault} nur unter den neuesten Mods jagen?\n\n„Ursache finden“ testet nur die {n} Mod, die seit {since} installiert oder aktualisiert wurde. Die erste Runde schaltet sie aus, um zu prüfen, ob der Absturz überhaupt von ihr kommt. Kommt er trotzdem wieder, ist diese Mod nicht die Ursache, und du kannst die Jagd auf alle Mods ausweiten. Rechne mit {rounds} Spielrunde.\n\nCrash Doctor ändert selbst nie etwas: Du schaltest Mods in {manager} um, und es prüft, was wirklich aktiv ist, und liest das Ergebnis aus deinen Logs.",
+    "other": "{fault} nur unter den neuesten Mods jagen?\n\n„Ursache finden“ testet nur die {n} Mods, die seit {since} installiert oder aktualisiert wurden. Die erste Runde schaltet alle zusammen aus, um zu prüfen, ob der Absturz überhaupt von einer von ihnen kommt. Kommt er trotzdem wieder, ist keine davon die Ursache, und du kannst die Jagd auf alle Mods ausweiten. Rechne mit etwa {rounds} Spielrunden.\n\nCrash Doctor ändert selbst nie etwas: Du schaltest Mods in {manager} um, und es prüft, was wirklich aktiv ist, und liest das Ergebnis aus deinen Logs."
+  },
+  "host.bisectNoneRecent": {
+    "one": "In dieser Zeit wurde nichts installiert oder aktualisiert (Frameworks und angeheftete Mods ausgenommen), es gibt also keine neuen Mods zu testen.\n\nStattdessen {fault} über die {n} vorhandene Mod jagen?",
+    "other": "In dieser Zeit wurde nichts installiert oder aktualisiert (Frameworks und angeheftete Mods ausgenommen), es gibt also keine neuen Mods zu testen.\n\nStattdessen {fault} über alle {n} Mods jagen?"
   },
   "host.saveRepair": "Eine reparierte Kopie von {save} erstellen?\n\nCrash Doctor schreibt einen NEUEN Spielstand, {new}, in deinen Spielstand-Ordner. {save} selbst wird nicht verändert.\n\nLade {new} im Spiel, um ihn zu prüfen, und behalte {save}, bis du zufrieden bist. „Rückgängig“ entfernt die Kopie wieder.",
   "host.saveUndo": "{new} entfernen, die reparierte Kopie, die Crash Doctor erstellt hat?\n\nNur dieser Ordner wird entfernt, und nur, wenn das Spiel nicht darüber gespeichert hat. Dein ursprünglicher Spielstand wird nicht angerührt.",
@@ -1040,6 +1059,25 @@
   "ui.bisect.continueHelp": "Kannst oder willst du diese nicht ausschalten? Dann verwende für diese Runde das, was jetzt eingeschaltet ist.",
   "ui.bisect.continued": "Diese Runde verwendet dein eigenes Setup: das, was eingeschaltet war, als du „weitermachen“ gewählt hast.",
   "ui.bisect.kept": "Bleibt während der ganzen Suche an (angeheftet oder von einem angehefteten Mod gebraucht)",
+  "ui.bisect.scopeHead": "Welche Mods getestet werden",
+  "ui.bisect.scopeAll": "Alle Mods",
+  "ui.bisect.scopeGood": "Seit meiner letzten guten Sitzung, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Letzter {n} Tag",
+    "other": "Letzte {n} Tage"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} Mod seit {date} installiert oder aktualisiert",
+    "other": "{n} Mods seit {date} installiert oder aktualisiert"
+  },
+  "ui.bisect.keptOn": "bleibt an",
+  "ui.bisect.recentNone": "In dieser Zeit wurde nichts installiert oder aktualisiert (Frameworks und angeheftete Mods ausgenommen), also testet eine Jagd unten alle {n} Mods.",
+  "ui.bisect.recentLead": "Eine Jagd unten testet nur diese. Ihre erste Runde schaltet alle zusammen aus, um zu prüfen, ob der Absturz überhaupt von einer von ihnen kommt; kommt er trotzdem wieder, kannst du die Jagd auf alle Mods ausweiten. Mods mit „bleibt an“ sind Frameworks oder angeheftet und bleiben wie bei jeder Jagd an.",
+  "ui.bisect.undated": {
+    "one": "Für {n} Mod ließ sich kein Installationsdatum lesen, daher lässt eine Jagd über die neuesten Mods sie aus.",
+    "other": "Für {n} Mods ließ sich kein Installationsdatum lesen, daher lässt eine Jagd über die neuesten Mods sie aus."
+  },
+  "ui.bisect.widen": "Noch einmal mit allen Mods jagen",
   "ui.findit.title": "Zusammen gehalten, an gehalten",
   "ui.findit.lead": "„Ursache finden“ schaltet einen Mod zusammen mit jedem Mod aus, der ihn braucht, damit das Spiel trotzdem starten kann.",
   "ui.findit.read": "Auf diesem PC gelesen: {sources}. Ergänze unten, was fehlt.",
@@ -1049,6 +1087,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "Dateien in seinem Ordner",
   "ui.findit.src.manual": "von dir hinzugefügt",
+  "ui.findit.how.modio": "Mod-Menü des Spiels",
+  "ui.findit.how.files": "neueste Datei",
   "ui.findit.pinned": "Immer an",
   "ui.findit.noPins": "Nichts angeheftet.",
   "ui.findit.neededByPin": "von einem angehefteten Mod gebraucht",

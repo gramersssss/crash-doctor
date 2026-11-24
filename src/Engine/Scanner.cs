@@ -72,6 +72,10 @@ public static class Scanner
         Mark("saves");
         // what Find it keeps together and keeps on (FindIt.cs)
         try { r.FindIt = FindIt.Build(g, d.Mods); } catch { }
+        // "since my last good session" for a recent-only hunt: the newest session that ended normally after 15+ minutes
+        if (r.FindIt != null && r.Sessions.Where(s => s.EndKind == EndKind.Clean && s.End != null && s.Minutes >= Bisect.MinThreshold).OrderByDescending(s => s.End).FirstOrDefault() is { } good)
+        { r.FindIt.LastGood = good.End; r.FindIt.LastGoodMinutes = Math.Round(good.Minutes); }
+        if (r.FindIt != null) r.FindIt.Testable = Bisect.CandidateCount(r);
         Mark("find it links");
 
         // A bisect in progress reads its own result out of the logs, so playing and rescanning is the whole loop.

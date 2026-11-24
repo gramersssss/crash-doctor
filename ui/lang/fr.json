@@ -728,6 +728,17 @@
     "one": "Cette manche ne peut pas être reprise de votre configuration actuelle : parmi le {n} mod encore dans le test, il faut qu'au moins un soit désactivé et un activé, sinon on ne peut rien apprendre.",
     "other": "Cette manche ne peut pas être reprise de votre configuration actuelle : parmi les {n} mods encore dans le test, il faut qu'au moins un soit désactivé et un activé, sinon on ne peut rien apprendre."
   },
+  "bisect.scopeRecent": "Seulement les mods installés ou mis à jour depuis le {date}.",
+  "bisect.recentFirst": {
+    "one": "Cette première manche vérifie si c’est bien le mod le plus récent : le {n} mod installé ou mis à jour pendant cette période est désactivé. Si le problème revient quand même, ce n’est pas lui la cause.",
+    "other": "Cette première manche vérifie si c’est bien l’un des mods les plus récents : les {n} mods installés ou mis à jour pendant cette période sont tous désactivés ensemble. Si le problème revient quand même, aucun d’eux n’est la cause."
+  },
+  "bisect.recentClear": "Ce n’est pas l’un des mods les plus récents.",
+  "bisect.recentClearWhy": {
+    "one": "Le problème est revenu alors que le {n} mod installé ou mis à jour depuis le {date} était désactivé : ce n’est donc pas lui la cause. Vos autres mods n’ont jamais été testés.",
+    "other": "Le problème est revenu alors que les {n} mods installés ou mis à jour depuis le {date} étaient tous désactivés : aucun d’eux n’est donc la cause. Vos autres mods n’ont jamais été testés."
+  },
+  "bisect.recentClearNext": "Réactivez-les dans {manager}, puis traquez à nouveau le même problème avec tous les mods.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "n'est plus installé",
   "chg.stateDisabled": "désactivé depuis",
@@ -817,6 +828,14 @@
   "host.bisectContinue": {
     "one": "Utiliser ce qui est activé maintenant pour cette manche ?\n\n{n} mod encore dans le test est désactivé en ce moment et {on} sont activés. Crash Doctor prend exactement cela comme manche à la place de la liste qu'il avait demandée, et commence à compter à partir de maintenant. Rien n'est modifié dans votre gestionnaire de mods.",
     "other": "Utiliser ce qui est activé maintenant pour cette manche ?\n\n{n} mods encore dans le test sont désactivés en ce moment et {on} sont activés. Crash Doctor prend exactement cela comme manche à la place de la liste qu'il avait demandée, et commence à compter à partir de maintenant. Rien n'est modifié dans votre gestionnaire de mods."
+  },
+  "host.bisectStartRecent": {
+    "one": "Traquer {fault} uniquement parmi les mods les plus récents ?\n\n« Trouver la cause » ne testera que le {n} mod installé ou mis à jour depuis le {since}. La première manche le désactive, pour vérifier que le plantage vient bien de lui. Si le plantage revient quand même, ce mod n’est pas la cause et vous pourrez élargir la traque à tous les mods. Comptez {rounds} manche de jeu.\n\nCrash Doctor ne modifie jamais rien lui-même : vous activez ou désactivez les mods dans {manager}, et il vérifie ce qui est réellement activé et lit le résultat dans vos journaux.",
+    "other": "Traquer {fault} uniquement parmi les mods les plus récents ?\n\n« Trouver la cause » ne testera que les {n} mods installés ou mis à jour depuis le {since}. La première manche les désactive tous ensemble, pour vérifier que le plantage vient bien de l’un d’eux. Si le plantage revient quand même, aucun d’eux n’est la cause et vous pourrez élargir la traque à tous les mods. Comptez environ {rounds} manches de jeu.\n\nCrash Doctor ne modifie jamais rien lui-même : vous activez ou désactivez les mods dans {manager}, et il vérifie ce qui est réellement activé et lit le résultat dans vos journaux."
+  },
+  "host.bisectNoneRecent": {
+    "one": "Rien n’a été installé ni mis à jour pendant cette période (hors frameworks et mods épinglés) : il n’y a donc aucun nouveau mod à tester.\n\nTraquer plutôt {fault} sur le {n} mod existant ?",
+    "other": "Rien n’a été installé ni mis à jour pendant cette période (hors frameworks et mods épinglés) : il n’y a donc aucun nouveau mod à tester.\n\nTraquer plutôt {fault} sur les {n} mods ?"
   },
   "host.saveRepair": "Créer une copie réparée de {save} ?\n\nCrash Doctor écrit une NOUVELLE sauvegarde, {new}, dans votre dossier de sauvegardes. {save} elle-même n'est pas modifiée.\n\nChargez {new} dans le jeu pour la vérifier, et gardez {save} tant que vous n'êtes pas satisfait. « Annuler » supprime la copie.",
   "host.saveUndo": "Supprimer {new}, la copie réparée créée par Crash Doctor ?\n\nSeul ce dossier est supprimé, et seulement si le jeu n'a pas sauvegardé par-dessus. Votre sauvegarde d'origine n'est pas touchée.",
@@ -1040,6 +1059,25 @@
   "ui.bisect.continueHelp": "Vous ne pouvez pas ou ne voulez pas désactiver ceux-ci ? Utilisez plutôt ce qui est activé maintenant pour cette manche.",
   "ui.bisect.continued": "Cette manche utilise votre propre configuration : ce qui était activé quand vous avez choisi de continuer.",
   "ui.bisect.kept": "Gardé activé pendant toute la recherche (épinglé, ou requis par un mod épinglé)",
+  "ui.bisect.scopeHead": "Quels mods tester",
+  "ui.bisect.scopeAll": "Tous les mods",
+  "ui.bisect.scopeGood": "Depuis ma dernière bonne session, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Dernier {n} jour",
+    "other": "{n} derniers jours"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} mod installé ou mis à jour depuis le {date}",
+    "other": "{n} mods installés ou mis à jour depuis le {date}"
+  },
+  "ui.bisect.keptOn": "reste activé",
+  "ui.bisect.recentNone": "Rien n’a été installé ni mis à jour pendant cette période (hors frameworks et mods épinglés) : une traque ci-dessous testera donc les {n} mods.",
+  "ui.bisect.recentLead": "Une traque ci-dessous ne teste que ceux-ci. Sa première manche les désactive tous ensemble, pour vérifier que le plantage vient bien de l’un d’eux ; s’il revient quand même, vous pourrez élargir la traque à tous les mods. Les mods marqués « reste activé » sont des frameworks ou des mods épinglés, et restent activés comme dans toute traque.",
+  "ui.bisect.undated": {
+    "one": "Aucune date d’installation n’a pu être lue pour {n} mod : une traque parmi les mods les plus récents le laisse donc de côté.",
+    "other": "Aucune date d’installation n’a pu être lue pour {n} mods : une traque parmi les mods les plus récents les laisse donc de côté."
+  },
+  "ui.bisect.widen": "Traquer à nouveau avec tous les mods",
   "ui.findit.title": "Gardés ensemble, gardés activés",
   "ui.findit.lead": "« Trouver la cause » désactive un mod en même temps que tous les mods qui en ont besoin, pour que le jeu puisse quand même démarrer.",
   "ui.findit.read": "Lu sur ce PC : {sources}. Ajoutez ci-dessous ce qui manque.",
@@ -1049,6 +1087,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "fichiers dans son dossier",
   "ui.findit.src.manual": "ajouté par vous",
+  "ui.findit.how.modio": "menu des mods du jeu",
+  "ui.findit.how.files": "fichier le plus récent",
   "ui.findit.pinned": "Toujours activés",
   "ui.findit.noPins": "Rien d'épinglé.",
   "ui.findit.neededByPin": "requis par un mod épinglé",

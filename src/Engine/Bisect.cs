@@ -48,6 +48,14 @@ public sealed class BisectPlan
     // must not vanish with it, or the next round would split the group again.
     public List<string> Kept { get; set; } = new();
     public List<DepLink> Links { get; set; } = new();
+    // 0.8.3: a hunt over only the mods installed or updated since this time (FindIt.Recent). Its first round switches all
+    // of them off at once: halving alone assumes the cause is one of the candidates, and with only the newest mods in the
+    // test nothing says it is. Until a round survives with them off (Confirmed), the cause may be elsewhere, and a run
+    // that clears them all says so instead of naming the last one standing.
+    public DateTime? Since { get; set; }
+    public string? Window { get; set; }                // "s" (since the last good session) or a number of days, as picked
+    public bool Confirmed { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore] public bool Recent => Since != null;
 
     public BisectStep? Current => Steps.LastOrDefault(s => s.Outcome == "pending");
 }
@@ -108,7 +116,7 @@ public static class Bisect
     }
 
     /// <summary>Begin hunting one specific fault. Candidates are every enabled mod that is not a framework.</summary>
-    public static BisectPlan Start(CollectedData d, Report r, string signature)
+    public static BisectPlan Start(CollectedData d, Report r, string signature, DateTime? since = null, string? window = null)
     {
         var group = r.CrashGroups.FirstOrDefault(g => g.Signature == signature);
         var (threshold, thresholdNote, _) = Threshold(r, signature);
@@ -117,8 +125,9 @@ public static class Bisect
         // clear all of them at once.
         var suspected = r.Sessions.Where(s => s.Signature == signature).SelectMany(s => s.Suspects.Select(x => x.Mod)).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var kept = KeptOn(r);
+        var recent = since is { } sn ? FindIt.Recent(r, sn) : null;
         var candidates = r.ModsList
-            .Where(m => m.Status == "enabled" && !IsFramework(m.Name) && !kept.Contains(m.Name))
+            .Where(m => m.Status == "enabled" && !IsFramework(m.Name) && !kept.Contains(m.Name) && (recent == null || recent.Contains(m.Name)))
             .OrderByDescending(m => suspected.Contains(m.Name))
             .ThenByDescending(m => (m.Type ?? "").Contains("ArchiveXL"))
             .ThenBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
@@ -135,6 +144,8 @@ public static class Bisect
             GameBuild = r.Game.FileVersion,
             Kept = r.ModsList.Where(m => m.Status == "enabled" && kept.Contains(m.Name)).Select(m => m.Name).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
             Links = (r.FindIt?.Links ?? new()).Where(l => l.Source != "manual").ToList(),
+            Since = since,
+            Window = since == null ? null : window,
         };
         NextStep(plan, Links(plan));
         Save(plan);
@@ -142,11 +153,16 @@ public static class Bisect
     }
 
     /// <summary>How many mods a new hunt would test: enabled, not a framework, not kept on.</summary>
-    public static int CandidateCount(Report r)
+    public static int CandidateCount(Report r, DateTime? since = null)
     {
         var kept = KeptOn(r);
-        return r.ModsList.Where(m => m.Status == "enabled" && !IsFramework(m.Name) && !kept.Contains(m.Name)).Select(m => m.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+        var recent = since is { } sn ? FindIt.Recent(r, sn) : null;
+        return r.ModsList.Where(m => m.Status == "enabled" && !IsFramework(m.Name) && !kept.Contains(m.Name) && (recent == null || recent.Contains(m.Name)))
+                         .Select(m => m.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count();
     }
+
+    /// <summary>Rounds a hunt over <paramref name="n"/> mods takes, about: halving, plus the first all-off round of a recent-only hunt.</summary>
+    public static int Rounds(int n, bool recent) => (n > 1 ? (int)Math.Ceiling(Math.Log2(n)) : recent ? 0 : 1) + (recent ? 1 : 0);
 
     // Pinned "always on", and everything a pinned mod needs: none of these is ever asked to be switched off.
     static HashSet<string> KeptOn(Report r)
@@ -173,6 +189,18 @@ public static class Bisect
     // Mods that need each other both ways cannot be told apart, and the run ends naming them together.
     static void NextStep(BisectPlan p, List<DepLink> links, int? index = null)
     {
+        // a recent-only hunt asks first whether it is one of them at all: every candidate off, with what needs them
+        if (p.Recent && !p.Confirmed && p.Candidates.Count > 0)
+        {
+            var all = new List<string>(); var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var c in p.Candidates)
+            {
+                var cl = FindIt.WithDependents(c, links); cl.ExceptWith(p.Kept);
+                foreach (var x in OrderedClosure(c, cl, p.Candidates)) if (seen.Add(x)) all.Add(x);
+            }
+            p.Steps.Add(new BisectStep { Index = index ?? p.Steps.Count + 1, Off = all, CandidatesBefore = p.Candidates.Count });
+            return;
+        }
         if (p.Candidates.Count <= 1)
         {
             p.Status = p.Candidates.Count == 1 ? "found" : "exhausted";
@@ -240,7 +268,7 @@ public static class Bisect
         {
             var off = new HashSet<string>(step.Off, StringComparer.OrdinalIgnoreCase);
             bool valid = !off.Any(kept.Contains) && off.Any(x => p.Candidates.Contains(x, StringComparer.OrdinalIgnoreCase))
-                         && p.Candidates.Any(x => !off.Contains(x))
+                         && (p.Candidates.Any(x => !off.Contains(x)) || (p.Recent && !p.Confirmed))
                          && off.All(x => FindIt.WithDependents(x, links).All(d => off.Contains(d) || !Enabled(r, d)));
             if (!valid)
             {
@@ -265,7 +293,8 @@ public static class Bisect
         if (p.Status != "running" || step == null) return L.T("bisect.continueNone");
         var offNow = p.Candidates.Where(c => !Enabled(r, c)).ToList();
         var onNow = p.Candidates.Where(c => Enabled(r, c)).ToList();
-        if (offNow.Count == 0 || onNow.Count == 0) return L.P("bisect.continueNothing", p.Candidates.Count);
+        // the first round of a recent-only hunt may have them all off: that is its question
+        if (offNow.Count == 0 || (onNow.Count == 0 && !(p.Recent && !p.Confirmed))) return L.P("bisect.continueNothing", p.Candidates.Count);
         step.Off = offNow;
         step.Continued = true;
         step.StartedAt = DateTime.Now;
@@ -316,6 +345,7 @@ public static class Bisect
             step.Note = L.P("bisect.survived", Math.Round(survived.Minutes), L.Date(survived.Start, "dmt"));
             p.Cleared.AddRange(p.Candidates.Where(c => !tested.Contains(c)));
             p.Candidates = tested;
+            p.Confirmed = true;   // the cause is among the mods that were off: halving them is sound from here
         }
         else return;   // nothing decisive yet: keep playing
 
@@ -360,7 +390,8 @@ public static class Bisect
             Candidates = p.Candidates.Count,
             Cleared = p.Cleared.Count,
             StepNumber = p.Steps.Count,
-            StepsLeft = p.Candidates.Count > 1 ? (int)Math.Ceiling(Math.Log2(p.Candidates.Count)) : 0,
+            StepsLeft = (p.Candidates.Count > 1 ? (int)Math.Ceiling(Math.Log2(p.Candidates.Count)) : 0) + (p.Recent && !p.Confirmed ? 1 : 0),
+            Scope = p.Since is { } since ? L.T("bisect.scopeRecent", L.Date(since, "dmt")) : null,
             Culprit = p.Culprit,
             History = p.Steps.Where(s => s.Outcome != "pending").Select(s => L.P("bisect.history", s.Off.Count, s.Index, s.Note)).ToList(),
         };
@@ -371,6 +402,14 @@ public static class Bisect
             v.Headline = L.T("bisect.found", p.Culprit);
             v.Detail = L.Cat(L.P("bisect.foundHow", p.Steps.Count(s => s.Outcome != "pending"), p.Cleared.Count + 1, p.Signature),
                              L.T("bisect.foundNext", mgr, p.Culprit));
+            return v;
+        }
+        if (p.Status == "exhausted" && p.Recent && !p.Confirmed)
+        {
+            // every recent mod was off and the fault came back: not one of them, and the rest were never tested
+            v.Headline = L.T("bisect.recentClear");
+            v.Detail = L.Cat(L.P("bisect.recentClearWhy", p.Cleared.Count, L.Date(p.Since!.Value, "dmt")), L.T("bisect.recentClearNext", mgr));
+            v.Widen = true;
             return v;
         }
         if (p.Status == "exhausted")
@@ -397,6 +436,7 @@ public static class Bisect
         v.Continued = step.Continued;
         v.Kept = p.Kept;
         v.Broken = Broken(p, r);
+        if (p.Recent && !p.Confirmed) v.ScopeNote = L.P("bisect.recentFirst", p.Candidates.Count);
         // why a mod is on the list although it was not picked: it needs one that was
         var links = Links(p);
         foreach (var x in step.Off)

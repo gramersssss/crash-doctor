@@ -728,6 +728,17 @@
     "one": "This round cannot be taken from your current setup: of the {n} mod still in the test, at least one has to be off and one on, or nothing can be learned.",
     "other": "This round cannot be taken from your current setup: of the {n} mods still in the test, at least one has to be off and one on, or nothing can be learned."
   },
+  "bisect.scopeRecent": "Only mods installed or updated since {date}.",
+  "bisect.recentFirst": {
+    "one": "This first round asks whether it is the newest mod at all: the {n} mod installed or updated in that time goes off. If the fault comes back anyway, it is not the cause.",
+    "other": "This first round asks whether it is one of the newest mods at all: all {n} mods installed or updated in that time go off together. If the fault comes back anyway, none of them is the cause."
+  },
+  "bisect.recentClear": "It is not one of the newest mods.",
+  "bisect.recentClearWhy": {
+    "one": "The fault came back with the {n} mod installed or updated since {date} switched off, so it is not the cause. Your other mods were never tested.",
+    "other": "The fault came back with all {n} mods installed or updated since {date} switched off, so none of them is the cause. Your other mods were never tested."
+  },
+  "bisect.recentClearNext": "Turn them back on in {manager}, then hunt the same fault again with all mods.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "no longer installed",
   "chg.stateDisabled": "now disabled",
@@ -817,6 +828,14 @@
   "host.bisectContinue": {
     "one": "Use what is switched on now for this round?\n\n{n} mod still in the test is off right now and {on} are on. Crash Doctor takes exactly that as this round instead of the list it asked for, and starts counting from now. Nothing is changed in your mod manager.",
     "other": "Use what is switched on now for this round?\n\n{n} mods still in the test are off right now and {on} are on. Crash Doctor takes exactly that as this round instead of the list it asked for, and starts counting from now. Nothing is changed in your mod manager."
+  },
+  "host.bisectStartRecent": {
+    "one": "Hunt {fault} among the newest mods only?\n\nFind it will test only the {n} mod installed or updated since {since}. The first round switches it off, to check the crash comes from it at all. If the crash comes back anyway, that mod is not the cause and you can widen the hunt to every mod. Expect {rounds} round of play.\n\nCrash Doctor never changes anything itself: you switch mods in {manager}, and it checks what is actually enabled and reads the result from your logs.",
+    "other": "Hunt {fault} among the newest mods only?\n\nFind it will test only the {n} mods installed or updated since {since}. The first round switches all of them off together, to check the crash is one of them at all. If the crash comes back anyway, none of them is the cause and you can widen the hunt to every mod. Expect about {rounds} rounds of play.\n\nCrash Doctor never changes anything itself: you switch mods in {manager}, and it checks what is actually enabled and reads the result from your logs."
+  },
+  "host.bisectNoneRecent": {
+    "one": "Nothing was installed or updated in that time (frameworks and pinned mods aside), so there are no new mods to test.\n\nHunt {fault} over the {n} mod there is instead?",
+    "other": "Nothing was installed or updated in that time (frameworks and pinned mods aside), so there are no new mods to test.\n\nHunt {fault} over all {n} mods instead?"
   },
   "host.saveRepair": "Make a repaired copy of {save}?\n\nCrash Doctor writes a NEW save, {new}, into your save folder. {save} itself is not changed.\n\nLoad {new} in the game to check it, and keep {save} until you are happy. Undo removes the copy again.",
   "host.saveUndo": "Remove {new}, the repaired copy Crash Doctor made?\n\nOnly that folder is removed, and only if the game has not saved over it. Your original save is not touched.",
@@ -1040,6 +1059,25 @@
   "ui.bisect.continueHelp": "Can't or won't switch these off? Use what is switched on now for this round instead.",
   "ui.bisect.continued": "This round uses your own setup: what was switched on when you chose to continue.",
   "ui.bisect.kept": "Kept on for the whole hunt (pinned, or needed by a pinned mod)",
+  "ui.bisect.scopeHead": "Which mods to test",
+  "ui.bisect.scopeAll": "All mods",
+  "ui.bisect.scopeGood": "Since my last good session, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Last {n} day",
+    "other": "Last {n} days"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} mod installed or updated since {date}",
+    "other": "{n} mods installed or updated since {date}"
+  },
+  "ui.bisect.keptOn": "kept on",
+  "ui.bisect.recentNone": "Nothing was installed or updated in that time, frameworks and pinned mods aside, so a hunt below tests all {n} mods.",
+  "ui.bisect.recentLead": "A hunt below tests only these. Its first round switches them all off together, to check the crash is one of them at all; if it comes back anyway, you can widen the hunt to every mod. Mods marked \"kept on\" are frameworks or pinned, and stay on as in every hunt.",
+  "ui.bisect.undated": {
+    "one": "No install date could be read for {n} mod, so a hunt over the newest mods leaves it out.",
+    "other": "No install date could be read for {n} mods, so a hunt over the newest mods leaves them out."
+  },
+  "ui.bisect.widen": "Hunt again with all mods",
   "ui.findit.title": "Kept together, kept on",
   "ui.findit.lead": "Find it switches a mod off together with every mod that needs it, so the game can still start.",
   "ui.findit.read": "Read on this PC: {sources}. Add what it misses below.",
@@ -1049,6 +1087,8 @@
   "ui.findit.src.cet": "CET GetMod",
   "ui.findit.src.folder": "files in its folder",
   "ui.findit.src.manual": "added by you",
+  "ui.findit.how.modio": "the game's mod menu",
+  "ui.findit.how.files": "newest file",
   "ui.findit.pinned": "Always on",
   "ui.findit.noPins": "Nothing pinned.",
   "ui.findit.neededByPin": "needed by a pinned mod",

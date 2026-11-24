@@ -894,6 +894,21 @@
     "many": "Tej rundy nie da się przyjąć z twojej obecnej konfiguracji: spośród modów nadal w teście ({n}) co najmniej jeden musi być wyłączony i jeden włączony, inaczej niczego nie da się ustalić.",
     "other": "Tej rundy nie da się przyjąć z twojej obecnej konfiguracji: spośród modów nadal w teście ({n}) co najmniej jeden musi być wyłączony i jeden włączony, inaczej niczego nie da się ustalić."
   },
+  "bisect.scopeRecent": "Tylko mody zainstalowane lub zaktualizowane od {date}.",
+  "bisect.recentFirst": {
+    "one": "Ta pierwsza runda sprawdza, czy to w ogóle najnowszy mod: {n} mod zainstalowany lub zaktualizowany w tym czasie zostaje wyłączony. Jeśli błąd mimo to wróci, to nie on jest przyczyną.",
+    "few": "Ta pierwsza runda sprawdza, czy to w ogóle jeden z najnowszych modów: wszystkie {n} mody zainstalowane lub zaktualizowane w tym czasie zostają wyłączone naraz. Jeśli błąd mimo to wróci, żaden z nich nie jest przyczyną.",
+    "many": "Ta pierwsza runda sprawdza, czy to w ogóle jeden z najnowszych modów: wszystkie {n} modów zainstalowanych lub zaktualizowanych w tym czasie zostaje wyłączonych naraz. Jeśli błąd mimo to wróci, żaden z nich nie jest przyczyną.",
+    "other": "Ta pierwsza runda sprawdza, czy to w ogóle jeden z najnowszych modów: wszystkie {n} moda zainstalowane lub zaktualizowane w tym czasie zostają wyłączone naraz. Jeśli błąd mimo to wróci, żaden z nich nie jest przyczyną."
+  },
+  "bisect.recentClear": "To nie jest żaden z najnowszych modów.",
+  "bisect.recentClearWhy": {
+    "one": "Błąd wrócił, choć {n} mod zainstalowany lub zaktualizowany od {date} był wyłączony, więc to nie on jest przyczyną. Pozostałe mody nie były testowane.",
+    "few": "Błąd wrócił, choć wszystkie {n} mody zainstalowane lub zaktualizowane od {date} były wyłączone, więc żaden z nich nie jest przyczyną. Pozostałe mody nie były testowane.",
+    "many": "Błąd wrócił, choć wszystkie {n} modów zainstalowanych lub zaktualizowanych od {date} było wyłączonych, więc żaden z nich nie jest przyczyną. Pozostałe mody nie były testowane.",
+    "other": "Błąd wrócił, choć wszystkie {n} moda zainstalowane lub zaktualizowane od {date} były wyłączone, więc żaden z nich nie jest przyczyną. Pozostałe mody nie były testowane."
+  },
+  "bisect.recentClearNext": "Włącz je z powrotem w {manager}, a potem szukaj tego samego błędu jeszcze raz wśród wszystkich modów.",
   "chg.withState": "{text} ({state})",
   "chg.stateGone": "już niezainstalowany",
   "chg.stateDisabled": "teraz wyłączony",
@@ -999,6 +1014,18 @@
     "few": "Użyć w tej rundzie tego, co jest teraz włączone?\n\n{n} mody nadal w teście są teraz wyłączone, a włączonych jest {on}. Crash Doctor przyjmuje dokładnie to jako tę rundę zamiast listy, o którą prosił, i zaczyna liczyć od teraz. W twoim menedżerze modów nic nie jest zmieniane.",
     "many": "Użyć w tej rundzie tego, co jest teraz włączone?\n\n{n} modów nadal w teście jest teraz wyłączonych, a włączonych jest {on}. Crash Doctor przyjmuje dokładnie to jako tę rundę zamiast listy, o którą prosił, i zaczyna liczyć od teraz. W twoim menedżerze modów nic nie jest zmieniane.",
     "other": "Użyć w tej rundzie tego, co jest teraz włączone?\n\nModów nadal w teście, które są teraz wyłączone: {n}; włączonych: {on}. Crash Doctor przyjmuje dokładnie to jako tę rundę zamiast listy, o którą prosił, i zaczyna liczyć od teraz. W twoim menedżerze modów nic nie jest zmieniane."
+  },
+  "host.bisectStartRecent": {
+    "one": "Szukać {fault} tylko wśród najnowszych modów?\n\n„Znajdź przyczynę” przetestuje tylko {n} mod zainstalowany lub zaktualizowany od {since}. Pierwsza runda go wyłącza, żeby sprawdzić, czy crash w ogóle od niego pochodzi. Jeśli crash mimo to wróci, ten mod nie jest przyczyną i możesz rozszerzyć poszukiwania na wszystkie mody. Licz się z {rounds} rundą gry.\n\nCrash Doctor sam niczego nie zmienia: to ty przełączasz mody w {manager}, a on sprawdza, co jest naprawdę włączone, i odczytuje wynik z twoich logów.",
+    "few": "Szukać {fault} tylko wśród najnowszych modów?\n\n„Znajdź przyczynę” przetestuje tylko {n} mody zainstalowane lub zaktualizowane od {since}. Pierwsza runda wyłącza je wszystkie naraz, żeby sprawdzić, czy crash w ogóle pochodzi od któregoś z nich. Jeśli crash mimo to wróci, żaden z nich nie jest przyczyną i możesz rozszerzyć poszukiwania na wszystkie mody. Licz się z około {rounds} rundami gry.\n\nCrash Doctor sam niczego nie zmienia: to ty przełączasz mody w {manager}, a on sprawdza, co jest naprawdę włączone, i odczytuje wynik z twoich logów.",
+    "many": "Szukać {fault} tylko wśród najnowszych modów?\n\n„Znajdź przyczynę” przetestuje tylko {n} modów zainstalowanych lub zaktualizowanych od {since}. Pierwsza runda wyłącza je wszystkie naraz, żeby sprawdzić, czy crash w ogóle pochodzi od któregoś z nich. Jeśli crash mimo to wróci, żaden z nich nie jest przyczyną i możesz rozszerzyć poszukiwania na wszystkie mody. Licz się z około {rounds} rundami gry.\n\nCrash Doctor sam niczego nie zmienia: to ty przełączasz mody w {manager}, a on sprawdza, co jest naprawdę włączone, i odczytuje wynik z twoich logów.",
+    "other": "Szukać {fault} tylko wśród najnowszych modów?\n\n„Znajdź przyczynę” przetestuje tylko {n} moda zainstalowane lub zaktualizowane od {since}. Pierwsza runda wyłącza je wszystkie naraz, żeby sprawdzić, czy crash w ogóle pochodzi od któregoś z nich. Jeśli crash mimo to wróci, żaden z nich nie jest przyczyną i możesz rozszerzyć poszukiwania na wszystkie mody. Licz się z około {rounds} rundami gry.\n\nCrash Doctor sam niczego nie zmienia: to ty przełączasz mody w {manager}, a on sprawdza, co jest naprawdę włączone, i odczytuje wynik z twoich logów."
+  },
+  "host.bisectNoneRecent": {
+    "one": "W tym czasie nic nie zostało zainstalowane ani zaktualizowane (poza frameworkami i przypiętymi modami), więc nie ma nowych modów do przetestowania.\n\nSzukać zamiast tego {fault} wśród {n} moda?",
+    "few": "W tym czasie nic nie zostało zainstalowane ani zaktualizowane (poza frameworkami i przypiętymi modami), więc nie ma nowych modów do przetestowania.\n\nSzukać zamiast tego {fault} wśród wszystkich {n} modów?",
+    "many": "W tym czasie nic nie zostało zainstalowane ani zaktualizowane (poza frameworkami i przypiętymi modami), więc nie ma nowych modów do przetestowania.\n\nSzukać zamiast tego {fault} wśród wszystkich {n} modów?",
+    "other": "W tym czasie nic nie zostało zainstalowane ani zaktualizowane (poza frameworkami i przypiętymi modami), więc nie ma nowych modów do przetestowania.\n\nSzukać zamiast tego {fault} wśród wszystkich {n} modów?"
   },
   "host.saveRepair": "Utworzyć naprawioną kopię zapisu {save}?\n\nCrash Doctor zapisze NOWY zapis, {new}, w twoim folderze zapisów. Sam {save} nie zostanie zmieniony.\n\nWczytaj {new} w grze, żeby go sprawdzić, i zachowaj {save}, dopóki nie będziesz zadowolony. Cofnij znowu usuwa kopię.",
   "host.saveUndo": "Usunąć {new}, naprawioną kopię utworzoną przez Crash Doctor?\n\nUsuwany jest tylko ten folder i tylko wtedy, gdy gra go nie nadpisała. Twój oryginalny zapis nie zostanie ruszony.",
@@ -1258,6 +1285,31 @@
   "ui.bisect.continueHelp": "Nie możesz albo nie chcesz ich wyłączyć? Użyj w tej rundzie tego, co jest teraz włączone.",
   "ui.bisect.continued": "Ta runda używa twojej własnej konfiguracji: tego, co było włączone, gdy wybrano kontynuację.",
   "ui.bisect.kept": "Włączone przez całe polowanie (przypięte albo wymagane przez przypięty mod)",
+  "ui.bisect.scopeHead": "Które mody testować",
+  "ui.bisect.scopeAll": "Wszystkie mody",
+  "ui.bisect.scopeGood": "Od mojej ostatniej udanej sesji, {date}",
+  "ui.bisect.scopeDays": {
+    "one": "Ostatni {n} dzień",
+    "few": "Ostatnie {n} dni",
+    "many": "Ostatnie {n} dni",
+    "other": "Ostatnie {n} dnia"
+  },
+  "ui.bisect.recentHead": {
+    "one": "{n} mod zainstalowany lub zaktualizowany od {date}",
+    "few": "{n} mody zainstalowane lub zaktualizowane od {date}",
+    "many": "{n} modów zainstalowanych lub zaktualizowanych od {date}",
+    "other": "{n} moda zainstalowane lub zaktualizowane od {date}"
+  },
+  "ui.bisect.keptOn": "zostaje włączony",
+  "ui.bisect.recentNone": "W tym czasie nic nie zostało zainstalowane ani zaktualizowane (poza frameworkami i przypiętymi modami), więc poszukiwania poniżej przetestują wszystkie mody ({n}).",
+  "ui.bisect.recentLead": "Poszukiwania poniżej testują tylko te mody. Pierwsza runda wyłącza je wszystkie naraz, żeby sprawdzić, czy crash w ogóle pochodzi od któregoś z nich; jeśli mimo to wróci, możesz rozszerzyć poszukiwania na wszystkie mody. Mody oznaczone „zostaje włączony” to frameworki lub przypięte mody i zostają włączone jak przy każdym poszukiwaniu.",
+  "ui.bisect.undated": {
+    "one": "Nie udało się odczytać daty instalacji {n} moda, więc poszukiwania wśród najnowszych modów go pomijają.",
+    "few": "Nie udało się odczytać daty instalacji {n} modów, więc poszukiwania wśród najnowszych modów je pomijają.",
+    "many": "Nie udało się odczytać daty instalacji {n} modów, więc poszukiwania wśród najnowszych modów je pomijają.",
+    "other": "Nie udało się odczytać daty instalacji {n} moda, więc poszukiwania wśród najnowszych modów je pomijają."
+  },
+  "ui.bisect.widen": "Szukaj ponownie wśród wszystkich modów",
   "ui.findit.title": "Trzymane razem, zostawiane włączone",
   "ui.findit.lead": "Znajdź przyczynę wyłącza moda razem z każdym modem, który go wymaga, żeby gra nadal mogła się uruchomić.",
   "ui.findit.read": "Odczytano na tym PC: {sources}. Dodaj poniżej to, czego brakuje.",
@@ -1267,6 +1319,8 @@
   "ui.findit.src.cet": "GetMod w CET",
   "ui.findit.src.folder": "pliki w jego folderze",
   "ui.findit.src.manual": "dodane przez ciebie",
+  "ui.findit.how.modio": "menu modów w grze",
+  "ui.findit.how.files": "najnowszy plik",
   "ui.findit.pinned": "Zawsze włączone",
   "ui.findit.noPins": "Nic nie jest przypięte.",
   "ui.findit.neededByPin": "wymagany przez przypięty mod",
