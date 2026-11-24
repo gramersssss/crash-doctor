@@ -111,7 +111,9 @@ is running, because the game rewrites its settings when it exits.
 
 ## Install
 **Install:** unzip anywhere, run `CrashDoctor.exe`.
-It is not a mod and there is no Vortex package: it does not belong in the game folder. If you want a launch button
+It is not a mod and there is no Vortex package: it does not belong in the game folder. It runs outside the game and
+never loads into it, so it cannot cause a crash or slow the game down; it only reads what the game and your mods
+leave behind. If you want a launch button
 in Vortex, add `CrashDoctor.exe` to its dashboard as a tool.
 
 ## Headless use

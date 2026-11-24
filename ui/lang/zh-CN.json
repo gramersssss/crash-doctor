@@ -26,6 +26,20 @@
   "verdict.repeatFaultBuild": {
     "other": "这个完全相同的故障（游戏版本 {build} 上的 {fault}）在 {from} 到 {to} 之间发生了 {n} 次——这是一个反复出现的问题，不是 {n} 次互不相关的崩溃。"
   },
+  "verdict.sameStepAll": {
+    "other": "所有崩溃（{n} 次）都发生在同一个任务步骤：{step}。"
+  },
+  "verdict.sameStepSome": {
+    "other": "这些崩溃中有 {n} 次（共 {total} 次）发生在同一个任务步骤：{step}。"
+  },
+  "verdict.sameStepN": {
+    "other": "发生在同一个任务步骤的崩溃（{n} 次）：{step}。"
+  },
+  "verdict.sameStepVehicle": "每一次，V 都在载具里。",
+  "verdict.sameStepMods": "先检查这些——它们的名称或文件提到了这个任务（{words}）：{mods}。这只是来自名称的线索，不是证据。",
+  "verdict.sameStepNoMods": "没有任何已启用模组的名称或文件提到这个任务（{words}）。",
+  "verdict.findItPush": "日志里什么都没记下，所以没有日志能指出原因——但它反复出现，而能再次触发的崩溃正是“排查”最擅长的情况。",
+  "suspect.questWord": "它的名称或文件提到“{word}”，而崩溃一直发生在 {step}。这只是来自名称的线索，不是证据。",
   "verdict.ruledOutAll": {
     "other": "{mods} 看起来像线索，但已被排除：在正常结束的会话里也有同样的情况。没有其他突出的迹象，所以这次崩溃暂时还没有可点名的原因。"
   },
@@ -797,6 +811,19 @@
   "ui.dx.noSuspect": "没有哪个模组特别突出。长期存在的问题请查看“健康”。",
   "ui.dx.ruledOut": "已排除",
   "ui.dx.openAcr": "打开 Advanced Crash Reporter 的报告",
+  "ui.dx.inVehicle": "在载具中",
+  "ui.dx.fiPush.title": "“排查”正是为这种崩溃准备的",
+  "ui.dx.fiPush.text": {
+    "other": "这个故障发生时日志里什么都没有（{n} 次）。“排查”会告诉你关掉哪一半模组；你回到同一个地方再试一次，每一轮名单减半，直到只剩一个模组。它自己从不关闭任何东西。"
+  },
+  "ui.dx.fiPush.start": "为这次崩溃开始“排查”",
+  "ui.dx.fiPush.open": "打开“排查”",
+  "ui.dx.trigger.title": "崩溃时你在做什么？",
+  "ui.dx.trigger.placeholder": "用英文：例如 honk、door",
+  "ui.dx.trigger.hint": "会对 {thing} 作出反应的模组：{mods}",
+  "ui.dx.trigger.none": "没有任何已启用模组的名称或文件名提到 {thing}。",
+  "ui.dx.trigger.note": "这是来自模组名和文件名的提示，不是结论。它能理解英文单词（horn、door、phone……）。",
+  "ui.dx.trigger.nothing": "还没有可匹配的内容。简单的英文单词效果最好：horn、door、phone、elevator、car、sleep。",
   "ui.trace.title": "会话轨迹 · 每次游玩是如何结束的",
   "ui.trace.earlier": {
     "other": "+{n} 个更早的"
@@ -1143,6 +1170,7 @@
   "ui.report.aiHelp": "<b>复制给 AI</b> 会把同样的证据整理成一个问题，你可以粘贴到 Claude、ChatGPT 或任何你已经在用的助手里。Crash Doctor 收集的是聊天机器人自己看不到的东西（出错指令、崩溃那一刻的显存，以及正常结束的会话已经排除了什么），所以把这些交给它，远比凭记忆描述崩溃有用。它还会要求助手不要编造模组名称。Crash Doctor 不会向任何地方发送任何东西；它只是把文本放到你的剪贴板上。",
   "ui.report.htmlHelp": "<b>将完整报告保存为 HTML</b> 会写出一个独立的文件（每个会话、每次崩溃、完整的健康列表），可以在任何浏览器中打开。当窗口不是英语时，文件还会附带一份英语副本，点一下即可切换。大多数求助页面不允许附加文件，所以它适合可以附加文件的地方、Crash Doctor 的错误报告，或者在你更改设置或关闭某个模组时，作为你自己的前后对比记录。",
   "ui.report.privacy": "除了你的游戏路径和硬件之外，它们都不包含个人数据，而且你的 Windows 账户下的文件夹路径会先被替换。",
+  "ui.report.outside": "Crash Doctor 是一个独立于游戏的外部程序。它只读取游戏和模组留下的日志与崩溃报告，从不加载进游戏，因此不会导致崩溃，也不会拖慢游戏。",
   "ui.report.copy": "复制摘要",
   "ui.report.copyAi": "复制给 AI",
   "ui.report.save": "将完整报告保存为 HTML",
@@ -1152,6 +1180,8 @@
   "ui.noClipboard": "无法访问剪贴板。请选中下面的文本并复制。",
   "ui.selectCopy": "请选中文本并复制。",
   "ui.sum.head": "Crash Doctor {v} 报告 — {when}",
+  "ui.sum.outside": "（Crash Doctor 在游戏外运行，从不加载进游戏。）",
+  "ui.sum.doing": "我当时在做：",
   "ui.sum.driver": "驱动 {v}",
   "ui.sum.frameworks": "框架：{list}",
   "ui.sum.latest": "最近一次崩溃",

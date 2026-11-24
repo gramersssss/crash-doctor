@@ -166,6 +166,13 @@ public sealed class Session
     public bool EndFromActivity { get; set; }    // no shutdown or crash on record; End = the last line any log wrote (a lower bound)
     public string? District { get; set; }
     public string? Quest { get; set; }
+    // From the save the game writes into every crash report (attch\metadata.9.json, 0.8.3): the quest step V was on,
+    // readable ("Send in the Clowns - Meet Ozob"), and whether V was in a vehicle (the telemetry's Streaming/MountState).
+    public string? QuestStep { get; set; }        // the game's own path, e.g. "quests/minor_quest/mq035_ozob/mq035_ozob/02_meet_ozob"
+    public string? QuestName { get; set; }
+    public bool? Mounted { get; set; }
+    // The signature of a repeating fault with nothing logged: the page offers Find it for it (Clues.SayFindIt)
+    public string? FindItPush { get; set; }
     public List<Evidence> Evidence { get; set; } = new();
     public List<Suspect> Suspects { get; set; } = new();
     public Dictionary<string, string> SettingsAtCrash { get; set; } = new();
@@ -203,6 +210,7 @@ public sealed class Session
     [JsonIgnore] public DateTime? CrashTime { get; set; }
     [JsonIgnore] public string? EngineMessage { get; set; }
     [JsonIgnore] public string? CrashFile { get; set; }
+    [JsonIgnore] public bool NothingNamed { get; set; }   // no log, no driver and no mod's code named anything for this crash
 }
 
 // Something that looked like a lead and was eliminated because it also happens in sessions that end cleanly.
@@ -275,6 +283,8 @@ public sealed class ModRow
     public string? Source { get; set; }      // "mod.io" for the game's own mod menu; null for everything a mod manager or the game folder holds
     public string? ModioId { get; set; }
     public List<ModFlag> Flags { get; set; } = new();
+    // the words of its name and file names (Clues.WordsOf), for "what were you doing" on the page; null in a saved copy
+    public string? Words { get; set; }
     [JsonIgnore] public string Folder { get; set; } = "";
     [JsonIgnore] public List<string> Files { get; set; } = new();
 }

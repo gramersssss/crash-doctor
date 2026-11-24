@@ -21,6 +21,8 @@ public sealed class CrashReport
     public string? Screenshot { get; set; }       // the frame the game was showing when it died
     public DumpInfo? Dump { get; set; }           // the minidump: which instruction actually faulted
     public string? GamePatch { get; set; }        // the engine's own "Game/Patch" value, e.g. "2.31"
+    public string? QuestEntry { get; set; }       // the save's trackedQuestEntry: the quest step V was on (metadata.9.json)
+    public bool? Mounted { get; set; }            // the telemetry's Streaming/MountState: "Mounted" = in a vehicle
 
     public double VramRatio => VramTotalMB > 0 ? (double)VramUsedMB / VramTotalMB : 0;
     public bool VramKnown => VramTotalMB > 0 && VramUsedMB > 0;
@@ -45,6 +47,7 @@ public static class CrashReports
             var r = new CrashReport { At = at, Dir = dir };
             try { ReadStack(r); } catch { }
             try { ReadTelemetry(r); } catch { }
+            try { ReadSaveMetadata(r); } catch { }
             try { var shot = Path.Combine(dir, "attch", "screenshot.png"); if (File.Exists(shot)) r.Screenshot = shot; } catch { }
             try { var dmp = Path.Combine(dir, "Cyberpunk2077.dmp"); if (File.Exists(dmp)) r.Dump = MiniDump.Read(dmp); } catch { }
             list.Add(r);
@@ -81,6 +84,24 @@ public static class CrashReports
         r.EngineOom = string.Equals(Str(txt, "Engine/OOM"), "true", StringComparison.OrdinalIgnoreCase);
         r.Position = Str(txt, "Streaming/LastObserverPosition");
         r.GamePatch = Str(txt, "Game/Patch");
+        var mount = Str(txt, "Streaming/MountState");
+        if (mount != null) r.Mounted = mount.Equals("Mounted", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // The game saves into every crash report (attch\sav.dat + metadata.9.json, the save's own description). Only the
+    // quest step is read, by name wherever it sits: the file's layout is the game's, not ours, and has changed before.
+    static void ReadSaveMetadata(CrashReport r)
+    {
+        var attch = Path.Combine(r.Dir, "attch");
+        if (!Directory.Exists(attch)) return;
+        var f = Directory.EnumerateFiles(attch, "metadata.*.json").OrderByDescending(x => x).FirstOrDefault();
+        if (f == null || new FileInfo(f).Length > 4_000_000) return;
+        var txt = Files.ReadAllTextShared(f);
+        var m = Regex.Match(txt, @"""trackedQuestEntry""\s*:\s*""((?:[^""\\]|\\.)*)""");
+        if (!m.Success) return;
+        string v; try { v = Regex.Unescape(m.Groups[1].Value); } catch { v = m.Groups[1].Value; }
+        v = v.Replace('\\', '/').Trim();
+        if (v.Length > 0) r.QuestEntry = v;
     }
 
     static string? Str(string txt, string key)

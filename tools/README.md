@@ -314,3 +314,23 @@ Builds a Vortex install whose mods need each other (an AMM with two add-ons, a r
 followed by the usual `--json` scan): the links read, a pin and what it keeps on, rounds that keep groups whole, a round
 redrawn when a pin arrives before it is under way, the "AMM off, add-ons on" warning and "continue with my current
 setup", and no Find it names in a `--no-mods` report.
+
+## make-quest-fixture.py (0.8.3)
+
+    python tools/make-quest-fixture.py C:\temp\fixtures [<folder with a crash report's Cyberpunk2077.dmp>]
+
+BarnieSandlers69's case (Nexus bug 1176386): five crashes in the game's own code with nothing logged, all at Send in
+the Clowns (mq035, meeting Ozob) with V in a car. Builds `quest` from the small sample in `tools\fixtures\quest`
+(stack text, the telemetry lines that are read, a cut-down metadata.9.json) and a Vortex install that includes React
+To Horn, Night City Living Streets and Evil Clown. No dump is committed: pass the folder of a real crash report and
+every report gets that dump, so the five share one fault and the verdict reads "All 5 crashes happened at the same
+quest step: Send in the Clowns - Meet Ozob. Each time, V was in a vehicle.", lists Evil Clown to check first and
+pushes Find it. Without a dump the crashes cannot be grouped by fault and it says "5 of your crashes happened at the
+same quest step" instead, with no Find it push (Find it needs a fault to hunt).
+
+## make-quest-names.py (0.8.3)
+
+    python tools/make-quest-names.py ..\job-tracker\data\jobs-2.5.json
+
+Writes `knowledge\quests\quests.json` (quest path -> English name, 379 quests of game 2.5, from the Job Tracker's
+table, which was generated from the game's journal) plus the few hand-added keywords in the script.

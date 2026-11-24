@@ -32,6 +32,29 @@
     "many": "Dokładnie ten błąd ({fault} w buildzie gry {build}) wystąpił {n} razy między {from} a {to} – to jeden powtarzający się problem, a nie {n} niezwiązanych ze sobą awarii.",
     "other": "Dokładnie ten błąd ({fault} w buildzie gry {build}) wystąpił {n} razy między {from} a {to} – to jeden powtarzający się problem, a nie {n} niezwiązanych ze sobą awarii."
   },
+  "verdict.sameStepAll": {
+    "one": "Wszystkie awarie ({n}) wystąpiły na tym samym etapie zadania: {step}.",
+    "few": "Wszystkie awarie ({n}) wystąpiły na tym samym etapie zadania: {step}.",
+    "many": "Wszystkie awarie ({n}) wystąpiły na tym samym etapie zadania: {step}.",
+    "other": "Wszystkie awarie ({n}) wystąpiły na tym samym etapie zadania: {step}."
+  },
+  "verdict.sameStepSome": {
+    "one": "Z tych awarii {n} z {total} wystąpiły na tym samym etapie zadania: {step}.",
+    "few": "Z tych awarii {n} z {total} wystąpiły na tym samym etapie zadania: {step}.",
+    "many": "Z tych awarii {n} z {total} wystąpiły na tym samym etapie zadania: {step}.",
+    "other": "Z tych awarii {n} z {total} wystąpiły na tym samym etapie zadania: {step}."
+  },
+  "verdict.sameStepN": {
+    "one": "Awarie na tym samym etapie zadania ({n}): {step}.",
+    "few": "Awarie na tym samym etapie zadania ({n}): {step}.",
+    "many": "Awarie na tym samym etapie zadania ({n}): {step}.",
+    "other": "Awarie na tym samym etapie zadania ({n}): {step}."
+  },
+  "verdict.sameStepVehicle": "Za każdym razem V był(a) w pojeździe.",
+  "verdict.sameStepMods": "Sprawdź je najpierw - ich nazwa lub pliki wspominają to zadanie ({words}): {mods}. To trop z nazwy, a nie dowód.",
+  "verdict.sameStepNoMods": "Żaden włączony mod nie wspomina tego zadania w nazwie ani w plikach ({words}).",
+  "verdict.findItPush": "Nic nie zostało zapisane w logach, więc żaden log nie wskaże przyczyny - ale awaria wraca, a awaria, którą można wywołać ponownie, to dokładnie to, do czego służy „Znajdź przyczynę“.",
+  "suspect.questWord": "Jego nazwa lub pliki wspominają „{word}“, a awarie wciąż występują na etapie {step}. Trop z nazwy, a nie dowód.",
   "verdict.ruledOutAll": {
     "one": "{mods} wyglądał na trop i został wykluczony: to samo dzieje się w sesjach, które kończą się normalnie. Nic innego się nie wyróżnia, więc na razie ta awaria nie ma wskazanej przyczyny.",
     "few": "{mods} wyglądały na tropy i zostały wykluczone: to samo dzieje się w sesjach, które kończą się normalnie. Nic innego się nie wyróżnia, więc na razie ta awaria nie ma wskazanej przyczyny.",
@@ -1076,6 +1099,22 @@
   "ui.dx.noSuspect": "Żaden pojedynczy mod się nie wyróżnia. Stałe problemy znajdziesz na stronie „Kondycja”.",
   "ui.dx.ruledOut": "Wykluczone",
   "ui.dx.openAcr": "Otwórz raport Advanced Crash Reporter",
+  "ui.dx.inVehicle": "w pojeździe",
+  "ui.dx.fiPush.title": "„Znajdź przyczynę“ powstało dla takiej awarii",
+  "ui.dx.fiPush.text": {
+    "one": "Ten błąd wystąpił bez żadnego wpisu w logach (razy: {n}). „Znajdź przyczynę“ powie ci, którą połowę modów wyłączyć; wracasz w to samo miejsce i próbujesz ponownie, a każda runda dzieli listę na pół, aż zostanie jeden mod. Samo nigdy niczego nie wyłącza.",
+    "few": "Ten błąd wystąpił bez żadnego wpisu w logach (razy: {n}). „Znajdź przyczynę“ powie ci, którą połowę modów wyłączyć; wracasz w to samo miejsce i próbujesz ponownie, a każda runda dzieli listę na pół, aż zostanie jeden mod. Samo nigdy niczego nie wyłącza.",
+    "many": "Ten błąd wystąpił bez żadnego wpisu w logach (razy: {n}). „Znajdź przyczynę“ powie ci, którą połowę modów wyłączyć; wracasz w to samo miejsce i próbujesz ponownie, a każda runda dzieli listę na pół, aż zostanie jeden mod. Samo nigdy niczego nie wyłącza.",
+    "other": "Ten błąd wystąpił bez żadnego wpisu w logach (razy: {n}). „Znajdź przyczynę“ powie ci, którą połowę modów wyłączyć; wracasz w to samo miejsce i próbujesz ponownie, a każda runda dzieli listę na pół, aż zostanie jeden mod. Samo nigdy niczego nie wyłącza."
+  },
+  "ui.dx.fiPush.start": "Uruchom „Znajdź przyczynę“ dla tej awarii",
+  "ui.dx.fiPush.open": "Otwórz „Znajdź przyczynę“",
+  "ui.dx.trigger.title": "Co robiłeś(-aś), gdy gra się wysypała?",
+  "ui.dx.trigger.placeholder": "po angielsku, np. honk, door",
+  "ui.dx.trigger.hint": "Mody, które reagują na {thing}: {mods}",
+  "ui.dx.trigger.none": "Żaden włączony mod nie wspomina {thing} w nazwie ani w nazwach plików.",
+  "ui.dx.trigger.note": "Wskazówka z nazw modów i plików, a nie werdykt. Rozumie angielskie słowa (horn, door, phone...).",
+  "ui.dx.trigger.nothing": "Na razie nie ma czego dopasować. Najlepiej działają proste angielskie słowa: horn, door, phone, elevator, car, sleep.",
   "ui.trace.title": "Przebieg sesji · jak zakończyła się każda sesja gry",
   "ui.trace.earlier": {
     "one": "+{n} wcześniejsza",
@@ -1509,6 +1548,7 @@
   "ui.report.aiHelp": "<b>Kopiuj dla AI</b> buduje z tych samych dowodów pytanie, które możesz wkleić do Claude, ChatGPT lub dowolnego asystenta, z którego już korzystasz. Crash Doctor zbiera rzeczy, których żaden chatbot sam nie zobaczy (instrukcję, na której wystąpił błąd, pamięć wideo w chwili awarii i to, co sesje zakończone normalnie już wykluczyły), więc przekazanie ich jest warte znacznie więcej niż opisywanie awarii z pamięci. Prosi też asystenta, żeby nie wymyślał nazw modów. Crash Doctor nigdzie niczego nie wysyła; tylko umieszcza tekst w twoim schowku.",
   "ui.report.htmlHelp": "<b>Zapisz pełny raport jako HTML</b> tworzy jeden samodzielny plik (każda sesja, każda awaria, cała lista z kondycji), który otwiera się w dowolnej przeglądarce. Gdy okno nie jest po angielsku, plik zawiera też angielską kopię, jedno kliknięcie dalej. Większość stron z pomocą nie pozwala dołączyć pliku, więc przydaje się tam, gdzie to możliwe, do zgłoszenia błędu Crash Doctor albo jako twój własny zapis „przed i po”, gdy zmieniasz ustawienie lub wyłączasz moda.",
   "ui.report.privacy": "Żaden z nich nie zawiera danych osobowych poza ścieżką do gry i sprzętem, a ścieżki folderów twojego konta Windows są najpierw zastępowane.",
+  "ui.report.outside": "Crash Doctor to osobny program. Czyta logi i raporty o awariach, które zostawiają gra i twoje mody, i nigdy nie ładuje się do gry, więc nie może spowodować awarii ani spowolnić gry.",
   "ui.report.copy": "Kopiuj podsumowanie",
   "ui.report.copyAi": "Kopiuj dla AI",
   "ui.report.save": "Zapisz pełny raport jako HTML",
@@ -1518,6 +1558,8 @@
   "ui.noClipboard": "Brak dostępu do schowka. Zaznacz tekst poniżej i skopiuj go.",
   "ui.selectCopy": "Zaznacz tekst i skopiuj go.",
   "ui.sum.head": "Raport Crash Doctor {v} — {when}",
+  "ui.sum.outside": "(Crash Doctor działa poza grą i nigdy się do niej nie ładuje.)",
+  "ui.sum.doing": "Co robiłem(-am):",
   "ui.sum.driver": "sterownik {v}",
   "ui.sum.frameworks": "frameworki: {list}",
   "ui.sum.latest": "OSTATNIA AWARIA",

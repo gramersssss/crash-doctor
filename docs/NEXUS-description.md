@@ -15,6 +15,10 @@ Refreshed for 0.8.2 (11 Nov 2026): version line, the three things it can change 
 Mod Organizer 2, mod.io, Advanced Crash Reporter, 19 languages, Clear history, the save repair, Find it's groups,
 Always on and your own links, and the update check (on by default, once per start).
 
+Draft for 0.8.3 (23 Nov 2026, not live yet): "It runs outside the game" paragraph (after BarnieSandlers69's bug
+report, where the first question was whether Crash Doctor itself could be the cause), and the quest step, Find it and
+"what were you doing" lines under Main features.
+
 ---
 
 ## 1. Form fields
@@ -63,6 +67,10 @@ them back returns them. Crash Doctor never enables, disables or deletes a mod. N
 exception: the update check. Each time Crash Doctor starts it fetches one small version file, and it sends nothing
 about you or your install. It is on by default; switch it off under Settings > Updates and nothing is sent anywhere.
 
+**It runs outside the game.** Crash Doctor is a separate program that you start yourself. It never loads into
+Cyberpunk 2077 - no plugin, no script, nothing in the game's memory - so it cannot cause a crash, slow the game down
+or show up in a crash report. It only reads the files the game and your mods leave behind.
+
 **What it has never seen:** an AMD or Intel card, a GOG or Epic install, a real Mod Organizer 2 install (it reads MO2
 directly, but has only been tested against a test install built to look like one), a hand-installed setup, REDmod
 deployment, or a card bigger than 8 GB. Mods from the game's own mod menu (mod.io) are listed too, but that is checked
@@ -99,6 +107,13 @@ function the game crashed in and whose code was running there.
 **Thirty crashes sorted into the few problems they really are.** Crashes are grouped by that fault address, keyed to
 the game build they happened on. "This exact fault has happened 14 times between 16 Aug and 6 Sep" is a completely
 different conversation from "the game crashes sometimes".
+
+**Where you were in the story.** Every crash report the game writes carries a copy of your save. When the same
+crash keeps happening at one quest step, Crash Doctor says so ("All 5 crashes happened at the same quest step: Send in
+the Clowns - Meet Ozob"), says whether V was in a vehicle, and lists the mods whose names or files mention that quest
+as the ones to check first - a lead from a name, never a verdict. When nothing was logged at all, it points you to
+Find it, which is made for a crash you can bring back. You can also type what you were doing (honking, opening a
+door, a phone call) and it shows which mods' names mention that, as a hint.
 
 **Things ruled out, with the reason shown.** If a mod's errors also appear in sessions that ended perfectly normally,
 it is noise, and Crash Doctor says so and demotes it instead of blaming it. It will not draw that conclusion at all
@@ -236,6 +251,8 @@ saved report.
 
 [b]It changes nothing unless you ask.[/b] Scanning only reads. Crash Doctor changes something in exactly three cases, each only because you clicked and confirmed: applying a reviewed fix to a specific mod file (none ships yet; a fix is added only with that mod author's permission), applying a graphics profile, and repairing a save. A fix or a profile backs up the original first and one click puts it back; a save repair writes a new save beside the old one, never changes the original, and Undo removes the copy. Profiles touch graphics and display settings only, never controls, audio or key bindings. Clear old logs moves the game's logs into Crash Doctor's own folder, deletes nothing, and Put them back returns them. Crash Doctor never enables, disables or deletes a mod. Nothing leaves your PC, with one exception: the update check. Each time Crash Doctor starts it fetches one small version file, and it sends nothing about you or your install. It is on by default; switch it off under Settings > Updates and nothing is sent anywhere.
 
+[b]It runs outside the game.[/b] Crash Doctor is a separate program that you start yourself. It never loads into Cyberpunk 2077 - no plugin, no script, nothing in the game's memory - so it cannot cause a crash, slow the game down or show up in a crash report. It only reads the files the game and your mods leave behind.
+
 [b]What it has never seen:[/b] an AMD or Intel card, a GOG or Epic install, a real Mod Organizer 2 install (it reads MO2 directly, but has only been tested against a test install built to look like one), a hand-installed setup, REDmod deployment, or a card bigger than 8 GB. Mods from the game's own mod menu (mod.io) are listed too, but that is checked against one real mod so far. The evidence it reads is the same everywhere, so most of it should simply work, but "should" is doing real work in that sentence. If you have one of those, your report is the one I most want to see.
 
 [size=4][b]Installation instructions[/b][/size]
@@ -253,6 +270,7 @@ Then press [b]Scan now[/b]. If you want video memory recorded while you play, le
 [list]
 [*][b]The fault, not a guess.[/b] Every crash report the game saves contains a minidump. Crash Doctor reads the faulting instruction, the exception code, the loaded modules and the video memory in use, and puts a name on the crash: [font=Courier New]Cyberpunk2077.exe+0x2A41E06[/font]. With Advanced Crash Reporter installed it also reads its reports, which add the function the game crashed in and whose code was running there.
 [*][b]Thirty crashes sorted into the few problems they really are.[/b] Crashes are grouped by that fault address, keyed to the game build they happened on. "This exact fault has happened 14 times between 16 Aug and 6 Sep" is a completely different conversation from "the game crashes sometimes".
+[*][b]Where you were in the story.[/b] Every crash report the game writes carries a copy of your save. When the same crash keeps happening at one quest step, Crash Doctor says so ("All 5 crashes happened at the same quest step: Send in the Clowns - Meet Ozob"), says whether V was in a vehicle, and lists the mods whose names or files mention that quest as the ones to check first - a lead from a name, never a verdict. When nothing was logged at all, it points you to Find it, which is made for a crash you can bring back. You can also type what you were doing (honking, opening a door, a phone call) and it shows which mods' names mention that, as a hint.
 [*][b]Things ruled out, with the reason shown.[/b] If a mod's errors also appear in sessions that ended perfectly normally, it is noise, and Crash Doctor says so and demotes it instead of blaming it. It will not draw that conclusion at all until it has at least two clean sessions to compare against.
 [*][b]The video memory number nobody else shows you.[/b] Used and total, at the instant of the crash, straight out of the crash report. "8129 of 8006 MB in use, past what the card physically holds" ends an argument that otherwise runs for days.
 [*][b]Video memory recorded while you play.[/b] The game only writes that number into crash reports, so a session that did not crash leaves nothing. While the Crash Doctor window is open it reads the same Windows GPU counters Task Manager uses, on NVIDIA, AMD and Intel cards alike, every 5 seconds, and shows each session's peak, median and minutes above 90 % with a curve of the whole session. That is how you find out whether High textures were actually safe. Nothing runs after the window is closed, and when the game closes the scan runs again by itself.

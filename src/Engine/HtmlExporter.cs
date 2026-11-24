@@ -38,6 +38,8 @@ public static class HtmlExporter
     {
         var clone = JsonSerializer.Deserialize<Report>(Scanner.ToJson(r), Scanner.Json) ?? r;
         var removed = new List<string>();
+        // the words behind "what were you doing" are for the live window only (the saved page hides that box)
+        foreach (var m in clone.ModsList) m.Words = null;
 
         var shots = clone.Sessions.Count(s => s.Screenshot != null);
         foreach (var s in clone.Sessions) s.Screenshot = null;

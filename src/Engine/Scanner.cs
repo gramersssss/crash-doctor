@@ -57,6 +57,8 @@ public static class Scanner
             r.NewCrashes = r.Sessions.Where(s => s.EndKind is not (EndKind.Clean or EndKind.Running) && s.Start > seenUntil.Value)
                                      .OrderByDescending(s => s.Start).Select(s => s.Id).ToList();
         r.ModsList = d.Mods.Mods.OrderBy(m => m.Name).Select(m => Flagged(d, m, r)).ToList();
+        // the words of each mod's name and files, for "what were you doing when it crashed" on the page (Clues.cs)
+        foreach (var m in r.ModsList) m.Words = m.Status == "enabled" ? string.Join(" ", Clues.WordsOf(m)) : null;
         Mark("mod flags");
         r.Knowledge = Engine.Knowledge.Look(r);
         Mark("knowledge");

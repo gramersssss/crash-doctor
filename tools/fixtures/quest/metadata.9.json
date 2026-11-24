@@ -1,0 +1,14 @@
+{
+    "RootType": "saveMetadataContainer",
+    "Data": {
+        "metadata": {
+            "trackedQuestEntry": "quests/minor_quest/mq035_ozob/mq035_ozob/02_meet_ozob",
+            "trackedQuest": "LocKey#10473",
+            "mainQuest": "LocKey#8554",
+            "locationName": "LocKey#10966",
+            "playerPosition": { "X": -707.49, "Y": 944.26, "Z": 12.29 },
+            "lifePath": "Nomad",
+            "buildPatch": "2.5"
+        }
+    }
+}

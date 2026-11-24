@@ -26,6 +26,20 @@
   "verdict.repeatFaultBuild": {
     "other": "這個完全相同的錯誤（遊戲版本 {build} 上的 {fault}）在 {from} 到 {to} 之間發生了 {n} 次——這是同一個反覆出現的問題，而不是 {n} 次互不相關的當機。"
   },
+  "verdict.sameStepAll": {
+    "other": "所有當機（{n} 次）都發生在同一個任務步驟：{step}。"
+  },
+  "verdict.sameStepSome": {
+    "other": "這些當機中有 {n} 次（共 {total} 次）發生在同一個任務步驟：{step}。"
+  },
+  "verdict.sameStepN": {
+    "other": "發生在同一個任務步驟的當機（{n} 次）：{step}。"
+  },
+  "verdict.sameStepVehicle": "每一次，V 都在載具裡。",
+  "verdict.sameStepMods": "先檢查這些——它們的名稱或檔案提到了這個任務（{words}）：{mods}。這只是來自名稱的線索，不是證據。",
+  "verdict.sameStepNoMods": "沒有任何已啟用模組的名稱或檔案提到這個任務（{words}）。",
+  "verdict.findItPush": "日誌裡什麼都沒記下，所以沒有日誌能指出原因——但它一再出現，而能再次觸發的當機正是「找出它」最擅長的情況。",
+  "suspect.questWord": "它的名稱或檔案提到「{word}」，而當機一直發生在 {step}。這只是來自名稱的線索，不是證據。",
   "verdict.ruledOutAll": {
     "other": "{mods} 看起來像是線索，但已被排除：在正常結束的遊玩階段中也會發生同樣的情況。沒有其他突出的地方，所以這次當機目前還沒有可指名的原因。"
   },
@@ -797,6 +811,19 @@
   "ui.dx.noSuspect": "沒有特別突出的單一模組。長期存在的問題請見「健康狀態」。",
   "ui.dx.ruledOut": "已排除",
   "ui.dx.openAcr": "開啟 Advanced Crash Reporter 的報告",
+  "ui.dx.inVehicle": "在載具中",
+  "ui.dx.fiPush.title": "「找出它」正是為這種當機準備的",
+  "ui.dx.fiPush.text": {
+    "other": "這個故障發生時日誌裡什麼都沒有（{n} 次）。「找出它」會告訴你關掉哪一半模組；你回到同一個地方再試一次，每一輪名單減半，直到只剩一個模組。它自己從不關閉任何東西。"
+  },
+  "ui.dx.fiPush.start": "為這次當機開始「找出它」",
+  "ui.dx.fiPush.open": "開啟「找出它」",
+  "ui.dx.trigger.title": "當機時你在做什麼？",
+  "ui.dx.trigger.placeholder": "用英文：例如 honk、door",
+  "ui.dx.trigger.hint": "會對 {thing} 作出反應的模組：{mods}",
+  "ui.dx.trigger.none": "沒有任何已啟用模組的名稱或檔名提到 {thing}。",
+  "ui.dx.trigger.note": "這是來自模組名稱與檔名的提示，不是結論。它能理解英文單字（horn、door、phone……）。",
+  "ui.dx.trigger.nothing": "還沒有可比對的內容。簡單的英文單字效果最好：horn、door、phone、elevator、car、sleep。",
   "ui.trace.title": "遊玩階段軌跡 · 每次遊玩是如何結束的",
   "ui.trace.earlier": {
     "other": "+{n} 個更早的"
@@ -1143,6 +1170,7 @@
   "ui.report.aiHelp": "<b>複製給 AI</b>會把同樣的證據整理成一個問題，讓你貼到 Claude、ChatGPT 或任何你已經在用的助理中。Crash Doctor 會收集聊天機器人自己看不到的資訊（出錯的指令、當機那一刻的顯示記憶體，以及正常結束的遊玩階段已經排除了哪些東西），所以把這些交給它，遠比憑記憶描述當機有用得多。它也會要求助理不要捏造模組名稱。Crash Doctor 不會把任何東西傳送到任何地方；它只會把文字放到你的剪貼簿。",
   "ui.report.htmlHelp": "<b>將完整報告儲存為 HTML</b>會寫出一個獨立的檔案（包含每個遊玩階段、每次當機、完整的健康狀態清單），可以用任何瀏覽器開啟。當視窗語言不是英文時，檔案也會附上一份英文版本，按一下即可切換。大多數求助頁面不允許附加檔案，所以它適合用在允許附檔的地方、回報 Crash Doctor 的錯誤，或在你變更設定或關閉某個模組時，作為自己前後對照的紀錄。",
   "ui.report.privacy": "除了你的遊戲路徑和硬體之外，這些內容都不包含任何個人資料，而且你 Windows 帳號下的資料夾路徑會先被替換掉。",
+  "ui.report.outside": "Crash Doctor 是獨立於遊戲之外的程式。它只讀取遊戲與模組留下的日誌和當機報告，從不載入遊戲，因此不會造成當機，也不會拖慢遊戲。",
   "ui.report.copy": "複製摘要",
   "ui.report.copyAi": "複製給 AI",
   "ui.report.save": "將完整報告儲存為 HTML",
@@ -1152,6 +1180,8 @@
   "ui.noClipboard": "無法存取剪貼簿。請選取下方的文字並複製。",
   "ui.selectCopy": "請選取文字並複製。",
   "ui.sum.head": "Crash Doctor {v} 報告——{when}",
+  "ui.sum.outside": "（Crash Doctor 在遊戲外執行，從不載入遊戲。）",
+  "ui.sum.doing": "我當時在做：",
   "ui.sum.driver": "驅動程式 {v}",
   "ui.sum.frameworks": "框架：{list}",
   "ui.sum.latest": "最近一次當機",
