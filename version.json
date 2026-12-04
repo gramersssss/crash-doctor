@@ -1,5 +1,5 @@
 {
-  "version": "0.8.2",
+  "version": "0.8.3",
   "url": "https://www.nexusmods.com/cyberpunk2077/mods/33934",
-  "notes": "0.8.2: repairs saves hit by the Mox Gorilla Arms bug (as a new save, the original stays as it was, Undo removes it), Find it keeps mods that need each other together (Always on, your own links), and the update check is on by default. Also on GitHub: https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.2"
+  "notes": "0.8.3: Find it can hunt only the mods installed or updated recently, repeating crashes name their quest step (and whether V was in a vehicle), a \"what were you doing\" box that names matching mods, and Back to latest crash on Diagnosis. Also on GitHub: https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.3"
 }
