@@ -109,6 +109,9 @@ h2{font-family:var(--display);font-stretch:semi-condensed;font-weight:600;font-s
 .btn:hover{border-color:var(--line-strong);background:var(--sunk)}
 .btn.primary{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
 .btn.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.dxhead{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}
+.dxhead .eyebrow{margin:0}
+.dxhead .btn{padding:4px 11px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -545,7 +548,7 @@ button.mark:hover{filter:brightness(.94)}
 
 <div class="frame">
   <nav class="rail" aria-label="Sections">
-    <button class="on" data-view="dx" onclick="go('dx')"><span data-i18n="ui.nav.dx">Diagnosis</span></button>
+    <button class="on" data-view="dx" onclick="if(CURRENT_SESSION&&document.getElementById('v-dx').classList.contains('on')) dxBack(); else go('dx')"><span data-i18n="ui.nav.dx">Diagnosis</span></button>
     <button data-view="sessions" onclick="go('sessions')"><span data-i18n="ui.nav.sessions">Sessions</span> <span class="n" id="n-sessions">0</span></button>
     <button data-view="health" onclick="go('health')"><span data-i18n="ui.nav.health">Health</span> <span class="n" id="n-health">0</span></button>
     <button data-view="mods" onclick="go('mods')"><span data-i18n="ui.nav.mods">Mods</span> <span class="n" id="n-mods">0</span></button>
@@ -564,7 +567,7 @@ button.mark:hover{filter:brightness(.94)}
     <div id="play"></div>
     <!-- DIAGNOSIS -->
     <section class="view on" id="v-dx">
-      <p class="eyebrow" data-i18n="ui.dx.eyebrow">Diagnosis · latest crash</p>
+      <div class="dxhead"><p class="eyebrow" id="dx-eyebrow">Diagnosis · latest crash</p><button class="btn primary" id="dx-back" style="display:none" onclick="dxBack()"></button></div>
       <div id="dx-empty" style="display:none"></div>
       <div class="dx fade" id="dx-body">
         <div>
@@ -857,9 +860,24 @@ function load(r,keepView){
   var shown=keepView&&CURRENT_SESSION?r.sessions.filter(function(x){return x.id===CURRENT_SESSION;})[0]:null;
   renderNewCrashes(r); renderUpdate(r); renderSaveFix(r);
   if(shown){ var save=r.latest; r.latest=shown; renderDx(r); r.latest=save; } else { CURRENT_SESSION=null; renderDx(r); }
+  dxHead();
   renderKnowledge(r); renderTrace(r); watchTrace(); if(!FI_WAIT){ FI_MSG=null; FI_JUST=null; } renderBisect(r); fiSettle(r); renderSessions(r); renderHealth(r); renderMods(); renderReq(r); renderSettings(r); renderReport(r);
 }
 var CURRENT_SESSION=null;
+// Diagnosis heading: says when it shows a crash picked from Sessions or the trace rather than the newest one, with a
+// way back. "Newest" is r.latest, or the newest crash when that one looks settled (the panel that replaces it).
+function dxHome(){ var r=REPORT, h=r&&(r.latest||r.latestSettled); return h?h.id:null; }
+function dxHead(){
+  var r=REPORT, cur=CURRENT_SESSION&&r?r.sessions.filter(function(x){return x.id===CURRENT_SESSION;})[0]:null;
+  var other=!!cur&&cur.id!==dxHome(), eb=document.getElementById('dx-eyebrow'), b=document.getElementById('dx-back');
+  eb.textContent=other
+    ? (cur.endKind==='clean'||cur.endKind==='running'
+        ? t('ui.dx.eyebrowSession',{date:fmtDate(cur.start)},'Diagnosis · session of {date}')
+        : t('ui.dx.eyebrowOlder',{date:fmtDate(cur.start)},'Diagnosis · older crash ({date})'))
+    : t('ui.dx.eyebrow',null,'Diagnosis · latest crash');
+  b.textContent=t('ui.dx.backLatest',null,'Back to latest crash'); b.style.display=other?'':'none';
+}
+function dxBack(){ CURRENT_SESSION=null; if(REPORT) renderDx(REPORT); dxHead(); go('dx'); document.querySelector('.main').scrollTop=0; }
 
 // What has happened since a crash, worked out on every scan (Settle.cs): the verdict below it is about that night.
 function sinceNote(s){
@@ -1167,7 +1185,7 @@ function renderSessions(r){
     el.appendChild(d);
   });
 }
-function showSession(id){ var s=REPORT.sessions.filter(function(x){return x.id===id;})[0]; if(!s) return; CURRENT_SESSION=id; var save=REPORT.latest; REPORT.latest=s; renderDx(REPORT); REPORT.latest=save; go('dx'); document.querySelector('.main').scrollTop=0; }
+function showSession(id){ var s=REPORT.sessions.filter(function(x){return x.id===id;})[0]; if(!s) return; CURRENT_SESSION=id; var save=REPORT.latest; REPORT.latest=s; renderDx(REPORT); REPORT.latest=save; dxHead(); go('dx'); document.querySelector('.main').scrollTop=0; }
 
 function renderBisect(r){
   var host=document.getElementById("bisect-body"); if(!host) return;
