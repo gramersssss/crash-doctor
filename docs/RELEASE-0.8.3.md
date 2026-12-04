@@ -1,8 +1,8 @@
 # Crash Doctor 0.8.3 - release texts
 
 Approved by Gary 3 Dec 2026 after testing 0.8.3-test3 (commit 1ee85ac): C1-C5, R1-R4 (R4 optional, skipped) and B1-B4
-passed. B3: "Scan now" keeps showing the crash you picked rather than jumping back to the latest; Gary OK'd that, so it
-stays.
+passed. B3: "Scan now" goes back to the LATEST crash (it does not keep the older crash you picked); Gary OK'd that, so
+it stays.
 
 Zip: `dist\CrashDoctor-0.8.3-manual.zip` - 61,976,834 bytes (59.1 MB), MD5 FC8ECCC79C17AA54FCC6AFCFBE4A825A,
 SHA-256 F7FD9567B9467EE11F0EEB71107BD717C810206EC40975A6BD1ED24A3C627507
