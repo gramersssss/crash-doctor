@@ -15,9 +15,10 @@ Refreshed for 0.8.2 (11 Nov 2026): version line, the three things it can change 
 Mod Organizer 2, mod.io, Advanced Crash Reporter, 19 languages, Clear history, the save repair, Find it's groups,
 Always on and your own links, and the update check (on by default, once per start).
 
-Draft for 0.8.3 (23 Nov 2026, not live yet): "It runs outside the game" paragraph (after BarnieSandlers69's bug
-report, where the first question was whether Crash Doctor itself could be the cause), and the quest step, Find it and
-"what were you doing" lines under Main features.
+Refreshed for 0.8.3 (3 Dec 2026): "It runs outside the game" paragraph (after BarnieSandlers69's bug report, where
+the first question was whether Crash Doctor itself could be the cause), the quest step, Find it and "what were you
+doing" lines under Main features, Find it's "Which mods to test" (only the recently installed or updated, asked for
+by hunthippie), version 0.8.3 and the GitHub link to v0.8.3.
 
 ---
 
@@ -29,7 +30,7 @@ report, where the first question was whether Crash Doctor itself could be the ca
 | Category | Utilities |
 | Tagline | Reads your crash dumps and mod logs, and tells you what actually happened. |
 | Short description (approved 14 Sep, 310 chars) | Find out why your modded Cyberpunk 2077 crashed. Crash Doctor reads the crash reports and mod logs already on your PC, groups repeat crashes together, rules out mods that also act up when the game runs fine, and shows how full your graphics card was. It can also save crash logs and graphics settings profiles. |
-| Version | 0.8.2 |
+| Version | 0.8.3 |
 | Tags | Utilities, Modders Resources, Bug Fix, Performance, Debug |
 | Requirements | Windows 10/11 64-bit. Microsoft WebView2 runtime (already present on up-to-date Windows 11). No .NET install needed. Optional: Advanced Crash Reporter (34403), read when installed. |
 | Permissions | Reads by default. Changes a mod file or the game's graphics settings, or writes a repaired copy of a save, only when you click and confirm; always backed up or kept, and undoable. |
@@ -80,7 +81,7 @@ against one real mod so far. The evidence it reads is the same everywhere, so mo
 ### Installation instructions
 
 **Install.** Unzip anywhere and run `CrashDoctor.exe`. It is not a mod; it does not go in the game
-folder unless you want it to. The same zip is on GitHub: github.com/gramersssss/crash-doctor/releases/tag/v0.8.2
+folder unless you want it to. The same zip is on GitHub: github.com/gramersssss/crash-doctor/releases/tag/v0.8.3
 
 **There is no Vortex package**, on purpose. Crash Doctor is not a mod and does not belong in the game folder. If you
 want a launch button in Vortex, add `CrashDoctor.exe` to its dashboard as a tool. With Mod Organizer 2 you do not need
@@ -162,9 +163,12 @@ worth hunting, tells you which half of your mod list to switch off, and then *ve
 before it will accept the result. It switches a mod off together with every mod that needs it (from Vortex rules,
 redscript imports, Cyber Engine Tweaks mods and files inside another mod's folder), so the game can still start. Mods
 you mark **Always on** are never switched off, nor anything they need, and you can add your own "this mod needs that
-one" links. It never enables or disables anything itself. And "it didn't crash" only counts when the run lasted
-meaningfully longer than that fault's own typical time-to-crash, a threshold it computes from your history and shows
-you, so you can judge it yourself.
+one" links. When the trouble started right after an install or an update, you can hunt only the mods installed or
+updated since your last good session, or in the last 1, 3, 7 or 14 days; its first round switches all of them off
+together, so if the crash comes back anyway you know it is not one of them and can widen the hunt to every mod. It
+never enables or disables anything itself. And "it didn't crash" only counts when the run lasted meaningfully longer
+than that fault's own typical time-to-crash, a threshold it computes from your history and shows you, so you can judge
+it yourself.
 
 **What the messages mean.** When a crash's evidence contains a line somebody already understands (ArchiveXL saying a
 world patch no longer fits the map, a Lua mod calling a function that never loaded, Windows resetting the graphics
@@ -257,7 +261,7 @@ saved report.
 
 [size=4][b]Installation instructions[/b][/size]
 
-[b]Install.[/b] Unzip anywhere and run CrashDoctor.exe. It is not a mod; it does not go in the game folder unless you want it to. The same zip is on GitHub: [url=https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.2]github.com/gramersssss/crash-doctor/releases/tag/v0.8.2[/url]
+[b]Install.[/b] Unzip anywhere and run CrashDoctor.exe. It is not a mod; it does not go in the game folder unless you want it to. The same zip is on GitHub: [url=https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.3]github.com/gramersssss/crash-doctor/releases/tag/v0.8.3[/url]
 
 [b]There is no Vortex package[/b], on purpose. Crash Doctor is not a mod and does not belong in the game folder. If you want a launch button in Vortex, add CrashDoctor.exe to its dashboard as a tool. With Mod Organizer 2 you do not need to start it through MO2: it finds the MO2 instance that manages your game by itself.
 
@@ -280,7 +284,7 @@ Then press [b]Scan now[/b]. If you want video memory recorded while you play, le
 [*][b]Health.[/b] Standing problems found before you ever crash: native plugins that refuse to load on your patch, world-sector patches that fail every launch, mods pointing at files that do not exist, scripts erroring every twelve seconds, interrupted downloads that left an empty archive, a DLSS/FSR enabler that overwrote files the game now ships itself, saves sitting in a OneDrive folder.
 [*][b]Mox Gorilla Arms save repair.[/b] A game bug with male V, Phantom Liberty, the Legendary Gorilla Arms and the Mox style can leave a save with the Mox look missing its first-person part: the arms keep the Mox shape whatever style you pick, and Mox and Barghest are invisible in first person. Crash Doctor finds such saves and, when you press Repair and confirm, writes a repaired copy as a new save beside it. The original is never changed, and Undo removes the copy. Checked in the game on one save so far; female V saves are left alone.
 [*][b]Requirements check.[/b] Detects RED4ext, redscript, Cyber Engine Tweaks, ArchiveXL, TweakXL, Codeware, Equipment-EX and the Microsoft runtimes, shows how many of your installed mods depend on each, and takes you to the right download.
-[*][b]Find it, a guided bisect.[/b] For the crash with no signature that nobody has seen before. Crash Doctor tells you which half of your mod list to switch off, and then verifies what is actually deployed before it will accept the result. It switches a mod off together with every mod that needs it (from Vortex rules, redscript imports, Cyber Engine Tweaks mods and files inside another mod's folder), so the game can still start. Mods you mark [b]Always on[/b] are never switched off, nor anything they need, and you can add your own "this mod needs that one" links. It never enables or disables anything itself. And "it didn't crash" only counts when the run lasted meaningfully longer than that fault's own typical time-to-crash.
+[*][b]Find it, a guided bisect.[/b] For the crash with no signature that nobody has seen before. Crash Doctor tells you which half of your mod list to switch off, and then verifies what is actually deployed before it will accept the result. It switches a mod off together with every mod that needs it (from Vortex rules, redscript imports, Cyber Engine Tweaks mods and files inside another mod's folder), so the game can still start. Mods you mark [b]Always on[/b] are never switched off, nor anything they need, and you can add your own "this mod needs that one" links. When the trouble started right after an install or an update, you can hunt only the mods installed or updated since your last good session, or in the last 1, 3, 7 or 14 days; its first round switches all of them off together, so if the crash comes back anyway you know it is not one of them and can widen the hunt to every mod. It never enables or disables anything itself. And "it didn't crash" only counts when the run lasted meaningfully longer than that fault's own typical time-to-crash.
 [*][b]What the messages mean.[/b] When a crash's evidence contains a line somebody already understands (ArchiveXL saying a world patch no longer fits the map, a Lua mod calling a function that never loaded, Windows resetting the graphics driver) Crash Doctor explains it in plain language, with the exact line that matched and where the knowledge comes from. It explains messages; it never uses them to blame a mod.
 [*][b]A report you can paste into a help thread.[/b] One button copies a plain-text summary short enough for a mod's Bugs tab, a forum post or a Discord message, in English if you like, whatever language the window is in. Another saves the whole thing as a single self-contained HTML file that opens in any browser, useful where files can be attached, and as your own before-and-after record when you change something. Personal folder paths are stripped from both, and you can leave your mod list out of the saved copy.
 [*][b]Copy for an AI.[/b] Builds the same evidence into a question for Claude, ChatGPT or whatever assistant you already use (the fault, the video memory at the crash and through the session, what the clean sessions have ruled out and why) and asks it not to invent mod names. Crash Doctor sends nothing anywhere; it only puts text on your clipboard.
