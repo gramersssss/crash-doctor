@@ -334,3 +334,27 @@ same quest step" instead, with no Find it push (Find it needs a fault to hunt).
 
 Writes `knowledge\quests\quests.json` (quest path -> English name, 379 quests of game 2.5, from the Job Tracker's
 table, which was generated from the game's journal) plus the few hand-added keywords in the script.
+
+## make-proton-fixture.py and test-proton.py (0.8.4)
+
+    python tools/make-proton-fixture.py C:\temp\fixtures
+    python tools/test-proton.py <CrashDoctor.exe> C:\temp\fixtures <scratch folder> [--wine]
+
+Linux and Steam Deck players run the Windows exe headless in the game's Proton prefix (route A1,
+`docs\LINUX-ESTIMATE.md`, guide in `docs\LINUX-PROTON-GUIDE.md`). The builder makes two stand-in Linux installs, each
+with its own `linuxroot` folder playing Linux's `/` (Wine's `Z:\`): `proton` (the game on an SD card library listed in
+the home Steam's libraryfolders.vdf, the Steam Deck layout) and `proton-home` (the game in `~/.local/share/Steam`). The
+game's crash report, settings and saves are only in its Proton prefix; the scenario's own LocalAppData is empty, so
+the scan has to find the game through the Linux Steam folders and read the game's prefix. Logs carry the
+`Z:\home\tester\...` and `/home/tester/...` paths a real Proton run writes.
+
+Two test seams, honoured only together with `CRASHDOCTOR_TEST_ROOT`: `CRASHDOCTOR_TEST_WINE=1` (behave as under Wine
+on Windows) and `CRASHDOCTOR_TEST_LINUXROOT=<folder>` (the stand-in for `/`). `run-fixtures.py` sets both for the
+`proton*` scenarios and scans them without `--game`. `test-proton.py` checks: the game found in the right library, two
+sessions and the crash from the game prefix, the Proton system line, the driver "not readable under Proton", no
+driver-age rule, the event-log line in place of an error, no WebView2/Visual C++ rows, the name `tester` nowhere in
+the JSON or HTML, Linux paths given to `--game` and `--html`, no redirect when run inside the prefix, `fresh` and
+`healthy` quiet under Wine, and `--scrub-test` on every path form. With `--wine` it starts the exe through `wine` and
+hands it Z:\ paths: that is what the GitHub Actions job (`.github/workflows/linux-proton.yml`) runs.
+
+`CrashDoctor.exe --scrub-test <in> <out>` runs the saved report's path scrub on any text file.

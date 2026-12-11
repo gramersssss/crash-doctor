@@ -452,7 +452,7 @@ public static class Analyzer
             s.Verdict = L.Cat(
                 L.T(vramOver ? "verdict.vramOver" : "verdict.vram", report.VramUsedMB, report.VramTotalMB, Pct(report.VramRatio)),
                 badRead ? L.T("verdict.vramBadRead", report.Exception) : "",
-                L.T("verdict.vramNoError"),
+                L.T(Wine.Active ? "verdict.vramNoErrorWine" : "verdict.vramNoError"),   // under Proton the driver events are not readable (Wine.cs)
                 settingsChanged ? L.T("verdict.vramSettingsChanged") : "",
                 partialNote);
             var levers = HeavySettings(d);
@@ -498,7 +498,7 @@ public static class Analyzer
         else if (activity != null && activity.Tag == "world") { s.EndKind = EndKind.Script; s.Verdict = L.T("verdict.sectorPatch"); }
         else if (power != null) { s.Verdict = L.T("verdict.pcDown"); s.Confidence = 2; }
         else if (s.CrashTime == null) { s.Verdict = L.T("verdict.noRecord"); }
-        else { s.Verdict = L.T("verdict.nothingLogged"); s.NothingNamed = xlErrs.Count == 0; }
+        else { s.Verdict = L.T(Wine.Active ? "verdict.nothingLoggedWine" : "verdict.nothingLogged"); s.NothingNamed = xlErrs.Count == 0; }
         var cluster = all.Count(x => x != s && x.District != null && x.District == s.District && x.EndKind != EndKind.Clean);
         if (s.District != null && cluster >= 2) s.Verdict = L.Cat(s.Verdict, L.T("verdict.districtCluster", cluster + 1, s.District));
         AddScriptSuspects(d, s, scriptErrs, xlErrs, crashAt, el);

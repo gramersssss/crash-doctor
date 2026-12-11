@@ -206,7 +206,7 @@ public static class CrashArchive
                 if (s.Exception != null) w.WriteLine($"Exception: {s.Exception}");
                 if (s.VramUsedMB != null) w.WriteLine($"Video memory: {s.VramUsedMB} / {s.VramTotalMB} MB");
                 // the zip is read months later by whoever is helping; English, whatever the window was showing
-                if (!string.IsNullOrEmpty(s.Verdict)) w.WriteLine("\nVerdict at the time:\n" + L.REn(s.Verdict));
+                if (!string.IsNullOrEmpty(s.Verdict)) w.WriteLine("\nVerdict at the time:\n" + Privacy.ScrubLinux(L.REn(s.Verdict)));
                 w.WriteLine("\nNote: redscript renames its previous log using the next launch's time, so its log here was chosen by when it was");
                 w.WriteLine("written, not by its name, and saved as redscript-for-this-session.log. CET logs are continuous across launches.");
             }

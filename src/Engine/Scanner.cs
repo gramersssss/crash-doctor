@@ -15,6 +15,8 @@ public static class Scanner
         void Mark(string what) { if (timing) { Console.Error.WriteLine($"  [timing] {sw.ElapsedMilliseconds,7} ms  {what}"); sw.Restart(); } }
         // a Mod Organizer 2 instance managing this game decides where everything below is read from (ModOrganizer.cs)
         ModOrganizer.Attach(g);
+        // under Proton, the game's own prefix decides where its settings, crash reports and saves are read (Wine.cs)
+        Wine.Attach(g);
         var d = Collectors.CollectAll(g, since);
         Mark("(collect total)");
         var r = new Report();

@@ -332,6 +332,8 @@ public static class Collectors
     // ---------------- Windows event log ----------------
     static void ReadEventLogs(CollectedData d, DateTime since)
     {
+        // Wine has no event log: one plain line instead of a "could not read" error per log (Wine.cs)
+        if (Wine.Active) { d.Warnings.Add(L.T("warn.eventLogWine")); return; }
         var sinceUtc = since.ToUniversalTime().ToString("o");
         Query(d, "System", $"*[System[Provider[@Name='nvlddmkm'] and TimeCreated[@SystemTime>='{sinceUtc}']]]", e => new LogEvent { At = e.TimeCreated ?? DateTime.MinValue, Source = L.T("src.winNvidia"), Text = L.T("ev.nvEvent", e.Id), Kind = "driver" });
         Query(d, "System", $"*[System[Provider[@Name='amdkmdag' or @Name='amdkmdap'] and TimeCreated[@SystemTime>='{sinceUtc}']]]", e => new LogEvent { At = e.TimeCreated ?? DateTime.MinValue, Source = L.T("src.winAmd"), Text = L.T("ev.amdEvent", e.Id), Kind = "driver" });
@@ -409,6 +411,16 @@ public static class Collectors
             }
         }
         catch { }
+        if (Wine.Active)
+        {
+            // WMI under Wine answers with Wine's own Windows: a made-up driver version and date, and the Linux host
+            // name as the model. The card's name and memory are real (Wine reads them from the Linux driver).
+            s.Os = Wine.Describe();
+            s.Platform = "proton";
+            s.Driver = L.T("sys.driverWine");
+            s.DriverDate = null;
+            if (s.Machine == Environment.MachineName) s.Machine = "";
+        }
         return Override(s);
     }
 

@@ -139,7 +139,7 @@ public static class Rules
     // into a placeholder that is not on disk at all when the game asks for it.
     static IEnumerable<RuleHit> SavesInCloudStorage(CollectedData d, Report r)
     {
-        var saves = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Saved Games", "CD Projekt Red", "Cyberpunk 2077");
+        var saves = GamePaths.SavedGames;   // the test root's under CRASHDOCTOR_TEST_ROOT, the game prefix's under Proton
         string? real = null;
         try { if (Directory.Exists(saves)) real = new DirectoryInfo(saves).LinkTarget ?? saves; } catch { }
         var candidates = new List<string?> { real };

@@ -66,8 +66,11 @@ public static class HtmlExporter
 
     // A catch-all rather than a list of known fields: anything that ends up in the report later is covered without
     // anyone having to remember this file exists.
-    static string ScrubPaths(string json)
+    internal static string ScrubPaths(string json)
     {
+        // Linux and Steam Deck paths first (Z:\home\<name>, /home/<name>, SD cards ...): under Proton the game, its
+        // logs and its Steam library all sit there (Privacy in Wine.cs). Windows paths never look like that.
+        json = Privacy.ScrubLinux(json);
         var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         if (profile.Length > 3)
         {
@@ -78,7 +81,9 @@ public static class HtmlExporter
                 json = json.Replace(form, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
         }
         // any other account's profile path too, in case the game or a mod lives under one
-        json = Regex.Replace(json, @"[A-Za-z]:(\\\\|/)Users\1[^\\/""]+", "%USERPROFILE%", RegexOptions.IgnoreCase);
+        // (\uXXXX: the report's JSON escapes letters outside ASCII, so "Jürgen" is Jürgen there; without this
+        // alternative the name was cut at the first such letter and the rest of it stayed in the report - 0.8.4)
+        json = Regex.Replace(json, @"[A-Za-z]:(\\\\|/)Users\1(?:\\u[0-9A-Fa-f]{4}|[^\\/""])+", "%USERPROFILE%", RegexOptions.IgnoreCase);
         return json;
     }
 }

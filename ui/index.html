@@ -1758,7 +1758,7 @@ function summaryText(r){
   lines.push(''); lines.push(t('ui.sum.health'));
   r.health.forEach(function(h){ lines.push('  ['+h.severity+'] '+h.title+(h.mod?' ('+h.mod+')':'')); });
   lines.push(''); lines.push(t('ui.sum.settings')); Object.keys(r.settings).forEach(function(k){ lines.push('  '+k+': '+r.settings[k]); });
-  return lines.join('\n');
+  return scrubLinux(lines.join('\n'));
 }
 function wantEnglish(){ var c=document.getElementById('copy-en'); return LANG.code!=='en'&&c&&c.checked; }
 // hands fn the report and words to use for copying: the window's own, or English
@@ -1877,7 +1877,12 @@ function buildAiPrompt(r){
   head(t('ui.ai.question'));
 
   // Belt and braces: the Windows account name is often a real name, and nothing here needs it.
-  return Ls.join('\n').replace(/[A-Za-z]:[\\\/]Users[\\\/][^\\\/\s"']+/g,'%USERPROFILE%');
+  return scrubLinux(Ls.join('\n').replace(/[A-Za-z]:[\\\/]Users[\\\/][^\\\/\s"']+/g,'%USERPROFILE%'));
+}
+// The Linux account name too (Proton / Steam Deck): Z:\home\<name>, /home/<name>, /var/home/<name>, /run/media/<name>,
+// /media/<name>. The same patterns as Privacy.ScrubLinux in the engine; Windows paths never look like this.
+function scrubLinux(s){
+  return s.replace(/((?:\b[A-Za-z]:|^|[\s"'(\[=,;])[\\\/](?:var[\\\/])?home[\\\/]|(?:\b[A-Za-z]:|^|[\s"'(\[=,;])[\\\/](?:run[\\\/])?media[\\\/])[^\\\/\s"'<>|*?:]+/gm,'$1%USER%');
 }
 function exportReport(){ if(hasHost()) window.chrome.webview.postMessage({cmd:'export'}); else alert(t('ui.appOnly')); }
 function act(id){ if(hasHost()) window.chrome.webview.postMessage({cmd:'action',id:id}); else alert(t('ui.appOnly')); }

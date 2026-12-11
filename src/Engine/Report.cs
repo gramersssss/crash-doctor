@@ -125,6 +125,7 @@ public sealed class SystemInfo
     public string Os { get; set; } = "";
     public string Machine { get; set; } = "";
     public bool Laptop { get; set; }
+    public string? Platform { get; set; }      // "proton" under Proton/Wine (Wine.cs); absent on Windows
 }
 
 public sealed class HistorySummary

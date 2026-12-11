@@ -137,7 +137,12 @@ public sealed class GamePaths
     // CRASHDOCTOR_TEST_ROOT redirects those three roots at once, so a whole synthetic install - clean, empty, broken,
     // whatever - can be assembled in a directory and scanned in isolation. Unset in every normal run.
     public static string? TestRoot => Environment.GetEnvironmentVariable("CRASHDOCTOR_TEST_ROOT") is { Length: > 0 } r ? r : null;
-    public static string LocalAppData => TestRoot is { } t ? Path.Combine(t, "LocalAppData") : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+    // Under Proton, when this run is not inside the game's own prefix: the game prefix's user folder
+    // (...\compatdata\1091500\pfx\drive_c\users\steamuser), where the game's settings, crash reports and saves are.
+    // Set by Wine.Attach, null everywhere else (always on Windows). Crash Doctor's own AppData does not follow it.
+    public static string? PrefixUser { get; set; }
+    public static string LocalAppData => PrefixUser is { } pu ? Path.Combine(pu, "AppData", "Local")
+        : TestRoot is { } t ? Path.Combine(t, "LocalAppData") : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     static string RoamingAppData => TestRoot is { } t ? Path.Combine(t, "AppData") : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
 
     public static string CdprLocal => Path.Combine(LocalAppData, "CD Projekt Red", "Cyberpunk 2077");
@@ -149,11 +154,13 @@ public sealed class GamePaths
     public static string VortexDir => Path.Combine(RoamingAppData, "Vortex");   // vortex.log, vortex1.log ... (install history)
     public static string ConfigFile => Path.Combine(AppData, "config.json");
     // Where the game keeps saves and EnabledMods.json (its list of in-game mod menu mods that are switched on).
-    public static string SavedGames => TestRoot is { } t ? Path.Combine(t, "Saved Games", "CD Projekt Red", "Cyberpunk 2077")
+    public static string SavedGames => PrefixUser is { } pu ? Path.Combine(pu, "Saved Games", "CD Projekt Red", "Cyberpunk 2077")
+        : TestRoot is { } t ? Path.Combine(t, "Saved Games", "CD Projekt Red", "Cyberpunk 2077")
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Saved Games", "CD Projekt Red", "Cyberpunk 2077");
     // mod.io's own settings (LocalAppData\mod.io\globalsettings.json) and its default storage, C:\Users\Public\mod.io
     public static string ModioSettings => Path.Combine(LocalAppData, "mod.io", "globalsettings.json");
-    public static string ModioDefaultRoot => TestRoot is { } t ? Path.Combine(t, "Public", "mod.io")
+    public static string ModioDefaultRoot => PrefixUser is { } pu ? Path.Combine(Path.GetDirectoryName(pu)!, "Public", "mod.io")
+        : TestRoot is { } t ? Path.Combine(t, "Public", "mod.io")
         : Path.Combine(Environment.GetEnvironmentVariable("PUBLIC") ?? @"C:\Users\Public", "mod.io");
 }
 
@@ -217,8 +224,17 @@ public static class GameLocator
 
     static IEnumerable<(string dir, string store)> Candidates()
     {
-        // Steam: every library folder
-        foreach (var lib in SteamLibraries())
+        // Under Proton the registry's Steam is Proton's stub; the real libraries are Linux folders, reached through Z:
+        if (Wine.Active)
+            foreach (var c in SteamGames(Wine.SteamLibraries())) yield return c;
+        foreach (var c in SteamGames(SteamLibraries())) yield return c;
+        foreach (var c in OtherStores()) yield return c;
+    }
+
+    // Steam: the game in every library folder
+    static IEnumerable<(string dir, string store)> SteamGames(IEnumerable<string> libraries)
+    {
+        foreach (var lib in libraries)
         {
             var manifest = Path.Combine(lib, "steamapps", "appmanifest_1091500.acf");
             if (File.Exists(manifest))
@@ -229,6 +245,10 @@ public static class GameLocator
             }
             yield return (Path.Combine(lib, "steamapps", "common", "Cyberpunk 2077"), "Steam");
         }
+    }
+
+    static IEnumerable<(string dir, string store)> OtherStores()
+    {
         // GOG
         foreach (var hive in new[] { RegistryHive.LocalMachine, RegistryHive.CurrentUser })
         {

@@ -72,11 +72,14 @@ public static class RequirementsCheck
             Detail = d.AcrDir != null ? L.Cat(L.T("req.acr.ok"), L.P("req.acr.reports", acrReports)) : L.T("req.acr.missing"),
             Url = AdvancedCrashReporter.NexusUrl,
         });
-        // Microsoft runtimes
+        // Microsoft runtimes. Not under Proton: it brings its own C++ runtime, and WebView2 is only for the window, which
+        // a Linux player does not use (the report is made headless), so "missing" there would send them after nothing.
+        if (!Wine.Active) {
         var wv = WebView2Version();
         list.Add(new Requirement { Id = "webview2", Name = "Microsoft WebView2 runtime", Version = wv, Status = wv != null ? "ok" : "missing", Detail = L.T("req.webview2"), DirectInstall = true, Url = WebView2Url });
         var vc = VcRedistInstalled();
         list.Add(new Requirement { Id = "vcredist", Name = "Visual C++ 2015-2022 runtime (x64)", Status = vc ? "ok" : "missing", Detail = L.T("req.vcredist"), NeededBy = new List<string> { "RED4ext", "Cyber Engine Tweaks" }.Where(n => list.Any(x => x.Name == n && x.Status != "optional")).ToList(), DirectInstall = true, Url = VcRedistUrl });
+        }
         // DSX for DualSense mod
         if (inv.Mods.Any(m => m.Name.Contains("DualSense", StringComparison.OrdinalIgnoreCase)))
         {

@@ -144,10 +144,20 @@ static class Program
             Environment.Exit(res.Ok ? 0 : 1);
         }
 
+        // The saved report's path scrub on any text file, for the privacy fixtures (tools\test-proton.py):
+        //   CrashDoctor.exe --scrub-test <in.txt> <out.txt>      the text is treated as the report's JSON
+        if (Array.IndexOf(args, "--scrub-test") is var sti and >= 0 && sti + 2 < args.Length)
+        {
+            File.WriteAllText(args[sti + 2], HtmlExporter.ScrubPaths(File.ReadAllText(args[sti + 1])));
+            Environment.Exit(0);
+        }
+
         if (args.Any(a => a == "--json" || a == "--html"))
         {
             try
             {
+                // under Proton a Linux shell passes Linux paths (/home/me/report.html); Wine.ArgPath turns them into Z:\... ones
+                for (int i = 0; i < args.Length - 1; i++) if (args[i] is "--game" or "--json" or "--html") args[i + 1] = Wine.ArgPath(args[i + 1]);
                 string? Value(string flag) { for (int i = 0; i < args.Length - 1; i++) if (args[i] == flag) return args[i + 1]; return null; }
                 var gamePath = Value("--game");
                 if (gamePath != null && !GameLocator.IsGameDir(gamePath)) { Console.Error.WriteLine("--game " + gamePath + " does not contain bin" + Path.DirectorySeparatorChar + "x64" + Path.DirectorySeparatorChar + "Cyberpunk2077.exe."); return 2; }
@@ -192,8 +202,14 @@ static class Program
                 Say("scan returned");
                 for (int i = 0; i < args.Length - 1; i++)
                 {
-                    if (args[i] == "--json") { Say("serialising"); var json = L.Json(r, L.Current, new System.Text.Json.JsonSerializerOptions(Scanner.Json) { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }); Say($"serialised {json.Length} chars, writing"); File.WriteAllText(args[i + 1], json); Say("written"); }
+                    if (args[i] == "--json") { Say("serialising"); var json = L.Json(r, L.Current, new System.Text.Json.JsonSerializerOptions(Scanner.Json) { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }); Say($"serialised {json.Length} chars, writing"); File.WriteAllText(args[i + 1], Privacy.ScrubLinux(json)); Say("written"); }
                     if (args[i] == "--html") { Say("exporting html"); HtmlExporter.Save(r, args[i + 1], !args.Contains("--no-mods")); Say("html written"); }
+                }
+                if (Wine.Active)
+                {
+                    // the Linux guide's command: say plainly where the report went and what this run could not see
+                    foreach (var f in args.Select((a, i) => (a, i)).Where(x => x.a is "--html" or "--json" && x.i + 1 < args.Length)) Console.WriteLine("Report written to " + args[f.i + 1]);
+                    Console.WriteLine($"Running under {Wine.Describe()}. Read from {(GamePaths.PrefixUser != null ? "the game's Proton prefix" : "this Wine prefix")}: {r.Sessions.Count} sessions.");
                 }
                 Console.WriteLine($"Scanned {g.GameDir}: {r.Sessions.Count} sessions, latest verdict: {(r.Latest != null ? L.R(r.Latest.Verdict) : "(no crash)")}");
                 Console.Out.Flush();
@@ -206,7 +222,7 @@ static class Program
             }
             catch (Exception ex)
             {
-                try { Directory.CreateDirectory(GamePaths.AppData); File.WriteAllText(Path.Combine(GamePaths.AppData, "last-cli-error.log"), ex.ToString()); } catch { }
+                try { Directory.CreateDirectory(GamePaths.AppData); File.WriteAllText(Path.Combine(GamePaths.AppData, "last-cli-error.log"), Privacy.ScrubLinux(ex.ToString())); } catch { }
                 Console.Error.WriteLine(ex); return 1;
             }
         }

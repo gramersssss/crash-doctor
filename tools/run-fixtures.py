@@ -6,7 +6,8 @@
 <fixtures folder> holds what the make-*.py scripts built (one folder per scenario, each with a game\\ folder). Every
 scenario is copied to a fresh folder first, because a scan writes Crash Doctor's history and config into the fixture
 and the second build must start from the same state as the first. CRASHDOCTOR_TEST_ROOT always points at the copy.
-`broken` also gets OneDrive and CRASHDOCTOR_TEST_SYSTEM as make-rules-fixture.py says.
+`broken` also gets OneDrive and CRASHDOCTOR_TEST_SYSTEM as make-rules-fixture.py says. The `proton*` scenarios
+(make-proton-fixture.py) are scanned without --game, with CRASHDOCTOR_TEST_LINUXROOT and CRASHDOCTOR_TEST_WINE set.
 
 Normalised: generatedAt and appVersion removed, the copy's path replaced by <FX>. --compare prints the differences per
 scenario (key path, A, B) and exits 1 when there are any.
@@ -30,7 +31,8 @@ def run(exe, src, out):
     os.makedirs(out, exist_ok=True)
     work = os.path.join(out, '_work')
     for name in sorted(os.listdir(src)):
-        if name in SKIP or not os.path.isdir(os.path.join(src, name, 'game')):
+        proton = name.startswith('proton')     # make-proton-fixture.py: the game is found, not given (0.8.4)
+        if name in SKIP or not (proton or os.path.isdir(os.path.join(src, name, 'game'))):
             continue
         fx = os.path.join(work, name)
         if os.path.exists(fx):
@@ -40,8 +42,12 @@ def run(exe, src, out):
         if name == 'broken':
             env['OneDrive'] = os.path.join(fx, 'OneDrive')
             env['CRASHDOCTOR_TEST_SYSTEM'] = 'vramgb=8;ramgb=16;driverdate=2023-04-01'
+        if proton:
+            env['CRASHDOCTOR_TEST_LINUXROOT'] = os.path.join(fx, 'linuxroot')
+            if os.name == 'nt':
+                env['CRASHDOCTOR_TEST_WINE'] = '1'
         j = os.path.join(out, name + '.raw.json')
-        p = subprocess.run([exe, '--json', j, '--game', os.path.join(fx, 'game')], env=env, capture_output=True, text=True,
+        p = subprocess.run([exe, '--json', j] + ([] if proton else ['--game', os.path.join(fx, 'game')]), env=env, capture_output=True, text=True,
                            encoding='utf-8', errors='replace', timeout=600)
         print('%-24s exit %d  %s' % (name, p.returncode, (p.stdout or p.stderr).strip()[:150]))
         if os.path.exists(j):

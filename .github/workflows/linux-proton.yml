@@ -1,0 +1,73 @@
+# Route A1 (docs/LINUX-ESTIMATE.md): Linux players run the Windows exe headless in the game's Proton prefix.
+# Nobody on the team has a Linux PC, so this is where the Linux side gets tested:
+#   build  - the Windows exe, cross-built on Linux, plus the language check
+#   wine   - that exe run under real Wine against the Proton fixtures (tools/make-proton-fixture.py) and the plain
+#            fresh/healthy ones, through tools/test-proton.py: game found through Z:\, the game prefix read, nothing
+#            fires on healthy, and no Linux account name in any report
+# Reads nothing from anyone's PC and uploads nothing anywhere except the build artifact for the run itself.
+name: Linux (Proton route)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Language files
+        run: python tools/check-lang.py
+      - name: Build CrashDoctor.exe (win-x64, the same publish settings as build.ps1)
+        run: >
+          dotnet publish src/CrashDoctor.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:EnableWindowsTargeting=true -o out -nologo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crashdoctor-win-x64
+          path: out
+          retention-days: 7
+
+  wine:
+    needs: build
+    runs-on: ubuntu-24.04
+    env:
+      WINEDEBUG: -all
+      WINEPREFIX: ${{ github.workspace }}/.wineprefix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: crashdoctor-win-x64
+          path: out
+      - name: Install Wine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends wine64 wine xvfb xauth
+          wine --version
+          xvfb-run -a wineboot --init
+          wineserver -w
+      - name: Build the fixtures (only the ones that need nothing from a real install)
+        run: |
+          python3 tools/make-fixtures.py fx
+          python3 tools/make-proton-fixture.py fx
+      - name: Headless scan under Wine
+        # a virtual display only because Wine likes one for a Windows GUI-subsystem exe; nothing is drawn
+        run: xvfb-run -a python3 tools/test-proton.py "$PWD/out/CrashDoctor.exe" "$PWD/fx" "$PWD/work" --wine
+      - name: Keep the reports when something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wine-scan-output
+          path: work/*.json
+          retention-days: 7
