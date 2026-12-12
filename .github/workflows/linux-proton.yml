@@ -1,9 +1,14 @@
 # Route A1 (docs/LINUX-ESTIMATE.md): Linux players run the Windows exe headless in the game's Proton prefix.
 # Nobody on the team has a Linux PC, so this is where the Linux side gets tested:
-#   build  - the Windows exe, cross-built on Linux, plus the language check
-#   wine   - that exe run under real Wine against the Proton fixtures (tools/make-proton-fixture.py) and the plain
-#            fresh/healthy ones, through tools/test-proton.py: game found through Z:\, the game prefix read, nothing
-#            fires on healthy, and no Linux account name in any report
+#   build  - build.ps1 itself, on Windows: the folder that goes into the Nexus zip, not a look-alike
+#   wine   - that exe run against the Proton fixtures (tools/make-proton-fixture.py) and the plain fresh/healthy ones,
+#            through tools/test-proton.py: game found through Z:\, the game prefix read, nothing fires on healthy, and
+#            no Linux account name in any report. Run under the Wine of each Proton version players use, and under
+#            Ubuntu's old Wine 9.0 with the workaround from docs/LINUX-PROTON-GUIDE.md
+# Why not just Ubuntu's Wine: it is 9.0, and Wine before 9.2 cannot start a .NET single-file exe ("Failed to create
+# CoreCLR, HRESULT: 0x8007046C"). .NET maps the DLLs inside the exe at 4K-aligned offsets, which Windows allows for
+# MapViewOfFile3 with MEM_REPLACE_PLACEHOLDER; old Wine insisted on 64K. Wine bug 56122, fixed by Wine commit 2f88259a,
+# which Proton has from 9.0-4 on.
 # Reads nothing from anyone's PC and uploads nothing anywhere except the build artifact for the run itself.
 name: Linux (Proton route)
 
@@ -17,7 +22,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -28,10 +33,21 @@ jobs:
           python-version: '3.12'
       - name: Language files
         run: python tools/check-lang.py
-      - name: Build CrashDoctor.exe (win-x64, the same publish settings as build.ps1)
-        run: >
-          dotnet publish src/CrashDoctor.csproj -c Release -r win-x64 --self-contained true
-          -p:PublishSingleFile=true -p:EnableWindowsTargeting=true -o out -nologo
+        env:
+          PYTHONUTF8: '1'
+      - name: Build with build.ps1
+        shell: pwsh
+        run: |
+          # the runner also has newer SDKs, and the newest one wins unless told otherwise: releases are built with 8.0
+          '{"sdk":{"version":"8.0.100","rollForward":"latestFeature"}}' | Set-Content global.json
+          dotnet --version
+          $v = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          ./build.ps1 -Version $v
+          $made = "dist/CrashDoctor-$v"
+          if (-not (Test-Path "$made/CrashDoctor.exe")) { throw "no exe in $made" }
+          if (Test-Path "$made/System.Private.CoreLib.dll") { throw "not a single-file build" }
+          Move-Item $made out
+          Get-ChildItem out | Format-Table Name, Length
       - uses: actions/upload-artifact@v4
         with:
           name: crashdoctor-win-x64
@@ -39,35 +55,90 @@ jobs:
           retention-days: 7
 
   wine:
+    name: wine (${{ matrix.name }})
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Valve only ships Proton through Steam. These are Valve's Proton Wine sources built by Kron4ek/Wine-Builds,
+          # pinned by checksum.
+          - name: proton-9.0-4
+            file: proton-9.0-4/wine-proton-9.0-4-amd64.tar.xz
+            sha256: 0f72d7e176c9f5b4a98080f67e4dda3a908c80744c20452259236aa1b1b1fe83
+          - name: proton-10.0-4
+            file: proton-10.0-4/wine-proton-10.0-4-amd64-wow64.tar.xz
+            sha256: aa841c5041b3818e11ef8fa69b0199e42329c1dc6def5f82e8193bed67e147f0
+          - name: proton-11.0-3
+            file: proton-11.0-3/wine-proton-11.0-3-amd64-wow64.tar.xz
+            sha256: 152cfcbc7b5e97ab40bfb648aecb8f874fd4a17246b6491c77fe8295374c9718
+          # no file: Ubuntu's own Wine 9.0, which has the bug, with the workaround switched on
+          - name: ubuntu-wine-9.0-workaround
+            workaround: '1'
     env:
       WINEDEBUG: -all
       WINEPREFIX: ${{ github.workspace }}/.wineprefix
+      LANG: C.UTF-8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: crashdoctor-win-x64
           path: out
-      - name: Install Wine
+      - name: Install Ubuntu's Wine (also brings the libraries the Proton builds need)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends wine64 wine xvfb xauth
+      - name: Put ${{ matrix.name }} first on the PATH
+        if: matrix.file
+        env:
+          FILE: ${{ matrix.file }}
+          SHA256: ${{ matrix.sha256 }}
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/wine.tar.xz" "https://github.com/Kron4ek/Wine-Builds/releases/download/$FILE"
+          echo "$SHA256  $RUNNER_TEMP/wine.tar.xz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/proton" "$RUNNER_TEMP/shim"
+          tar -xJf "$RUNNER_TEMP/wine.tar.xz" -C "$RUNNER_TEMP/proton" --strip-components=1
+          # in builds that have both, "wine" is the 32-bit loader, and the exe is 64-bit
+          loader="$RUNNER_TEMP/proton/bin/wine64"
+          [ -e "$loader" ] || loader="$RUNNER_TEMP/proton/bin/wine"
+          printf '#!/bin/sh\nexec "%s" "$@"\n' "$loader" > "$RUNNER_TEMP/shim/wine"
+          chmod +x "$RUNNER_TEMP/shim/wine"
+          echo "$RUNNER_TEMP/proton/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/shim" >> "$GITHUB_PATH"
+      - name: Make the prefix
+        env:
+          WINEDLLOVERRIDES: mscoree,mshtml=    # no "install Mono / Gecko?" window to wait on
+        run: |
+          command -v wine
           wine --version
-          xvfb-run -a wineboot --init
-          wineserver -w
+          timeout 300 xvfb-run -a wine wineboot --init
+          timeout 120 wineserver -w || wineserver -k
       - name: Build the fixtures (only the ones that need nothing from a real install)
         run: |
           python3 tools/make-fixtures.py fx
           python3 tools/make-proton-fixture.py fx
+      - name: Old Wine without the workaround (expected to stop with 0x8007046C)
+        # only says whether the reason for the workaround still holds; never fails the job
+        if: matrix.workaround
+        run: |
+          echo x > in.txt
+          timeout 120 xvfb-run -a wine out/CrashDoctor.exe --scrub-test in.txt out.txt > old.log 2>&1 || true
+          cat old.log
+          grep -q 0x8007046C old.log || echo "::warning::Wine $(wine --version) no longer stops with 0x8007046C: the workaround may not be needed here"
       - name: Headless scan under Wine
         # a virtual display only because Wine likes one for a Windows GUI-subsystem exe; nothing is drawn
-        run: xvfb-run -a python3 tools/test-proton.py "$PWD/out/CrashDoctor.exe" "$PWD/fx" "$PWD/work" --wine
+        env:
+          WORKAROUND: ${{ matrix.workaround }}
+        run: |
+          if [ -n "$WORKAROUND" ]; then export DOTNET_PELoader_DisableMapping=1; fi
+          xvfb-run -a python3 tools/test-proton.py "$PWD/out/CrashDoctor.exe" "$PWD/fx" "$PWD/work" --wine
       - name: Keep the reports when something failed
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: wine-scan-output
+          name: wine-scan-output-${{ matrix.name }}
           path: work/*.json
           retention-days: 7

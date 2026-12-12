@@ -19,7 +19,7 @@ Crash Doctor has no Linux version. What does work: running the Windows exe insid
 
 [b]You need[/b]
 [list]
-[*]Cyberpunk 2077 from Steam, run with Proton
+[*]Cyberpunk 2077 from Steam, run with Proton 9.0-4 or newer
 [*]protontricks (Steam Deck: Discover > "Protontricks"; most distros have a "protontricks" package)
 [*]Crash Doctor's zip, unpacked to a folder in your home, for example ~/CrashDoctor
 [/list]
@@ -31,6 +31,10 @@ Then open crashdoctor-report.html from your home folder in Firefox or Chrome. Th
 
 [b]If it says Cyberpunk 2077 was not found[/b], add the game folder:
 [code]... --html ~/crashdoctor-report.html --game "/home/YOU/.local/share/Steam/steamapps/common/Cyberpunk 2077"[/code]
+[b]Which Proton version[/b]: use Proton 9.0-4 or newer (Proton 10, 11 and Experimental are fine). Proton 8 and Proton 9.0-3 or older stop it at once with "Failed to create CoreCLR, HRESULT: 0x8007046C". If you have to stay on one of those, put this in front of the command:
+[code]DOTNET_PELoader_DisableMapping=1 protontricks-launch --appid 1091500 ...[/code]
+or, with Flatpak protontricks, right after "flatpak run":
+[code]flatpak run --env=DOTNET_PELoader_DisableMapping=1 --command=protontricks-launch ...[/code]
 [b]--appid 1091500 matters.[/b] It runs Crash Doctor inside the game's own Proton prefix, where the game keeps its settings and crash reports. Do not add Crash Doctor to Steam as a non-Steam game: that gives it a prefix of its own.
 
 [b]What the Linux report does not have[/b]
@@ -56,7 +60,7 @@ writes the usual report as an HTML file you open in any browser.
 installs (`tools/make-proton-fixture.py`, `tools/test-proton.py`) and under Wine in GitHub Actions
 (`.github/workflows/linux-proton.yml`). Reports from real machines are very welcome (Nexus Posts tab or an issue here).
 
-**You need:** Cyberpunk 2077 from Steam run with Proton; [protontricks](https://github.com/Matoking/protontricks)
+**You need:** Cyberpunk 2077 from Steam run with Proton 9.0-4 or newer; [protontricks](https://github.com/Matoking/protontricks)
 (Steam Deck: Discover > Protontricks; most distributions package it); the Crash Doctor zip unpacked to a folder in
 your home, e.g. `~/CrashDoctor`.
 
@@ -79,6 +83,17 @@ report went and whether it read the game's Proton prefix.
 
 - **"Cyberpunk 2077 not found"**: add `--game "/path/to/steamapps/common/Cyberpunk 2077"`. Linux paths are fine;
   Crash Doctor turns them into the `Z:\...` paths Wine uses.
+- **`Failed to create CoreCLR, HRESULT: 0x8007046C`**: the Proton version is too old. Use Proton 9.0-4 or newer (10, 11
+  and Experimental are fine); Proton 8 and Proton 9.0-3 or older have this problem, and so does plain Wine before 9.2
+  (Ubuntu 24.04's own `wine` package is 9.0). It is a Wine bug ([56122](https://bugs.winehq.org/show_bug.cgi?id=56122)),
+  fixed there since. If you have to stay on an old version, set `DOTNET_PELoader_DisableMapping=1`, which makes .NET
+  copy its files into memory instead of mapping them:
+
+  ```sh
+  DOTNET_PELoader_DisableMapping=1 protontricks-launch --appid 1091500 ~/CrashDoctor/CrashDoctor.exe --html ~/crashdoctor-report.html
+  # Flatpak protontricks: flatpak run --env=DOTNET_PELoader_DisableMapping=1 --command=protontricks-launch ...
+  ```
+
 - **Why `--appid 1091500`**: it starts Crash Doctor in the game's prefix
   (`<library>/steamapps/compatdata/1091500/pfx`), where the game keeps `UserSettings.json`, its crash reports
   (`AppData/Local/REDEngine/ReportQueue`) and its saves. Don't add Crash Doctor to Steam as a non-Steam game, which

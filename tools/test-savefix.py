@@ -85,6 +85,12 @@ def folder_md5s(d):
     return {f: fmd5(os.path.join(d, f)) for f in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, f))}
 
 
+
+def short(c):
+    """The case without its first word (who or what the save came from): 'x-autosave4-broken' -> 'autosave4-broken'."""
+    return c['case'].split('-', 1)[1]
+
+
 exp = json.load(open(os.path.join(TV, 'expected.json'), encoding='utf-8'))
 if os.path.exists(SCR):
     shutil.rmtree(SCR)
@@ -118,7 +124,7 @@ for c in exp['cases']:
     check(folder_md5s(src) == before, '%s: input folder unchanged' % c['case'])
 
 print('2. damaged input')
-base = os.path.join(TV, 'own-autosave4-broken', 'input', 'AutoSave-4')
+base = os.path.join(TV, next(c['input'] for c in exp['cases'] if short(c) == 'autosave4-broken'))
 t = os.path.join(work, 'truncated', 'AutoSave-4'); copy_save(base, t)
 raw = open(os.path.join(t, 'sav.dat'), 'rb').read(); open(os.path.join(t, 'sav.dat'), 'wb').write(raw[:len(raw) - 1000])
 code, text = run(['--repair-save', t, '--out', os.path.join(work, 'truncated', 'out')], root)
@@ -136,10 +142,10 @@ game = os.path.join(fx, 'game', 'bin', 'x64'); os.makedirs(game)
 open(os.path.join(game, 'Cyberpunk2077.exe'), 'wb').close()
 os.makedirs(os.path.join(fx, 'AppData', 'CrashDoctor')); os.makedirs(os.path.join(fx, 'LocalAppData'))
 saves = os.path.join(fx, 'Saved Games', 'CD Projekt Red', 'Cyberpunk 2077')
-names = {'own-autosave4-broken': 'AutoSave-4', 'demongent-manualsave4-broken': 'ManualSave-4', 'own-manualsave1615-healthy': 'ManualSave-1615',
-         'own-autosave11-not-mox': 'AutoSave-11', 'female-metadata': 'AutoSave-5'}
+names = {'autosave4-broken': 'AutoSave-4', 'manualsave4-broken': 'ManualSave-4', 'manualsave1615-healthy': 'ManualSave-1615',
+         'autosave11-not-mox': 'AutoSave-11', 'metadata': 'AutoSave-5'}
 for c in exp['cases']:
-    copy_save(os.path.join(TV, c['input']), os.path.join(saves, names[c['case']]))
+    copy_save(os.path.join(TV, c['input']), os.path.join(saves, names[short(c)]))
 fem = os.path.join(saves, 'AutoSave-5', 'metadata.9.json')
 txt = open(fem, encoding='utf-8', newline='').read()
 open(fem, 'w', encoding='utf-8', newline='').write(txt.replace('"name": "AutoSave-4"', '"name": "AutoSave-5"'))
