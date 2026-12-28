@@ -1807,7 +1807,7 @@
   },
   "known.old": "{name} {installed} jest starszy niż {needed}, pierwsze wydanie {name} dla gry {game} ({date}). Zaktualizuj do {needed} lub nowszego.",
   "known.oldNoDate": "{name} {installed} jest starszy niż {needed}, pierwsze wydanie {name} dla gry {game}. Zaktualizuj do {needed} lub nowszego.",
-  "known.noRelease": "{name} {installed} zbudowano dla gry {built}, a gdy powstawała ta wersja Crash Doctora ({date}), nie było jeszcze wydania {name} dla {game}; jego strona na Nexusie poda, kiedy się pojawi.",
+  "known.note": "{name} {installed}: następne wydanie, {fixed}, podaje we własnych informacjach \"{says}\". Warto zaktualizować {name} do {fixed} lub nowszego. Nie wiadomo, by powodowało to awarie.",
   "plugin.refusedPlain": "Mówiąc prosto: {name} {version} zbudowano dla wersji gry {runtime}, a RED4ext nie uruchamia wtyczki na wersji, dla której jej nie zbudowano. Jest wyłączona, nie zepsuta, dopóki autor nie wyda wersji dla twojej gry.",
   "update.fw.pluginDiedLoading": "Gra zamknęła się, gdy RED4ext wczytywał {name}: log RED4ext kończy się na „Loading plugin … {name}.dll” i nic po nim nie ma. Natywna wtyczka zbudowana dla starszej wersji gry może tak wyłożyć nową wersję kilka sekund po starcie.",
   "update.adviceKnown": "Zaktualizuj frameworki, które mają już wydanie dla {version} (wymienione wyżej). Na pozostałe poczekaj, zamiast przeinstalowywać lub wyłączać mody jeden po drugim; do tego czasu gra bez modów to bezpieczny wybór.",

@@ -1535,7 +1535,7 @@
   },
   "known.old": "{name} {installed} es anterior a {needed}, la primera versión de {name} para el juego {game} ({date}). Actualízalo a {needed} o posterior.",
   "known.oldNoDate": "{name} {installed} es anterior a {needed}, la primera versión de {name} para el juego {game}. Actualízalo a {needed} o posterior.",
-  "known.noRelease": "{name} {installed} se creó para el juego {built}, y aún no había una versión de {name} para {game} cuando se hizo esta versión de Crash Doctor ({date}); su página de Nexus dirá cuándo la haya.",
+  "known.note": "{name} {installed}: la versión siguiente, {fixed}, dice en sus propias notas \"{says}\". Vale la pena actualizar {name} a {fixed} o posterior. No se sabe que esto cause cierres.",
   "plugin.refusedPlain": "Dicho claro: {name} {version} se creó para la compilación {runtime} del juego, y RED4ext no inicia un plugin en una compilación para la que no se hizo. Está desactivado, no roto, hasta que su autor publique una versión para tu juego.",
   "update.fw.pluginDiedLoading": "El juego se cerró mientras RED4ext cargaba {name}: el registro de RED4ext termina en «Loading plugin … {name}.dll» sin nada después. Un plugin nativo creado para una versión anterior del juego puede tumbarlo así en una nueva, segundos después de arrancar.",
   "update.adviceKnown": "Actualiza los frameworks que ya tienen versión para {version}, citados arriba. Para los demás, espera a sus versiones en lugar de reinstalar o desactivar mods uno a uno; jugar sin mods hasta entonces es lo seguro.",

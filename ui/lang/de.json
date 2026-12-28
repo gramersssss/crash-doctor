@@ -1535,7 +1535,7 @@
   },
   "known.old": "{name} {installed} ist älter als {needed}, die erste {name}-Version für Spielversion {game} ({date}). Aktualisiere auf {needed} oder neuer.",
   "known.oldNoDate": "{name} {installed} ist älter als {needed}, die erste {name}-Version für Spielversion {game}. Aktualisiere auf {needed} oder neuer.",
-  "known.noRelease": "{name} {installed} wurde für Spielversion {built} gebaut, und als diese Version von Crash Doctor erstellt wurde ({date}), gab es noch keine {name}-Version für {game}; die Nexus-Seite sagt, wann es eine gibt.",
+  "known.note": "{name} {installed}: Die Version danach, {fixed}, nennt in ihren eigenen Versionshinweisen \"{says}\". Ein Update von {name} auf {fixed} oder neuer lohnt sich. Als Absturzursache ist das nicht bekannt.",
   "plugin.refusedPlain": "Einfach gesagt: {name} {version} wurde für Spiel-Build {runtime} gebaut, und RED4ext startet kein Plugin auf einem Build, für den es nicht gebaut wurde. Es ist abgeschaltet, nicht kaputt, bis sein Autor eine Version für dein Spiel veröffentlicht.",
   "update.fw.pluginDiedLoading": "Das Spiel wurde beendet, während RED4ext {name} lud: Das RED4ext-Log endet bei „Loading plugin … {name}.dll“, danach kommt nichts mehr. Ein natives Plugin, das für eine ältere Spielversion gebaut wurde, kann das Spiel auf einer neuen so Sekunden nach dem Start abstürzen lassen.",
   "update.adviceKnown": "Aktualisiere die oben genannten Frameworks, für die es schon eine Version für {version} gibt. Auf die anderen warte, statt Mods neu zu installieren oder einzeln zu deaktivieren; bis dahin ohne Mods zu spielen, ist die sichere Wahl.",

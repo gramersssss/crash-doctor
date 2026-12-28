@@ -6,3 +6,4 @@ dist/
 *.suo
 .vs/
 dist-test/
+private-words.txt

@@ -1535,7 +1535,7 @@
   },
   "known.old": "A(z) {name} {installed} régebbi, mint a(z) {needed}, az első {name}-kiadás a(z) {game} játékverzióhoz ({date}). Frissítsd {needed} vagy újabb verzióra.",
   "known.oldNoDate": "A(z) {name} {installed} régebbi, mint a(z) {needed}, az első {name}-kiadás a(z) {game} játékverzióhoz. Frissítsd {needed} vagy újabb verzióra.",
-  "known.noRelease": "A(z) {name} {installed} a(z) {built} játékverzióhoz készült, és amikor a Crash Doctor ezen verziója készült ({date}), még nem volt {name}-kiadás a(z) {game} verzióhoz; a Nexus-oldala jelzi, ha lesz.",
+  "known.note": "{name} {installed}: a következő kiadás, a(z) {fixed} saját jegyzetei szerint \"{says}\". Érdemes a(z) {name} keretrendszert {fixed} vagy újabb verzióra frissíteni. Nem ismert, hogy ez összeomlást okozna.",
   "plugin.refusedPlain": "Egyszerűen: a(z) {name} {version} a(z) {runtime} játékbuildhez készült, és a RED4ext nem indít el olyan buildön plugint, amelyhez nem készült. Ki van kapcsolva, nem hibás, amíg a szerzője ki nem ad egy verziót a játékodhoz.",
   "update.fw.pluginDiedLoading": "A játék bezárult, miközben a RED4ext a(z) {name} pluginot töltötte: a RED4ext naplója a „Loading plugin … {name}.dll” sorral ér véget, utána semmi. Egy régebbi játékverzióhoz készült natív plugin így döntheti le az új verziót, másodpercekkel az indítás után.",
   "update.adviceKnown": "Frissítsd azokat a fent felsorolt keretrendszereket, amelyeknek már van kiadása a(z) {version} verzióhoz. A többire várj, ahelyett hogy egyenként újratelepítenéd vagy kikapcsolnád a modokat; addig a modok nélküli játék a biztos választás.",
