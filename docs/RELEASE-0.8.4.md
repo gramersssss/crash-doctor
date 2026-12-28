@@ -1,6 +1,6 @@
 # Crash Doctor 0.8.4 - release texts
 
-DRAFT, 28 Dec 2026. Nothing here is live. Windows only: game 2.51 support. The Linux / Steam Deck work is not in it.
+Texts final, 28 Dec 2026; waiting for the author's approval. Nothing here is live. Windows only: game 2.51 support. The Linux / Steam Deck work is not in it.
 
 Test build: `dist-test\CrashDoctor-0.8.4-rc2` (commit c2e859b, branch `release-0.8.4`; rc1 lacked the account name fix). The release itself is a new build with the
 version 0.8.4, so its hashes go here then: zip ______ bytes, MD5 ______, SHA-256 ______; exe MD5 ______.
@@ -8,11 +8,13 @@ version 0.8.4, so its hashes go here then: zip ______ bytes, MD5 ______, SHA-256
 Checked on rc2: 2.51 test 94/94, account name test 100/100 (rc1 fails 60 of them), Find it 32/32, save repair 45/45, profiles 24/24, language files 0 problems, private
 word check clean on the folder and the zip. The Windows fixtures and a real 2.51 install read the same as rc1.
 
-## Before the release
-- Test on 2.51: start the game once and quit normally, open rc2 and scan. The notice should say "your frameworks loaded
-  on it", and Requirements should show a Codeware version. Save a report and copy the summary once.
-- `knowledge\releases\frameworks.json` was checked on 28 Dec 2026. If the release is more than a few days later, check the
-  frameworks' release pages again and update `asOf`.
+## Checked before the release
+- Played on 2.51 (28 Dec, clean exits), then scanned with rc2: every framework "ok", Codeware 1.23.1 shown again, nothing
+  outdated. The update notice is rightly gone there: once every framework has run, it stays for 7 days after the update
+  (15 Dec on that PC). With the update dated the same day it reads "Your game updated to 2.51, and your frameworks loaded
+  on it".
+- `knowledge\releases\frameworks.json` checked against the frameworks' GitHub releases on 28 Dec 2026. If the release is more
+  than a few days later, check them again and update `asOf`.
 
 ## Release order
 1. In the branch folder (`dist-test\_src-0.8.4`, branch `release-0.8.4`): finish this file, commit, then
@@ -73,8 +75,9 @@ that artifact.
 - Requirements could show an old framework version, read from an old log, after you had updated it. It now shows no
   version until the game has run once with the new file.
 - The update notice mentions release notes only when it names a release from them.
-- Your Windows account name is now hidden in everything made for sharing: the saved report, Copy summary, Copy for an AI
-  and `--json`, including names with accented letters, spaces or an apostrophe.
+- Your Windows account name is now hidden in the paths in saved reports, Copy summary, Copy for an AI and `--json` files,
+  also when it has accented letters, spaces or an apostrophe. (The crash-log zips Crash Doctor keeps are the game's own
+  logs, unchanged, so a path in them can still show it.)
 
 It still changes nothing unless you press a button that says so.
 
@@ -82,14 +85,14 @@ gramersssss
 
 ## Nexus file
 - Name: CrashDoctor 0.8.4 | Version: 0.8.4 | tick "Update mod version" | update of 0.8.3 | Main, primary
-- File description:
-  Knows game 2.51: names the first RED4ext, Cyber Engine Tweaks, ArchiveXL, TweakXL, Codeware and RedFileSystem releases for it, and tells you when yours are older.
+- File description (BBCode counted, under 255 characters):
+  Knows game 2.51: names the first RED4ext, CET, ArchiveXL, TweakXL and Codeware releases for it and tells you when yours are older. Also try my [url=https://www.nexusmods.com/cyberpunk2077/mods/34227]Skin Changer Plus[/url]
 - Changelog:
   - New: supports game 2.51. Tells you when RED4ext, Cyber Engine Tweaks, ArchiveXL, TweakXL, Codeware or RedFileSystem is older than its first release for 2.51.
   - New: a note in Requirements if you have TweakXL 1.13.0, quoting what 1.13.1 fixed.
   - Fixed: after a small game patch, frameworks that were too old for the patch before it were no longer noticed.
   - Fixed: Requirements could show an old framework version after you had updated it.
-  - Fixed: your Windows account name is now hidden in saved reports, copied texts and --json files, also when it has accented letters, spaces or an apostrophe.
+  - Fixed: your Windows account name is now hidden in the paths in saved reports, copied texts and --json files, also when it has accented letters, spaces or an apostrophe.
   - Changed: the game update notice is shorter when there is nothing to update.
 
 ## Nexus description - edits
