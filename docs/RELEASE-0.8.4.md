@@ -2,14 +2,14 @@
 
 DRAFT, 28 Dec 2026. Nothing here is live. Windows only: game 2.51 support. The Linux / Steam Deck work is not in it.
 
-Test build: `dist-test\CrashDoctor-0.8.4-rc1` (branch `release-0.8.4`). The release itself is a new build with the
+Test build: `dist-test\CrashDoctor-0.8.4-rc2` (commit c2e859b, branch `release-0.8.4`; rc1 lacked the account name fix). The release itself is a new build with the
 version 0.8.4, so its hashes go here then: zip ______ bytes, MD5 ______, SHA-256 ______; exe MD5 ______.
 
-Checked on rc1: make-update251 94/94, Find it 32/32, save repair 45/45, profiles 24/24, language files 0 problems, private
-word check clean on the folder and the zip. The Windows fixtures and a real 2.51 install read the same as 0.8.4-test2.
+Checked on rc2: 2.51 test 94/94, account name test 100/100 (rc1 fails 60 of them), Find it 32/32, save repair 45/45, profiles 24/24, language files 0 problems, private
+word check clean on the folder and the zip. The Windows fixtures and a real 2.51 install read the same as rc1.
 
 ## Before the release
-- Test on 2.51: start the game once and quit normally, open rc1 and scan. The notice should say "your frameworks loaded
+- Test on 2.51: start the game once and quit normally, open rc2 and scan. The notice should say "your frameworks loaded
   on it", and Requirements should show a Codeware version. Save a report and copy the summary once.
 - `knowledge\releases\frameworks.json` was checked on 28 Dec 2026. If the release is more than a few days later, check the
   frameworks' release pages again and update `asOf`.
@@ -18,7 +18,7 @@ word check clean on the folder and the zip. The Windows fixtures and a real 2.51
 1. In the branch folder (`dist-test\_src-0.8.4`, branch `release-0.8.4`): finish this file, commit, then
    `git tag v0.8.4`. Build after tagging, never before (the exe carries the commit it was built from):
    `build.ps1 -Version 0.8.4`. It stops by itself if the private word check finds anything.
-2. Run the fixture comparison rc1 against 0.8.4 (only the version may differ) and fill in the hashes here (this edit is
+2. Run the fixture comparison rc2 against 0.8.4 (only the version may differ) and fill in the hashes here (this edit is
    a commit after the tag, as in 0.8.3).
 3. `git push origin v0.8.4` (the tag only). Create the GitHub release from it: title "Crash Doctor 0.8.4", the text below,
    attach `CrashDoctor-0.8.4-manual.zip`.
@@ -33,9 +33,13 @@ word check clean on the folder and the zip. The Windows fixtures and a real 2.51
 The local main has one unpushed commit, d12cdc3 (0.8.4-test2). Everything in it is in this branch, in a newer form, so it
 is replaced rather than merged:
 1. On main, with nothing uncommitted that matters: move main back to b3e8e42 (what GitHub has), then
-   `git merge release-0.8.4`. Tried with `git merge-tree`: one conflict, in `tools\README.md`, where both sides added
-   sections at the end. Keep both.
-2. Run the Proton suite again on the merged code.
+   `git merge release-0.8.4`. Tried with `git merge-tree`: four conflicts, all small.
+   - `tools\README.md`: both sides added sections at the end. Keep both.
+   - `src\Engine\HtmlExporter.cs`: keep this branch's version of `ScrubPaths` and put main's `Privacy.ScrubLinux(json)`
+     line (with its comment) back as its first step.
+   - `src\Program.cs`, the `--json` line: this branch's `HtmlExporter.ScrubPaths(json)`; it then covers Linux names too.
+   - `ui\index.html`, the two copied texts: `scrubLinux(scrubUser(...))`, and keep both functions.
+2. Run the Proton suite and `test-scrub.py` on the merged code.
 3. The Linux part calls itself 0.8.4 in these places; change them to 0.8.5: `docs\LINUX-PROTON-GUIDE.md` (3),
    `docs\LINUX-ESTIMATE.md` (1), `src\Engine\HtmlExporter.cs` (1 comment), `tools\README.md` (the make-proton-fixture
    heading), `tools\make-proton-fixture.py`, `tools\test-proton.py`, `tools\run-fixtures.py` (1 each). The 0.8.4 marks on
@@ -69,6 +73,8 @@ that artifact.
 - Requirements could show an old framework version, read from an old log, after you had updated it. It now shows no
   version until the game has run once with the new file.
 - The update notice mentions release notes only when it names a release from them.
+- Your Windows account name is now hidden in everything made for sharing: the saved report, Copy summary, Copy for an AI
+  and `--json`, including names with accented letters, spaces or an apostrophe.
 
 It still changes nothing unless you press a button that says so.
 
@@ -83,6 +89,7 @@ gramersssss
   - New: a note in Requirements if you have TweakXL 1.13.0, quoting what 1.13.1 fixed.
   - Fixed: after a small game patch, frameworks that were too old for the patch before it were no longer noticed.
   - Fixed: Requirements could show an old framework version after you had updated it.
+  - Fixed: your Windows account name is now hidden in saved reports, copied texts and --json files, also when it has accented letters, spaces or an apostrophe.
   - Changed: the game update notice is shorter when there is nothing to update.
 
 ## Nexus description - edits
