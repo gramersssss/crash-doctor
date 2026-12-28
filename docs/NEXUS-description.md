@@ -20,6 +20,8 @@ the first question was whether Crash Doctor itself could be the cause), the ques
 doing" lines under Main features, Find it's "Which mods to test" (only the recently installed or updated, asked for
 by hunthippie), version 0.8.3 and the GitHub link to v0.8.3.
 
+Refreshed for 0.8.4 (game 2.51): version and GitHub link only.
+
 ---
 
 ## 1. Form fields
@@ -30,7 +32,7 @@ by hunthippie), version 0.8.3 and the GitHub link to v0.8.3.
 | Category | Utilities |
 | Tagline | Reads your crash dumps and mod logs, and tells you what actually happened. |
 | Short description (approved 14 Sep, 310 chars) | Find out why your modded Cyberpunk 2077 crashed. Crash Doctor reads the crash reports and mod logs already on your PC, groups repeat crashes together, rules out mods that also act up when the game runs fine, and shows how full your graphics card was. It can also save crash logs and graphics settings profiles. |
-| Version | 0.8.3 |
+| Version | 0.8.4 |
 | Tags | Utilities, Modders Resources, Bug Fix, Performance, Debug |
 | Requirements | Windows 10/11 64-bit. Microsoft WebView2 runtime (already present on up-to-date Windows 11). No .NET install needed. Optional: Advanced Crash Reporter (34403), read when installed. |
 | Permissions | Reads by default. Changes a mod file or the game's graphics settings, or writes a repaired copy of a save, only when you click and confirm; always backed up or kept, and undoable. |
@@ -81,7 +83,7 @@ against one real mod so far. The evidence it reads is the same everywhere, so mo
 ### Installation instructions
 
 **Install.** Unzip anywhere and run `CrashDoctor.exe`. It is not a mod; it does not go in the game
-folder unless you want it to. The same zip is on GitHub: github.com/gramersssss/crash-doctor/releases/tag/v0.8.3
+folder unless you want it to. The same zip is on GitHub: github.com/gramersssss/crash-doctor/releases/tag/v0.8.4
 
 **There is no Vortex package**, on purpose. Crash Doctor is not a mod and does not belong in the game folder. If you
 want a launch button in Vortex, add `CrashDoctor.exe` to its dashboard as a tool. With Mod Organizer 2 you do not need
@@ -261,7 +263,7 @@ saved report.
 
 [size=4][b]Installation instructions[/b][/size]
 
-[b]Install.[/b] Unzip anywhere and run CrashDoctor.exe. It is not a mod; it does not go in the game folder unless you want it to. The same zip is on GitHub: [url=https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.3]github.com/gramersssss/crash-doctor/releases/tag/v0.8.3[/url]
+[b]Install.[/b] Unzip anywhere and run CrashDoctor.exe. It is not a mod; it does not go in the game folder unless you want it to. The same zip is on GitHub: [url=https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.4]github.com/gramersssss/crash-doctor/releases/tag/v0.8.4[/url]
 
 [b]There is no Vortex package[/b], on purpose. Crash Doctor is not a mod and does not belong in the game folder. If you want a launch button in Vortex, add CrashDoctor.exe to its dashboard as a tool. With Mod Organizer 2 you do not need to start it through MO2: it finds the MO2 instance that manages your game by itself.
 

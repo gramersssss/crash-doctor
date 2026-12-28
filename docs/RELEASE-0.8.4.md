@@ -1,0 +1,97 @@
+# Crash Doctor 0.8.4 - release texts
+
+DRAFT, 28 Dec 2026. Nothing here is live. Windows only: game 2.51 support. The Linux / Steam Deck work is not in it.
+
+Test build: `dist-test\CrashDoctor-0.8.4-rc1` (branch `release-0.8.4`). The release itself is a new build with the
+version 0.8.4, so its hashes go here then: zip ______ bytes, MD5 ______, SHA-256 ______; exe MD5 ______.
+
+Checked on rc1: make-update251 94/94, Find it 32/32, save repair 45/45, profiles 24/24, language files 0 problems, private
+word check clean on the folder and the zip. The Windows fixtures and a real 2.51 install read the same as 0.8.4-test2.
+
+## Before the release
+- Test on 2.51: start the game once and quit normally, open rc1 and scan. The notice should say "your frameworks loaded
+  on it", and Requirements should show a Codeware version. Save a report and copy the summary once.
+- `knowledge\releases\frameworks.json` was checked on 28 Dec 2026. If the release is more than a few days later, check the
+  frameworks' release pages again and update `asOf`.
+
+## Release order
+1. In the branch folder (`dist-test\_src-0.8.4`, branch `release-0.8.4`): finish this file, commit, then
+   `git tag v0.8.4`. Build after tagging, never before (the exe carries the commit it was built from):
+   `build.ps1 -Version 0.8.4`. It stops by itself if the private word check finds anything.
+2. Run the fixture comparison rc1 against 0.8.4 (only the version may differ) and fill in the hashes here (this edit is
+   a commit after the tag, as in 0.8.3).
+3. `git push origin v0.8.4` (the tag only). Create the GitHub release from it: title "Crash Doctor 0.8.4", the text below,
+   attach `CrashDoctor-0.8.4-manual.zip`.
+4. Upload the Nexus file (below). Over 10 MB, so the author uploads it himself.
+5. Only when both are live: bring main up to date (next section) with `version.json` as its last commit, and push main.
+   That file on main is what tells every running copy that 0.8.4 is out. Check the raw file afterwards.
+6. Pinned post first line, description edits, Version field.
+
+## Bringing it into main, and the version names
+0.8.4 is this Windows release; Linux becomes the version after it, 0.8.5 (next test build: 0.8.5-test1).
+
+The local main has one unpushed commit, d12cdc3 (0.8.4-test2). Everything in it is in this branch, in a newer form, so it
+is replaced rather than merged:
+1. On main, with nothing uncommitted that matters: move main back to b3e8e42 (what GitHub has), then
+   `git merge release-0.8.4`. Tried with `git merge-tree`: one conflict, in `tools\README.md`, where both sides added
+   sections at the end. Keep both.
+2. Run the Proton suite again on the merged code.
+3. The Linux part calls itself 0.8.4 in these places; change them to 0.8.5: `docs\LINUX-PROTON-GUIDE.md` (3),
+   `docs\LINUX-ESTIMATE.md` (1), `src\Engine\HtmlExporter.cs` (1 comment), `tools\README.md` (the make-proton-fixture
+   heading), `tools\make-proton-fixture.py`, `tools\test-proton.py`, `tools\run-fixtures.py` (1 each). The 0.8.4 marks on
+   check-names and update251 are right and stay.
+4. Last commit: `version.json` (below).
+The folders `dist-test\CrashDoctor-0.8.4-test1` and `-test2` keep their names: they are history, were never public, and
+must not be released. GitHub's Linux job names its artifact by `version.json`, so until 0.8.5 it says 0.8.4: never release
+that artifact.
+
+`version.json` for main (not changed yet):
+```json
+{
+  "version": "0.8.4",
+  "url": "https://www.nexusmods.com/cyberpunk2077/mods/33934",
+  "notes": "0.8.4: knows game 2.51 and which RED4ext, Cyber Engine Tweaks, ArchiveXL, TweakXL, Codeware and RedFileSystem releases are the first for it, and says when yours are older. Also on GitHub: https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.4"
+}
+```
+
+## GitHub release (tag v0.8.4, title "Crash Doctor 0.8.4")
+
+**What's new**
+- **Game 2.51.** Crash Doctor knows the first release for 2.51 of RED4ext (1.32.0), Cyber Engine Tweaks (1.39.0),
+  ArchiveXL (1.29.0), TweakXL (1.13.0), Codeware (1.22.0) and RedFileSystem (0.17.0), from their own release notes, checked
+  on 28 December 2026. If yours is older, the game update notice in Health and the Requirements tab say so and name the
+  version to update to.
+- **TweakXL 1.13.0.** If you have exactly that version, Requirements quotes the one fix listed for 1.13.1 and suggests
+  updating. It is not known to cause crashes.
+
+**Fixed**
+- After a small game patch, Crash Doctor stopped noticing frameworks that were already too old for the patch before it.
+- Requirements could show an old framework version, read from an old log, after you had updated it. It now shows no
+  version until the game has run once with the new file.
+- The update notice mentions release notes only when it names a release from them.
+
+It still changes nothing unless you press a button that says so.
+
+gramersssss
+
+## Nexus file
+- Name: CrashDoctor 0.8.4 | Version: 0.8.4 | tick "Update mod version" | update of 0.8.3 | Main, primary
+- File description:
+  Knows game 2.51: names the first RED4ext, Cyber Engine Tweaks, ArchiveXL, TweakXL, Codeware and RedFileSystem releases for it, and tells you when yours are older.
+- Changelog:
+  - New: supports game 2.51. Tells you when RED4ext, Cyber Engine Tweaks, ArchiveXL, TweakXL, Codeware or RedFileSystem is older than its first release for 2.51.
+  - New: a note in Requirements if you have TweakXL 1.13.0, quoting what 1.13.1 fixed.
+  - Fixed: after a small game patch, frameworks that were too old for the patch before it were no longer noticed.
+  - Fixed: Requirements could show an old framework version after you had updated it.
+  - Changed: the game update notice is shorter when there is nothing to update.
+
+## Nexus description - edits
+Do not paste the whole of `docs\NEXUS-description.md` over the live page. Form-field Version: 0.8.4. One edit, the install
+line: replace both `v0.8.3` in the GitHub link (the url and the visible text) with `v0.8.4`:
+```bbcode
+[url=https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.4]github.com/gramersssss/crash-doctor/releases/tag/v0.8.4[/url]
+```
+
+## Pinned post (sticky 177076443) - new first line
+> **0.8.4 is out, for game 2.51:** it knows which RED4ext, Cyber Engine Tweaks, ArchiveXL, TweakXL and Codeware releases
+> are the first for 2.51, and tells you if yours are older.
