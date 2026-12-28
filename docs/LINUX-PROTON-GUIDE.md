@@ -1,6 +1,6 @@
 # Crash Doctor on Linux and Steam Deck (Proton): guide draft
 
-DRAFT for 0.8.4 (route A1 in `docs\LINUX-ESTIMATE.md`). Not published anywhere yet. Nobody on the team has a Linux PC:
+DRAFT for 0.8.5 (route A1 in `docs\LINUX-ESTIMATE.md`). Not published anywhere yet. Nobody on the team has a Linux PC:
 this has been tested against made-up Proton installs on Windows (`tools\test-proton.py`) and, once the GitHub Actions
 job has run, under Wine on Linux. It has **not** been tried on a real Linux PC or Steam Deck yet. Change the wording
 below once a volunteer has run it.
@@ -56,7 +56,7 @@ Crash Doctor has no Linux build. On Linux the game runs through Steam's Proton, 
 run once inside the **game's own Proton prefix**, without a window, it scans exactly what it scans on Windows and
 writes the usual report as an HTML file you open in any browser.
 
-**Status:** new in 0.8.4 and not yet tried on a real Linux PC or Steam Deck. It is tested against made-up Proton
+**Status:** new in 0.8.5 and not yet tried on a real Linux PC or Steam Deck. It is tested against made-up Proton
 installs (`tools/make-proton-fixture.py`, `tools/test-proton.py`) and under Wine in GitHub Actions
 (`.github/workflows/linux-proton.yml`). Reports from real machines are very welcome (Nexus Posts tab or an issue here).
 
@@ -97,7 +97,7 @@ report went and whether it read the game's Proton prefix.
 - **Why `--appid 1091500`**: it starts Crash Doctor in the game's prefix
   (`<library>/steamapps/compatdata/1091500/pfx`), where the game keeps `UserSettings.json`, its crash reports
   (`AppData/Local/REDEngine/ReportQueue`) and its saves. Don't add Crash Doctor to Steam as a non-Steam game, which
-  gives it a prefix of its own. (0.8.4 tries to read the game's prefix even then, when it finds the game in a Steam
+  gives it a prefix of its own. (0.8.5 tries to read the game's prefix even then, when it finds the game in a Steam
   library, but the protontricks way is the one to use.)
 - **Where it looks for the game**: `~/.local/share/Steam`, `~/.steam/steam`, Flatpak Steam
   (`~/.var/app/com.valvesoftware.Steam/...`), Snap Steam, and every library in their `libraryfolders.vdf`

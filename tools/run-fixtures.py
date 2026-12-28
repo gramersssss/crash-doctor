@@ -37,7 +37,7 @@ def run(exe, src, out):
     os.makedirs(out, exist_ok=True)
     work = os.path.join(out, '_work')
     for name in sorted(os.listdir(src)):
-        proton = name.startswith('proton')     # make-proton-fixture.py: the game is found, not given (0.8.4)
+        proton = name.startswith('proton')     # make-proton-fixture.py: the game is found, not given (0.8.5)
         if name in SKIP or not (proton or os.path.isdir(os.path.join(src, name, 'game'))):
             continue
         fx = os.path.join(work, name)

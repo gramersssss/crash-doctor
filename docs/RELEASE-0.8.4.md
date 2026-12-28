@@ -33,31 +33,12 @@ files 0 problems, private word check clean on the folder and the zip, 13 fixture
    That file on main is what tells every running copy that 0.8.4 is out. Check the raw file afterwards.
 6. Pinned post first line, description edits, Version field.
 
-## Bringing it into main, and the version names
-0.8.4 is this Windows release; Linux becomes the version after it, 0.8.5 (next test build: 0.8.5-test1).
+## Main, and the version names
+0.8.4 is this Windows release. main holds it merged with the Linux work, which becomes the version after it, 0.8.5 (next test
+build: 0.8.5-test1). GitHub's Linux job names its artifact by `version.json`, so until 0.8.5 it says 0.8.4: never release
+that artifact. main's last commit is `version.json` 0.8.4: push it only when both downloads are live.
 
-The local main has one unpushed commit, d12cdc3 (0.8.4-test2). Everything in it is in this branch, in a newer form, so it
-is replaced rather than merged:
-1. On main: `git reset --keep b3e8e42` (what GitHub has; `--keep`, not `--hard`, so uncommitted edits stay), then
-   `git merge release-0.8.4`. Tried with `git merge-tree`: four conflicts, all small.
-   - `tools\README.md`: both sides added sections at the end. Keep both.
-   - `src\Engine\HtmlExporter.cs`: keep this branch's version of `ScrubPaths` and put main's `Privacy.ScrubLinux(json)`
-     line (with its comment) back as its first step.
-   - `src\Program.cs`, the `--json` line: this branch's `HtmlExporter.ScrubPaths(json)`; it then covers Linux names too.
-   - `ui\index.html`, the two copied texts: `scrubLinux(scrubUser(...))`, and keep both functions.
-2. Run the Proton suite and `test-scrub.py` on the merged code.
-3. The Linux part calls itself 0.8.4 in these places; change them to 0.8.5: `docs\LINUX-PROTON-GUIDE.md` (3),
-   `docs\LINUX-ESTIMATE.md` (1), `src\Engine\HtmlExporter.cs` (1 comment), `tools\README.md` (the make-proton-fixture
-   heading), `tools\make-proton-fixture.py`, `tools\test-proton.py`, `tools\run-fixtures.py` (1 each). The 0.8.4 marks on
-   check-names and update251 are right and stay.
-4. Last commit: `version.json` (below).
-The folders `dist-test\CrashDoctor-0.8.4-test1` and `-test2` keep their names: they are history, were never public, and
-must not be released. GitHub's Linux job names its artifact by `version.json`, so until 0.8.5 it says 0.8.4: never release
-that artifact.
-
-Check before pushing: `git log origin/main..main` must not list d12cdc3, and `git grep` must not find a private word.
-
-`version.json` for main (not changed yet):
+`version.json` on main:
 ```json
 {
   "version": "0.8.4",

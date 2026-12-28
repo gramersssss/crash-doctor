@@ -1,4 +1,4 @@
-"""Checks route A1 (0.8.4): the Windows exe scanning a Proton install headless, as a Linux player runs it.
+"""Checks route A1 (0.8.5): the Windows exe scanning a Proton install headless, as a Linux player runs it.
 
     python tools/test-proton.py <CrashDoctor.exe> <fixtures folder> <scratch folder> [--wine]
 

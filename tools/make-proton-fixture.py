@@ -1,4 +1,4 @@
-"""Builds the Proton fixtures (0.8.4): Cyberpunk 2077 installed through Steam on Linux / a Steam Deck, the game run by
+"""Builds the Proton fixtures (0.8.5): Cyberpunk 2077 installed through Steam on Linux / a Steam Deck, the game run by
 Proton, and Crash Doctor's Windows exe scanning it headless (route A1, docs\\LINUX-ESTIMATE.md and
 docs\\LINUX-PROTON-GUIDE.md).
 

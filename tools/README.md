@@ -334,7 +334,7 @@ same quest step" instead, with no Find it push (Find it needs a fault to hunt).
 Writes `knowledge\quests\quests.json` (quest path -> English name, 379 quests of game 2.5, from the Job Tracker's
 table, which was generated from the game's journal) plus the few hand-added keywords in the script.
 
-## make-proton-fixture.py and test-proton.py (0.8.4)
+## make-proton-fixture.py and test-proton.py (0.8.5)
 
     python tools/make-proton-fixture.py C:\temp\fixtures
     python tools/test-proton.py <CrashDoctor.exe> C:\temp\fixtures <scratch folder> [--wine]

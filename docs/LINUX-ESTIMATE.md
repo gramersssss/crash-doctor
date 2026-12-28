@@ -250,7 +250,7 @@ add-ons, each 3-6 h: `journalctl -k` GPU driver events (NVIDIA Xid, amdgpu timeo
   numbers; a "Proton" line in the report header; a Proton-prefix fixture (`make-proton-fixture.py`); `Rules.cs:142`
   through `GamePaths.SavedGames`.
 - Agent: 5-7 h. Tests: 1 fixture round (no change on Windows fixtures, the Proton fixture finds its crashes), 1 Wine
-  CI round, 1-2 volunteer rounds. Ships as a normal Windows release (0.8.4 or 0.9.0): Windows users see no change.
+  CI round, 1-2 volunteer rounds. Ships as a normal Windows release (0.8.5): Windows users see no change.
 - Risk: low. All changes are behind "running under Wine" or in the scrub, which Windows fixtures cover.
 
 ### B: native Linux, browser mode
