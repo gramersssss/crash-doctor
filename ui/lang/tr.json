@@ -1539,7 +1539,7 @@
   },
   "known.old": "{name} {installed}, oyun {game} için ilk {name} sürümü olan {needed} sürümünden eski ({date}). {needed} veya daha yenisine güncelleyin.",
   "known.oldNoDate": "{name} {installed}, oyun {game} için ilk {name} sürümü olan {needed} sürümünden eski. {needed} veya daha yenisine güncelleyin.",
-  "known.noRelease": "{name} {installed}, oyun {built} için derlendi ve Crash Doctor'ın bu sürümü hazırlandığında ({date}) {game} için henüz bir {name} sürümü yoktu; ne zaman çıkacağını Nexus sayfası söyler.",
+  "known.note": "{name} {installed}: sonraki sürüm {fixed}, kendi notlarında \"{says}\" diyor. {name} için {fixed} veya daha yeni bir sürüme güncellemek yerinde olur. Bunun çökmeye yol açtığı bilinmiyor.",
   "plugin.refusedPlain": "Kısacası: {name} {version}, oyun yapısı {runtime} için derlendi ve RED4ext bir eklentiyi derlenmediği bir oyun yapısında başlatmaz. Yazarı oyununuz için bir sürüm çıkarana kadar kapalıdır, bozuk değildir.",
   "update.fw.pluginDiedLoading": "Oyun, RED4ext {name} eklentisini yüklerken kapandı: RED4ext günlüğü \"Loading plugin … {name}.dll\" satırında bitiyor, sonrasında hiçbir şey yok. Eski bir oyun sürümü için derlenmiş yerel bir eklenti, yeni sürümde oyunu açılıştan saniyeler sonra böyle çökertebilir.",
   "update.adviceKnown": "Yukarıda adı geçen ve {version} için sürümü çıkmış çerçeveleri güncelleyin. Diğerleri için modları tek tek yeniden kurmak ya da kapatmak yerine sürümlerini bekleyin; o zamana kadar modsuz oynamak güvenli seçimdir.",

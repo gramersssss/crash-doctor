@@ -173,9 +173,12 @@ English whatever the window shows, because the people answering them mostly read
   from what each framework's log wrote on the new build first. Patch 2.5 (22 Oct 2026) showed the limit of logs alone:
   RED4ext 1.30.0 started on 2.5 without a word of complaint though 1.31.0 is the release for 2.5, and ArchiveXL took
   the game down before it could log anything. So since 0.8.0 there is a small table (`knowledge\releases\frameworks.json`,
-  `KnownReleases.cs`) holding only checkable facts: the first release that supports a game version, and the newest
-  release on a stated date with the game it was built for - always shown with that date. A version newer than the
-  table knows is never flagged. It still keeps no guess about what a future release will support.
+  `KnownReleases.cs`) holding only checkable facts: the first release that supports a game version, shown with the date
+  the table was checked. That is a minimum: it carries forward to later game versions (0.8.4; 2.51 showed that matching
+  versions exactly drops every minimum on the next small patch) and never back to an older one. A version newer than
+  the table knows is never flagged. It still keeps no guess about what a future release will support, and it says
+  nothing when it has nothing to add. A line may also quote what a release's own changelog fixed in the one before
+  (TweakXL 1.13.0): Requirements shows it as a reason to update, never as the cause of a crash.
 - A RED4ext log whose last line is "Loading plugin from '...X.dll'" ended inside X's start-up: that is an observation,
   like ACR seeing a mod's code on the faulting thread, so X is a high suspect for that crash.
 

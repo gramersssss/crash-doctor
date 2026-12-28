@@ -275,9 +275,8 @@ Expected: a MEDIUM "Your game updated to 2.5" item saying each framework was ins
 ran, then one "start the game once and scan again"; nothing "outdated" in Requirements; no AppearanceRuntimePlugin
 refusal anywhere (its file was replaced too).
 
-The "no release for this game yet" sentence (`known.noRelease`) no longer fires in any fixture since the table gained
-the 25 Oct 2.5 releases; it was watched firing on 24 Oct (ArchiveXL 1.27.5 "built for 2.31, no release for 2.5 yet")
-and stays for the next patch.
+The "no release for this game yet" sentence (`known.noRelease`) was removed in 0.8.4: nothing had set it off since the
+table gained the 25 Oct releases, and on a small patch it would have overruled logs that say a framework runs.
 
 Notes (24 Oct 2026): `make-acr-fixture.py` writes a stand-in `config.ini` when ACR itself has been purged (its reports
 stay behind). `make-twobuild-fixture.py` needs the two 6 Sep 2026 crash folders, which the game has since rotated out
@@ -358,3 +357,27 @@ the JSON or HTML, Linux paths given to `--game` and `--html`, no redirect when r
 hands it Z:\ paths: that is what the GitHub Actions job (`.github/workflows/linux-proton.yml`) runs.
 
 `CrashDoctor.exe --scrub-test <in> <out>` runs the saved report's path scrub on any text file.
+
+## check-names.py (0.8.4)
+
+    python tools/check-names.py private-words.txt <built folder or zip> [...]
+
+Fails when a private word (this PC's login name, for one) is anywhere in what ships. `build.ps1` runs it on the folder and the zip and stops the build. `private-words.txt` (one word per line) is
+git-ignored and must be made by hand on a new PC.
+
+## make-update251-fixture.py and test-update251.py (0.8.4)
+
+    python tools/make-update251-fixture.py C:\temp\fixtures
+    python tools/test-update251.py <CrashDoctor.exe> C:\temp\fixtures <scratch folder>
+
+The release table on both sides of patch 2.51: outdated, current and first-release frameworks on 2.51, the right
+frameworks on 2.5 and 2.31 (a newer minimum must not reach back), a made-up 2.52 (the 2.51 minimums carry forward), and an
+exe that names no game version at all. The expected results are in the test and in the builder's header.
+
+## test-scrub.py (0.8.4)
+
+    python tools/test-scrub.py <CrashDoctor.exe> C:\temp\fixtures <scratch folder>
+
+No Windows account name in anything made for sharing: `--json`, the saved report (English and German) and the two copied
+texts, with made-up names holding accents (composed and decomposed), spaces, an apostrophe, other alphabets and an emoji.
+Needs the `healthy` fixture and Microsoft Edge (headless, its own profile folder) for the page's copy functions.

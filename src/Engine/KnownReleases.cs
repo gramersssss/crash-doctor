@@ -15,8 +15,13 @@ namespace CrashDoctor.Engine;
 //   - ArchiveXL 1.27.5 took the game down while it was loading, before it could log anything but "is starting".
 // A release note is a checkable fact, unlike a guess about the future, so only two kinds of entry are kept:
 //   "for":    the first release that supports a game version (stays true for ever);
-//   "latest": the newest release on the asOf date and the game it was built for - always shown with that date,
-//             because a newer release can appear the next day.
+//             It is a minimum, so it also holds for every later game version until that version gets its own line
+//             (2.51 came out on 8 Dec 2026 and 0.8.3, matching versions exactly, dropped the 2.5 minimums on it).
+//             It never applies to an older game: ArchiveXL 1.27.5 is the right one on 2.31;
+//   "notes":  a release whose successor's own changelog names something it fixes, for that exact version only.
+// ("latest" in the file is a record for whoever updates it; nothing here reads it. Until 0.8.4 a "no release for this
+// game yet" sentence was built from it. Dropped: on every small patch it would have called frameworks that run fine
+// "behind", over what their own logs say.)
 // An installed version newer than anything in the table is never flagged: the table is old then, not the framework.
 // The rule rejected in Rules.cs ("native plugin is older than the game build") guessed from dates; this does not.
 public sealed class KnownReleaseData
@@ -31,17 +36,20 @@ public sealed class KnownFramework
     public string Name { get; set; } = "";
     public string? Nexus { get; set; }
     public List<KnownFor> For { get; set; } = new();
-    public string? Latest { get; set; }
-    public string? LatestFor { get; set; }
+    public List<KnownNote> Notes { get; set; } = new();
     public string? Source { get; set; }
 }
 public sealed class KnownFor { public string Game { get; set; } = ""; public string From { get; set; } = ""; public string? Released { get; set; } }
+
+/// <summary>Release <c>Version</c> has something that release <c>FixedIn</c> fixed; <c>Says</c> is that changelog, quoted.</summary>
+public sealed class KnownNote { public string Version { get; set; } = ""; public string FixedIn { get; set; } = ""; public string Says { get; set; } = ""; }
 
 public sealed class KnownCheck
 {
     public string Name { get; set; } = "";
     public string Installed { get; set; } = "";
-    public string Kind { get; set; } = "";        // old (a release for this game exists) | noRelease (none known on asOf)
+    public string Kind { get; set; } = "";        // old (older than the first release for this game, or for the newest earlier one in the table)
+    public string ForGame { get; set; } = "";     // the game version that minimum belongs to
     public string Text { get; set; } = "";        // token
     public string? Nexus { get; set; }
 }
@@ -82,7 +90,12 @@ public static class KnownReleases
     }
 
     /// <summary>The game version to judge against: the build first (exact), then the product version.</summary>
-    public static string GameKey(string fileVersion, string version) => GameOfBuild(fileVersion) ?? Normalise(version);
+    /// <remarks>
+    /// Four numbers are a build ("3.0.80.33925", shown as the version when nothing names it), not a game version: read
+    /// as one it would be "3.0", newer than everything in the table, and an old game would get the newest minimums.
+    /// </remarks>
+    public static string GameKey(string fileVersion, string version) =>
+        GameOfBuild(fileVersion) ?? GameOfBuild(version) ?? (Regex.IsMatch(version ?? "", @"^\s*\d+\.\d+\.\d+\.\d+") ? "" : Normalise(version));
 
     /// <summary>"1.27.5" out of "v1.38.0 [HEAD]", "1.27.5.2610192005" or "1.31.0".</summary>
     public static System.Version? Parse(string? v)
@@ -94,9 +107,13 @@ public static class KnownReleases
     }
     static int Cmp(string? a, string? b) => (Parse(a), Parse(b)) is (System.Version x, System.Version y) ? x.CompareTo(y) : 0;
     // game versions are decimals, not dotted versions: 2.5 came after 2.31 (and 2.12 before 2.2)
-    static int CmpGame(string a, string b) =>
-        decimal.TryParse(Normalise(a), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var x)
-        && decimal.TryParse(Normalise(b), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var y) ? x.CompareTo(y) : 0;
+    static decimal? GameNumber(string v) =>
+        decimal.TryParse(Normalise(v), System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var x) ? x : null;
+
+    /// <summary>The minimum that holds on this game: its own line, else the newest line for an earlier game; null for a game older than all of them (or unreadable).</summary>
+    static KnownFor? MinimumFor(KnownFramework fw, string game) =>
+        GameNumber(game) is not { } g ? null
+        : fw.For.Where(f => GameNumber(f.Game) is { } n && n <= g).OrderByDescending(f => GameNumber(f.Game)).FirstOrDefault();
     static string Short(string v) => Parse(v)?.ToString() ?? v;
 
     static readonly Dictionary<string, string[]> Files_ = new(StringComparer.OrdinalIgnoreCase)
@@ -162,22 +179,24 @@ public static class KnownReleases
     {
         var fw = Data.Frameworks.FirstOrDefault(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         if (fw == null || string.IsNullOrEmpty(installed) || Parse(installed) == null || game.Length == 0) return null;
-        var forGame = fw.For.FirstOrDefault(f => Normalise(f.Game) == game);
-        if (forGame != null)
-        {
-            if (Cmp(installed, forGame.From) >= 0) return null;
-            return new KnownCheck { Name = fw.Name, Installed = installed, Kind = "old", Nexus = fw.Nexus,
-                Text = forGame.Released is { } rel && DateTime.TryParse(rel, out var rd)
-                    ? L.T("known.old", fw.Name, installed, forGame.From, game, L.Date(rd, "dmy"))
-                    : L.T("known.oldNoDate", fw.Name, installed, forGame.From, game) };
-        }
-        // no release for this game in the table: say so only for a game newer than the one the latest release was
-        // built for, and only for an installed version no newer than that latest release
-        if (fw.LatestFor != null && fw.Latest != null && CmpGame(game, fw.LatestFor) > 0 && Cmp(installed, fw.Latest) <= 0
-            && DateTime.TryParse(Data.AsOf, out var asOf))
-            return new KnownCheck { Name = fw.Name, Installed = installed, Kind = "noRelease", Nexus = fw.Nexus,
-                Text = L.T("known.noRelease", fw.Name, installed, fw.LatestFor, game, L.Date(asOf, "dmy")) };
-        return null;
+        var min = MinimumFor(fw, game);
+        if (min == null || Cmp(installed, min.From) >= 0) return null;
+        var minGame = Normalise(min.Game);
+        return new KnownCheck { Name = fw.Name, Installed = installed, Kind = "old", ForGame = minGame, Nexus = fw.Nexus,
+            Text = min.Released is { } rel && DateTime.TryParse(rel, out var rd)
+                ? L.T("known.old", fw.Name, installed, min.From, minGame, L.Date(rd, "dmy"))
+                : L.T("known.oldNoDate", fw.Name, installed, min.From, minGame) };
+    }
+
+    /// <summary>
+    /// What the framework's own changelog says about exactly this installed release, or "" (shown in Requirements only:
+    /// it is a reason to update, not evidence about a crash, and it changes no status).
+    /// </summary>
+    public static string Note(string name, string? installed)
+    {
+        var fw = Data.Frameworks.FirstOrDefault(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        if (Parse(installed) is not { } v || fw?.Notes.FirstOrDefault(n => v.Equals(Parse(n.Version))) is not { } note) return "";
+        return L.T("known.note", fw.Name, v.ToString(), note.FixedIn, note.Says);
     }
 
     /// <summary>Every framework in the table that is installed now and that the table says is behind this game.</summary>

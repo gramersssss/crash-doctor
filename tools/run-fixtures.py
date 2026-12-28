@@ -23,6 +23,12 @@ def norm(o, fx):
     if isinstance(o, list):
         return [norm(v, fx) for v in o]
     if isinstance(o, str):
+        o = o.replace(fx, '<FX>').replace(fx.replace('\\', '/'), '<FX>')
+        # since 0.8.4 --json hides the profile folder, as the saved report does; older builds are brought to the same form
+        home = os.path.expanduser('~')
+        for a in (home, home.replace('\\', '/')):
+            o = o.replace(a, '%USERPROFILE%')
+            fx = fx.replace(a, '%USERPROFILE%')
         return o.replace(fx, '<FX>').replace(fx.replace('\\', '/'), '<FX>')
     return o
 
@@ -75,8 +81,9 @@ def diff(a, b, path, out):
 
 
 # Differences two runs of the SAME build show (measured 10 Nov 2026): the crash-log zips' times and sizes, the copy
-# time of files that "what changed" dates by their copy, and the length of a session still counted up to now.
-NOISE = [re.compile(p) for p in (r'^\.archive\.', r'^\.recentChanges\[\d+\]\.at$', r'^\.sessions\[\d+\]\.changes\[\d+\]\.at$')]
+# time of files that "what changed" dates by their copy, and the length of a session still counted up to now. Find it's dated
+# list is the same copy times (and their order); update.current is the build's own version.
+NOISE = [re.compile(p) for p in (r'^\.archive\.', r'^\.recentChanges\[\d+\]\.at$', r'^\.sessions\[\d+\]\.changes\[\d+\]\.at$', r'^\.findIt\.dated\[', r'^\.update\.current$')]
 
 
 def noise(p, x, y):

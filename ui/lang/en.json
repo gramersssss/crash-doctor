@@ -1539,7 +1539,7 @@
   },
   "known.old": "{name} {installed} is older than {needed}, the first {name} release for game {game} ({date}). Update it to {needed} or newer.",
   "known.oldNoDate": "{name} {installed} is older than {needed}, the first {name} release for game {game}. Update it to {needed} or newer.",
-  "known.noRelease": "{name} {installed} was built for game {built}, and there was no {name} release for {game} yet when this version of Crash Doctor was made ({date}); its Nexus page says when there is one.",
+  "known.note": "{name} {installed}: the release after it, {fixed}, says in its own notes \"{says}\". Updating {name} to {fixed} or newer is worth doing. This is not known to cause crashes.",
   "plugin.refusedPlain": "In plain words: {name} {version} was built for game build {runtime}, and RED4ext does not start a plugin on a game build it was not built for. It is switched off, not broken, until its author releases a version for your game.",
   "update.fw.pluginDiedLoading": "The game closed while RED4ext was loading {name}: RED4ext's log stops at \"Loading plugin … {name}.dll\" with nothing after it. A native plugin built for an older game version can take the game down like this on a new one, seconds after it starts.",
   "update.adviceKnown": "Update the frameworks that already have a release for {version}, named above. For the others, wait for their releases rather than reinstalling or disabling mods one by one; playing without mods until then is the safe choice.",

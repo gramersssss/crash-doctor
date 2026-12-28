@@ -82,7 +82,7 @@ c, out = run("--profiles"); check("list shows High quality as active", "High qua
 
 c, out = run("--profile-apply", "Current"); check("apply Current back", c == 0, out)
 now, orig = opts(SETTINGS), opts(ORIG)
-check("settings values match the original again", all(now[k]["value"] == orig[k]["value"] for k in orig))
+check("settings values match the original again", now.keys() == orig.keys() and all(now[k].get("value", "<none>") == orig[k].get("value", "<none>") for k in orig))
 
 c, out = run("--profile-undo"); check("undo 1 (back to High quality)", c == 0 and opts(SETTINGS)["/graphics/presets/TextureQuality"]["value"] == "High", out)
 c, out = run("--profile-undo"); check("undo 2 (back to the original file)", c == 0, out)

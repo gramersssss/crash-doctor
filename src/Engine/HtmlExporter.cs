@@ -66,6 +66,7 @@ public static class HtmlExporter
 
     // A catch-all rather than a list of known fields: anything that ends up in the report later is covered without
     // anyone having to remember this file exists.
+    // The command line's --json goes through it too: that file is made for pasting into a thread.
     internal static string ScrubPaths(string json)
     {
         // Linux and Steam Deck paths first (Z:\home\<name>, /home/<name>, SD cards ...): under Proton the game, its
@@ -77,13 +78,15 @@ public static class HtmlExporter
             var back = profile;                                   // C:\Users\name
             var fwd = profile.Replace('\\', '/');                 // C:/Users/name
             var escaped = back.Replace(@"\", @"\\");              // as it appears inside JSON
-            foreach (var form in new[] { escaped, fwd, back })
+            var ascii = JsonSerializer.Serialize(back).Trim('"'); // the same with letters outside ASCII as \uXXXX, as the saved report writes them
+            foreach (var form in new[] { ascii, escaped, fwd, back })
                 json = json.Replace(form, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
         }
         // any other account's profile path too, in case the game or a mod lives under one
-        // (\uXXXX: the report's JSON escapes letters outside ASCII, so "Jürgen" is Jürgen there; without this
-        // alternative the name was cut at the first such letter and the rest of it stayed in the report - 0.8.4)
-        json = Regex.Replace(json, @"[A-Za-z]:(\\\\|/)Users\1(?:\\u[0-9A-Fa-f]{4}|[^\\/""])+", "%USERPROFILE%", RegexOptions.IgnoreCase);
+        // (\uXXXX: the report's JSON escapes letters outside ASCII, so an accented letter in the name is six plain
+        // characters there; without this alternative the name was cut at the first such letter and the rest of it stayed
+        // in the report - 0.8.4. Repeated separators: a log that quotes a path already escaped.)
+        json = Regex.Replace(json, @"[A-Za-z]:(?:\\\\|/)+Users(?:\\\\|/)+(?:\\u[0-9A-Fa-f]{4}|[^\\/""])+", "%USERPROFILE%", RegexOptions.IgnoreCase);
         return json;
     }
 }

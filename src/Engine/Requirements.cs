@@ -21,14 +21,16 @@ public static class RequirementsCheck
         string AfterUpdate(string status, string name) => (Update(name) != null || Known(name) != null) && status == "ok" ? "outdated" : status;
         FrameworkCheck? Any(string name) => d.FrameworkChecks.FirstOrDefault(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && f.State != "ran");
         string Detail(string detail, string name) => Any(name) is { } u ? L.Cat(detail, u.Text) : Known(name) is { } k ? L.Cat(detail, k.Text) : detail;
-        // the file's own version stamp is what is installed now; a log only says what ran then
-        string? Ver(string? fromLog, string name) => KnownReleases.InstalledVersion(d, name) ?? (string.IsNullOrEmpty(fromLog) ? null : fromLog);
+        // the file's own version stamp is what is installed now; a log only says what ran then, so it counts only while
+        // that file is still the one installed (Codeware.dll has no stamp: 1.23.1 over 1.21.6 kept reading "1.21.6")
+        string? Ver(string? fromLog, string name) => KnownReleases.InstalledVersion(d, name)
+            ?? (string.IsNullOrEmpty(fromLog) || (red != null && name != "Cyber Engine Tweaks" && KnownReleases.ChangedSince(d, name, red.LastWrite)) ? null : fromLog);
 
         // RED4ext (all reads go through GamePaths, so a framework installed as a Mod Organizer 2 mod is found too)
         // its own files, not the folder: after a purge red4ext\ still holds the old logs
         var red4 = KnownReleases.Installed(d, "RED4ext");
         var needRed = inv.Mods.Where(m => inv.Needs(m, "red4ext")).Select(m => m.Name).ToList();
-        list.Add(Req("red4ext", "RED4ext", red4 ? KnownReleases.InstalledVersion(d, "RED4ext") ?? red?.Red4extVersion : null, AfterUpdate(red4 ? "ok" : needRed.Count > 0 ? "missing" : "optional", "RED4ext"),
+        list.Add(Req("red4ext", "RED4ext", red4 ? Ver(red?.Red4extVersion, "RED4ext") : null, AfterUpdate(red4 ? "ok" : needRed.Count > 0 ? "missing" : "optional", "RED4ext"),
             Detail(red4 ? L.P("req.red4ext.ok", inv.Red4extPlugins) : L.T("req.red4ext.missing"), "RED4ext"), needRed, "https://www.nexusmods.com/cyberpunk2077/mods/2380"));
         // redscript
         var rs = g.Exists(@"engine\tools\scc.exe") || g.Exists(@"engine\tools\scc_lib.dll");
@@ -42,7 +44,7 @@ public static class RequirementsCheck
         // CET's log is about the file that wrote it: an asi replaced since its last start has said nothing yet
         var cetStale = d.CetStarts.Count > 0 && KnownReleases.ChangedSince(d, "Cyber Engine Tweaks", d.CetStarts.Max(x => x.at));
         var cetStatus = !cet ? (needCet.Count > 0 ? "missing" : "optional") : cetStale ? "ok" : (!string.IsNullOrEmpty(d.CetGameVersion) && red != null && !string.IsNullOrEmpty(red.FileVersion) && d.CetGameVersion != red.FileVersion && d.CetGameVersion.Count(c => c == '.') == red.FileVersion.Count(c => c == '.') ? "outdated" : "ok");
-        list.Add(Req("cet", "Cyber Engine Tweaks", cet ? Ver(d.CetVersion, "Cyber Engine Tweaks") : null, AfterUpdate(cetStatus, "Cyber Engine Tweaks"),
+        list.Add(Req("cet", "Cyber Engine Tweaks", cet ? Ver(cetStale ? null : d.CetVersion, "Cyber Engine Tweaks") : null, AfterUpdate(cetStatus, "Cyber Engine Tweaks"),
             Detail(cet ? L.Cat(L.P("req.cet.ok", inv.CetMods), cetStatus == "outdated" ? L.T("req.cet.builtFor", d.CetGameVersion, red!.FileVersion) : "") : L.T("req.cet.missing"), "Cyber Engine Tweaks"),
             needCet, "https://www.nexusmods.com/cyberpunk2077/mods/107"));
         // ArchiveXL / TweakXL / Codeware
@@ -55,7 +57,7 @@ public static class RequirementsCheck
             var need = NeededBy(fw);
             var loaded = PluginVer(name);
             var status = !present ? (need.Count > 0 ? "missing" : "optional") : (red != null && red.Incompatible.Any(i => i.StartsWith(name)) ? "outdated" : "ok");
-            list.Add(Req(id, name, present ? Ver(loaded, name) : null, AfterUpdate(status, name), Detail(detail, name), need, $"https://www.nexusmods.com/cyberpunk2077/mods/{nexus}"));
+            list.Add(Req(id, name, present ? Ver(loaded, name) : null, AfterUpdate(status, name), L.Cat(Detail(detail, name), present ? KnownReleases.Note(name, Ver(loaded, name)) : ""), need, $"https://www.nexusmods.com/cyberpunk2077/mods/{nexus}"));
         }
         var cw = g.FilesIn(Path.Combine(GamePaths.RelRed4extPlugins, "Codeware"), "*.dll").Count > 0;
         var needCw = inv.Mods.Where(m => m.Files.Any(f => f.EndsWith(".reds", StringComparison.OrdinalIgnoreCase)) && m.Name != "Codeware").Select(m => m.Name).ToList();

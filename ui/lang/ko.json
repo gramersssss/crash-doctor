@@ -1403,7 +1403,7 @@
   },
   "known.old": "{name} {installed}은(는) 게임 {game}용 첫 {name} 릴리스인 {needed}보다 오래된 버전입니다({date}). {needed} 이상으로 업데이트하세요.",
   "known.oldNoDate": "{name} {installed}은(는) 게임 {game}용 첫 {name} 릴리스인 {needed}보다 오래된 버전입니다. {needed} 이상으로 업데이트하세요.",
-  "known.noRelease": "{name} {installed}은(는) 게임 {built}용으로 빌드되었고, 이 버전의 Crash Doctor를 만들 때({date})는 {game}용 {name} 릴리스가 아직 없었습니다. 출시 시기는 Nexus 페이지에서 확인할 수 있습니다.",
+  "known.note": "{name} {installed}: 다음 릴리스인 {fixed}의 릴리스 노트에 \"{says}\"라고 적혀 있습니다. {name}을(를) {fixed} 이상으로 업데이트하는 것이 좋습니다. 이것이 충돌을 일으킨다고 알려진 바는 없습니다.",
   "plugin.refusedPlain": "쉽게 말해 {name} {version}은(는) 게임 빌드 {runtime}용으로 만들어졌고, RED4ext는 대상이 아닌 빌드에서는 플러그인을 시작하지 않습니다. 제작자가 사용 중인 게임용 버전을 낼 때까지 고장 난 것이 아니라 꺼져 있을 뿐입니다.",
   "update.fw.pluginDiedLoading": "RED4ext가 {name}을(를) 불러오는 중에 게임이 종료되었습니다. RED4ext 로그는 \"Loading plugin … {name}.dll\"에서 끝나고 그 뒤에는 아무것도 없습니다. 이전 게임 버전용 네이티브 플러그인은 새 버전에서 시작 몇 초 만에 이렇게 게임을 멈추게 할 수 있습니다.",
   "update.adviceKnown": "위에 적힌, {version}용 릴리스가 이미 있는 프레임워크를 업데이트하세요. 나머지는 모드를 하나씩 재설치하거나 끄는 대신 릴리스를 기다리세요. 그때까지는 모드 없이 플레이하는 것이 안전합니다.",

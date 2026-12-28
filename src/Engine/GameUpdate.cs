@@ -35,7 +35,8 @@ public sealed class FrameworkCheck
     public string Name { get; set; } = "";
     public string State { get; set; } = "";      // ran | refused | errors | notStarted | notRun
     public string Text { get; set; } = "";       // token
-    public string? Known { get; set; }           // what the release table said: old | noRelease (KnownReleases.cs)
+    public string? KnownFor { get; set; }        // the game version the table's minimum is for (an earlier one when it has no line for this game)
+    public string? Known { get; set; }           // what the release table said: old (KnownReleases.cs)
 }
 
 public static class GameUpdate
@@ -147,7 +148,7 @@ public static class GameUpdate
                 var ver = KnownReleases.InstalledVersion(d, name);
                 state = "updated"; text = L.T("update.fw.updatedSince", ver != null ? name + " " + ver : name, L.Date(lr, "dmt"));
             }
-            list.Add(new FrameworkCheck { Name = name, State = state, Text = k != null ? L.Cat(text, k.Text) : text, Known = k?.Kind });
+            list.Add(new FrameworkCheck { Name = name, State = state, Text = k != null ? L.Cat(text, k.Text) : text, Known = k?.Kind, KnownFor = k?.ForGame });
         }
         // the game went down while RED4ext was still loading plugins: whatever comes later never had its turn
         bool notReached = red?.DiedLoading != null;
@@ -189,7 +190,7 @@ public static class GameUpdate
             }
             // a table entry for a plugin not covered above (RedFileSystem needs RED4ext 1.31.0, for one)
             foreach (var k in known.Where(k => k.Name != "RED4ext" && k.Name != "Cyber Engine Tweaks" && !list.Any(f => f.Name.Equals(k.Name, StringComparison.OrdinalIgnoreCase))))
-                list.Add(new FrameworkCheck { Name = k.Name, State = "old", Text = k.Text, Known = k.Kind });
+                list.Add(new FrameworkCheck { Name = k.Name, State = "old", Text = k.Text, Known = k.Kind, KnownFor = k.ForGame });
         }
 
         if (KnownReleases.Installed(d, "Cyber Engine Tweaks"))
@@ -251,15 +252,18 @@ public static class GameUpdate
         var lead = c.Inferred ? L.T("update.leadRecent", c.To, L.Date(c.ReleasedAt ?? c.At, "dm")) : L.T("update.lead", c.From, c.To, L.Date(c.At, "dm"));
         var why = L.T("update.why", c.To);
         var said = fw.Count == 0 ? L.T("update.noFrameworks") : L.T("update.said", string.Join(" ", fw.Select(f => f.Text)));
-        // a release for the new version exists for some of them: "update these" comes before "wait for the rest"
-        var advice = fw.Any(f => f.Known == "old") ? L.T("update.adviceKnown", c.To)
+        // a release for the new version exists for some of them: "update these" comes before "wait for the rest". On a game
+        // the table has no line for, the releases named are the ones for the version it does know, so that one is named here
+        var known = fw.Where(f => f.Known != null).Select(f => f.KnownFor).ToList();
+        var advice = known.Count > 0 ? L.T("update.adviceKnown", known.All(k => k == known[0]) ? known[0] : c.To)
                    : bad.Count > 0 ? L.T("update.adviceBad", c.To) : waiting.Count > 0 ? L.T("update.adviceWaiting") : fw.Count == 0 ? "" : L.T("update.adviceFine");
-        var sources = DateTime.TryParse(KnownReleases.Data.AsOf, out var asOf) ? L.T("update.sources", L.Date(asOf, "dmy")) : "";
+        // "the release versions named here ... checked up to" only when the table did name one
+        var sources = known.Count > 0 && DateTime.TryParse(KnownReleases.Data.AsOf, out var asOf) ? L.T("update.sources", L.Date(asOf, "dmy")) : "";
         return new HealthItem
         {
             Severity = bad.Count > 0 ? "high" : waiting.Count > 0 ? "medium" : "info",
             Title = title,
-            Detail = L.Cat(lead, fw.Count == 0 ? "" : why, said, advice, fw.Count == 0 ? "" : sources),
+            Detail = L.Cat(lead, fw.Count == 0 ? "" : why, said, advice, sources),
             Flag = null,
             Action = new UiAction("req", L.T("act.seeRequirements")),
         };

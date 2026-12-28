@@ -202,7 +202,7 @@ static class Program
                 Say("scan returned");
                 for (int i = 0; i < args.Length - 1; i++)
                 {
-                    if (args[i] == "--json") { Say("serialising"); var json = L.Json(r, L.Current, new System.Text.Json.JsonSerializerOptions(Scanner.Json) { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }); Say($"serialised {json.Length} chars, writing"); File.WriteAllText(args[i + 1], Privacy.ScrubLinux(json)); Say("written"); }
+                    if (args[i] == "--json") { Say("serialising"); var json = L.Json(r, L.Current, new System.Text.Json.JsonSerializerOptions(Scanner.Json) { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }); Say($"serialised {json.Length} chars, writing"); File.WriteAllText(args[i + 1], HtmlExporter.ScrubPaths(json)); Say("written"); }
                     if (args[i] == "--html") { Say("exporting html"); HtmlExporter.Save(r, args[i + 1], !args.Contains("--no-mods")); Say("html written"); }
                 }
                 if (Wine.Active)

@@ -1403,7 +1403,7 @@
   },
   "known.old": "{name} {installed} 早于 {needed}，后者是适用于游戏 {game} 的第一个 {name} 版本（{date}）。请更新到 {needed} 或更高版本。",
   "known.oldNoDate": "{name} {installed} 早于 {needed}，后者是适用于游戏 {game} 的第一个 {name} 版本。请更新到 {needed} 或更高版本。",
-  "known.noRelease": "{name} {installed} 是为游戏 {built} 构建的；在制作此版 Crash Doctor 时（{date}），还没有适用于 {game} 的 {name} 版本。何时发布请看它的 Nexus 页面。",
+  "known.note": "{name} {installed}：其后的版本 {fixed} 在自己的更新说明中写道 \"{says}\"。建议将 {name} 更新到 {fixed} 或更高版本。目前未知这会导致崩溃。",
   "plugin.refusedPlain": "简单地说：{name} {version} 是为游戏构建 {runtime} 制作的，而 RED4ext 不会在非目标构建上启动插件。在作者为你的游戏发布新版本之前，它只是被关闭，并没有损坏。",
   "update.fw.pluginDiedLoading": "游戏在 RED4ext 加载 {name} 时关闭了：RED4ext 日志停在“Loading plugin … {name}.dll”，之后再无内容。为旧版游戏构建的原生插件可能会这样让新版游戏在启动几秒后崩溃。",
   "update.adviceKnown": "请更新上面列出的、已经有 {version} 版本的框架。其余的请等待它们发布新版本，而不要逐个重装或禁用模组；在那之前不带模组游玩最稳妥。",
