@@ -22,6 +22,12 @@ def norm(o, fx):
     if isinstance(o, list):
         return [norm(v, fx) for v in o]
     if isinstance(o, str):
+        o = o.replace(fx, '<FX>').replace(fx.replace('\\', '/'), '<FX>')
+        # since 0.8.4 --json hides the profile folder, as the saved report does; older builds are brought to the same form
+        home = os.path.expanduser('~')
+        for a in (home, home.replace('\\', '/')):
+            o = o.replace(a, '%USERPROFILE%')
+            fx = fx.replace(a, '%USERPROFILE%')
         return o.replace(fx, '<FX>').replace(fx.replace('\\', '/'), '<FX>')
     return o
 

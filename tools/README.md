@@ -349,3 +349,11 @@ git-ignored and must be made by hand on a new PC.
 The release table on both sides of patch 2.51: outdated, current and first-release frameworks on 2.51, the right
 frameworks on 2.5 and 2.31 (a newer minimum must not reach back), a made-up 2.52 (the 2.51 minimums carry forward), and an
 exe that names no game version at all. The expected results are in the test and in the builder's header.
+
+## test-scrub.py (0.8.4)
+
+    python tools/test-scrub.py <CrashDoctor.exe> C:\temp\fixtures <scratch folder>
+
+No Windows account name in anything made for sharing: `--json`, the saved report (English and German) and the two copied
+texts, with made-up names holding accents (composed and decomposed), spaces, an apostrophe, other alphabets and an emoji.
+Needs the `healthy` fixture and Microsoft Edge (headless, its own profile folder) for the page's copy functions.
