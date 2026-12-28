@@ -2,11 +2,18 @@
 
 Texts final, 28 Dec 2026; waiting for the author's approval. Nothing here is live. Windows only: game 2.51 support. The Linux / Steam Deck work is not in it.
 
-Test build: `dist-test\CrashDoctor-0.8.4-rc2` (commit c2e859b, branch `release-0.8.4`; rc1 lacked the account name fix). The release itself is a new build with the
-version 0.8.4, so its hashes go here then: zip ______ bytes, MD5 ______, SHA-256 ______; exe MD5 ______.
+Zip: `dist\CrashDoctor-0.8.4-manual.zip` - 61,979,460 bytes (59.1 MB), MD5 C54C1A5D42A5CD4812CE2DA23A48BECD,
+SHA-256 BE900767333160DF1EF731E54A0646B7B2903D6AE298508986B96F850A4D940F
+(built 28 Dec 2026 from commit 9bee334, tag v0.8.4 = the tested rc2 code, no code change. The exe says
+0.8.4+9bee3346f72663af2e32f416cce381d0205bc412, 138,447,779 bytes, MD5 2AC4F3A3841D01DB0FBBAA814B299897,
+SHA-256 01C3AAB80E74EBF0ED948AFB1EEC0AB19D45E912AAFF6A8406DD3BA3263FB98D). 32 files.
 
-Checked on rc2: 2.51 test 94/94, account name test 100/100 (rc1 fails 60 of them), Find it 32/32, save repair 45/45, profiles 24/24, language files 0 problems, private
-word check clean on the folder and the zip. The Windows fixtures and a real 2.51 install read the same as rc1.
+Same as rc2 except the version: the other 31 files are byte-identical; of the 226 files packed in the exe only
+CrashDoctor.deps.json (the version text) and CrashDoctor.dll differ, and in that dll all 3,109 methods, all 1,933 strings
+and the metadata counts are the same; the only attribute that differs is the version.
+
+Checked on the final exe: 2.51 test 94/94, account name test 100/100, Find it 32/32, save repair 45/45, profiles 24/24, language
+files 0 problems, private word check clean on the folder and the zip, 13 fixtures and a real 2.51 install the same as rc2.
 
 ## Checked before the release
 - Played on 2.51 (28 Dec, clean exits), then scanned with rc2: every framework "ok", Codeware 1.23.1 shown again, nothing
@@ -17,13 +24,10 @@ word check clean on the folder and the zip. The Windows fixtures and a real 2.51
   than a few days later, check them again and update `asOf`.
 
 ## Release order
-1. In the branch folder (`dist-test\_src-0.8.4`, branch `release-0.8.4`): finish this file, commit, then
-   `git tag v0.8.4`. Build after tagging, never before (the exe carries the commit it was built from):
-   `build.ps1 -Version 0.8.4`. It stops by itself if the private word check finds anything.
-2. Run the fixture comparison rc2 against 0.8.4 (only the version may differ) and fill in the hashes here (this edit is
-   a commit after the tag, as in 0.8.3).
+1. Done 28 Dec: committed, tagged v0.8.4 (local), built from the tag, compared with rc2.
+2. Done: hashes above.
 3. `git push origin v0.8.4` (the tag only). Create the GitHub release from it: title "Crash Doctor 0.8.4", the text below,
-   attach `CrashDoctor-0.8.4-manual.zip`.
+   attach `dist\CrashDoctor-0.8.4-manual.zip` (text file: `dist\GITHUB-RELEASE-0.8.4.txt`).
 4. Upload the Nexus file (below). Over 10 MB, so the author uploads it himself.
 5. Only when both are live: bring main up to date (next section) with `version.json` as its last commit, and push main.
    That file on main is what tells every running copy that 0.8.4 is out. Check the raw file afterwards.
@@ -34,7 +38,7 @@ word check clean on the folder and the zip. The Windows fixtures and a real 2.51
 
 The local main has one unpushed commit, d12cdc3 (0.8.4-test2). Everything in it is in this branch, in a newer form, so it
 is replaced rather than merged:
-1. On main, with nothing uncommitted that matters: move main back to b3e8e42 (what GitHub has), then
+1. On main: `git reset --keep b3e8e42` (what GitHub has; `--keep`, not `--hard`, so uncommitted edits stay), then
    `git merge release-0.8.4`. Tried with `git merge-tree`: four conflicts, all small.
    - `tools\README.md`: both sides added sections at the end. Keep both.
    - `src\Engine\HtmlExporter.cs`: keep this branch's version of `ScrubPaths` and put main's `Privacy.ScrubLinux(json)`
@@ -50,6 +54,8 @@ is replaced rather than merged:
 The folders `dist-test\CrashDoctor-0.8.4-test1` and `-test2` keep their names: they are history, were never public, and
 must not be released. GitHub's Linux job names its artifact by `version.json`, so until 0.8.5 it says 0.8.4: never release
 that artifact.
+
+Check before pushing: `git log origin/main..main` must not list d12cdc3, and `git grep` must not find a private word.
 
 `version.json` for main (not changed yet):
 ```json
