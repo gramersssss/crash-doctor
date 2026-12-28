@@ -1,5 +1,5 @@
 {
-  "version": "0.8.3",
+  "version": "0.8.4",
   "url": "https://www.nexusmods.com/cyberpunk2077/mods/33934",
-  "notes": "0.8.3: Find it can hunt only the mods installed or updated recently, repeating crashes name their quest step (and whether V was in a vehicle), a \"what were you doing\" box that names matching mods, and Back to latest crash on Diagnosis. Also on GitHub: https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.3"
+  "notes": "0.8.4: knows game 2.51 and which RED4ext, Cyber Engine Tweaks, ArchiveXL, TweakXL, Codeware and RedFileSystem releases are the first for it, and says when yours are older. Also on GitHub: https://github.com/gramersssss/crash-doctor/releases/tag/v0.8.4"
 }
